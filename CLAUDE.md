@@ -14,7 +14,7 @@ downstream リポジトリでは **1 agent 1 skill** の原則で、導入した
 回答させ、main 自身のトークン消費を抑える。この sub-agent 生成・委譲設定の初期セットアップを
 担うのが本リポジトリの中核スキル `init-claude-specialist` である。
 
-このリポジトリが配布する実スペシャリスト skill は 16 件（`designer-apple`・`designer-typography`・`designer-brand`・`designer-ux-research`・`designer-industrial`・`designer-material`・`designer-dataviz`・`designer-web`・`designer-creative-coding`・`designer-interaction`・`designer-admin`・`designer-ux-writing`・`designer-accessibility`・`engineer-architecture`・`engineer-infrastructure`・`engineer-security`）。箱
+このリポジトリが配布する実スペシャリスト skill は 17 件（`designer-apple`・`designer-typography`・`designer-brand`・`designer-ux-research`・`designer-industrial`・`designer-material`・`designer-dataviz`・`designer-web`・`designer-creative-coding`・`designer-interaction`・`designer-admin`・`designer-ux-writing`・`designer-accessibility`・`engineer-architecture`・`engineer-infrastructure`・`engineer-security`・`editorial-writer`）。箱
 （`init-claude-specialist` と著作規約）を整備したうえで、スペシャリスト skill は今後も追加していく。
 
 ## Repository Structure
@@ -140,6 +140,10 @@ skills/                               -- スキル本体（各ディレクトリ
       review-checklist.md             -- 設計レビューの観点（文書で判断できる項目と実測・記録が要る項目。判定の付け方）
       threat-modeling.md              -- 脅威モデリングの型（4 つの問い・STRIDE・守るものと信頼境界・記録に書く項目）
     examples/                         -- 制作例（診療所の予約と問診の脅威モデルの記録・備品貸出アプリの認証と認可の方針の決定記録・経費精算 API の鍵の持ち方の設計レビュー。3 件）
+  editorial-writer/                   -- ライター（読み物と技術文書を書く・推敲する。スペシャリスト skill）
+    SKILL.md
+    references/
+      sources.md                      -- 出典台帳（引用原文・発言者・媒体・日付・URL・検証区分）
 .agents/
   skills/                             -- npx skills add で vendored した開発用 CLI・参照スキル（23 件。anthropic-claude-code, commitlint, github-docs, … ）
 .claude/
@@ -194,6 +198,7 @@ skills/                               -- スキル本体（各ディレクトリ
     engineer-architecture             -- ../../skills/engineer-architecture への symlink（スペシャリスト skill）
     engineer-infrastructure           -- ../../skills/engineer-infrastructure への symlink（スペシャリスト skill）
     engineer-security                 -- ../../skills/engineer-security への symlink（スペシャリスト skill）
+    editorial-writer                  -- ../../skills/editorial-writer への symlink（スペシャリスト skill）
     anthropic-claude-code…            -- ../../.agents/skills/<name> への symlink（vendored スキル 23 件）
     create-agent/                     -- リポジトリ管理スキル（実ディレクトリ、sample/ に Agent 雛形・配布対象外）
     create-skill/                     -- リポジトリ管理スキル（実ディレクトリ、sample/ に SKILL 雛形・配布対象外）
@@ -292,7 +297,7 @@ downstream リポジトリの CLAUDE.md に記載される）。
 | `out-of-scope-tracking.md` | implement-issue / implement-issue-tree / implement-review / implement-review-pr / create-pr、実装・修正・レビューを行う全 Agent | 実装対象外の追跡規約（スコープ外事項を見つけたら Issue で追跡し、現在の PR に混入させない） |
 | `tool-neutral-skills.md` | `skills/` のスペシャリスト skill（`init-claude-specialist` は適用外） | 配布スペシャリスト skill を Claude Code / Codex / OpenCode のどれで読まれても同じ内容で使える書き方（ツール固有名・置換変数・固有表記を本文に書かない） |
 
-## Current Skills (17)
+## Current Skills (18)
 
 ### セットアップ (1)
 
@@ -300,7 +305,7 @@ downstream リポジトリの CLAUDE.md に記載される）。
 |--------|------|
 | init-claude-specialist | 導入済みスペシャリスト skill を検出し、1 agent 1 skill で専用 sub-agent・委譲 rule を生成する |
 
-### スペシャリスト (16)
+### スペシャリスト (17)
 
 | スキル | 説明 |
 |--------|------|
@@ -320,6 +325,7 @@ downstream リポジトリの CLAUDE.md に記載される）。
 | engineer-architecture | ソフトウェアアーキテクト。モジュールの境界・モノリスかサービス分割か・品質特性のトレードオフ・ADR・C4・段階的な移行を相談 |
 | engineer-infrastructure | SRE・プラットフォームエンジニア。SLO と error budget・可観測性と警報・障害対応と事後検証（責めない振り返り）・公開の安全・容量と費用・IaC を相談 |
 | engineer-security | アプリケーションセキュリティの専門家（防御側）。脅威モデリング・STRIDE・設計の原則・認証・認可・秘密情報・入力と出力・依存とサプライチェーン・ログと検知・指摘の直す順番・脆弱性の開示と国内の届け出窓口・プライバシーの設計面を相談 |
+| editorial-writer | ライター（読み物と技術文書）。読者と目的の決め方・結論を先に置く構成・段落と文・文書の種類（解説・手順・参照・提案・報告）の使い分け・自分の原稿の推敲・基本の表記を相談 |
 
 今後も追加。`.claude/rules/specialist-authoring.md` の規約に従って著作する
 （見本: `skills/init-claude-specialist/sample/specialist-skill-example.md`）。
