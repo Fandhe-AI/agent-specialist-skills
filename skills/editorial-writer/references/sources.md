@@ -30,7 +30,7 @@
 
 > The first rule of plain language is: write for your audience.
 
-> One of the most common plain language myths is that you have to "dumb down" your content so that everyone can read it. That's not true. Use language your audience understands and feels comfortable with.
+> Use language your audience understands and feels comfortable with.
 
 > Only write for 8th graders if your audience is, in fact, an 8th-grade class.
 
@@ -58,7 +58,7 @@
 
 > 読み手に理解され、信頼され、行動の指針とされる文書を作成する。
 
-> 多様化する読み手に対応する。広く一般に向けた文書では、義務教育で学ぶ範囲の知識で理解できるように書くよう努める。
+> 広く一般に向けた文書では、義務教育で学ぶ範囲の知識で理解できるように書くよう努める。
 
 > 広く一般に向けた解説・広報等では、特別な知識を持たない人にとっての読みやすさを優先し、書き表し方を工夫するとともに、施策への関心を育むよう工夫する。
 
@@ -72,10 +72,6 @@
 ### S004 文化審議会「公用文作成の考え方（建議）」分かりやすく書く
 
 > 伝えることを絞る。副次的な内容は、別に対応する。
-
-> 遠回しな書き方を避け、主旨を明確に示す。
-
-> 型にはまった考え方に基づいた記述を避ける。
 
 - 媒体・日付: 同上「読み手に伝わる公用文作成の条件」。令和 4 年 1 月 7 日
 - URL: https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93731901_01.pdf（同じ建議と解説の PDF が、ほかに https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93650001_02.pdf と https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93651301_01.pdf で取得できた。案内頁は https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/93657201.html）
@@ -136,20 +132,16 @@
 
 > 公用文の構成には、いつでも使えるような型があるわけではない。
 
-> 文書の結論は、できれば最初の段落で示しておく。最後まで読まないと何を言おうとしているか分からないような書き方は避ける。
-
-> ただし、定期的に作成する文書など、同じ構成を用いた方が読み手に安心感を与えるものもある。
+> 文書の結論は、できれば最初の段落で示しておく。
 
 > 結論は早めに示し、続けて理由や詳細を説明する。
-
-> 自分が伝えたいことを優先するのではなく、読み手の立場になって、求められる情報を見極め、整理した上で文書作成に入りたい。
 
 - 媒体・日付: 同上「文書の構成」（本文の箇条と、（付）解説のⅢ－4）。令和 4 年 1 月 7 日
 - URL: https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93731901_01.pdf（同じ建議と解説の PDF が、ほかに https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93650001_02.pdf と https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93651301_01.pdf で取得できた。案内頁は https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/93657201.html）
 - 取得日: 2026-11-22
 - 検証区分: A
 - ライセンス: 政府機関の文書。頁の著作権表示は「Copyright © Agency for Cultural Affairs. All Rights Reserved.」。利用許諾の明示は未確認。短い引用に留める
-- 備考: 建議であり、内閣告示・訓令ではない。政府の公用文作成の手引で、民間の文書への義務ではない。PDF は抽出した文字列との一致で照合し、頁画像との目視照合はしていない。物語・説得の文章への適用は、この資料の対象（公用文）の外で、確かめていない（U）。解説は「型どおりに」でなく、目的・根拠・読み手を整理してから構成を決める趣旨も書く。3 つの PDF の本文が同一かは確かめていない。
+- 備考: 建議であり、内閣告示・訓令ではない。政府の公用文作成の手引で、民間の文書への義務ではない。PDF は抽出した文字列との一致で照合し、頁画像との目視照合はしていない。物語・説得の文章への適用は、この資料の対象（公用文）の外で、確かめていない（U）。3 つの PDF の本文が同一かは確かめていない。
 
 ### S010 Federal Plain Language Guidelines「Write short sentences」
 
@@ -166,13 +158,7 @@
 
 ### S011 文化審議会「公用文作成の考え方（建議）」一文の長さ・論点・箇条書き
 
-> 単に長い短いが問題になるわけではないが、一文を短くすることによって、読み取りにくい文にすることを防ぐことができる。
-
 > 適当な長さは一概に決められないが、50～60字ほどになってきたら読みにくくなっていないか意識するとよい。
-
-> 一文の中で、並立する情報を三つ以上列挙するときには、箇条書を利用するなどして分かりやすく示す。
-
-> 一文を短くする。
 
 > 一文の論点は、一つにする。
 
@@ -191,12 +177,6 @@
 
 > In a few instances, passive voice may be appropriate.
 
-> A hidden verb (or nominalization) is a verb converted into a noun.
-
-> Passive voice obscures who handles what and is one of the biggest problems with government writing.
-
-> Use tenses other than the present only when necessary for accuracy.
-
 - 媒体・日付: 米国 GSA の Digital.gov「Writing for understanding」。頁に日付の表示なし
 - URL: https://digital.gov/guides/plain-language/writing/
 - 取得日: 2026-11-22
@@ -208,13 +188,9 @@
 
 > In general, use active voice (in which the grammatical subject of the sentence is the person or thing performing the action) instead of passive voice (in which the grammatical subject of the sentence is the person or thing being acted upon), although there are exceptions.
 
-> Make clear who's performing the action.
-
 > So whenever possible, make the doer the subject of the sentence.
 
 > In passive voice, it's easy to neglect to indicate who or what is performing a particular action.
-
-> To emphasize an object over an action.
 
 - 媒体・日付: Google for Developers の developer documentation style guide。「Active voice」。頁表示は Last updated 2024-10-15 UTC
 - URL: https://developers.google.com/style/voice
@@ -253,20 +229,16 @@
 
 ### S016 Google「Headings and titles」
 
-> Use sentence case for headings and titles. Use descriptive headings and titles because they help a reader navigate their browser and the page.
-
 > Write section headings based on the type of content that's in the section.
 
 > Write document titles based on the primary purpose of the document.
-
-> Don't use numbers in headings to indicate a sequence of sections.
 
 - 媒体・日付: Google for Developers の developer documentation style guide。「Headings and titles」。頁表示は Last updated 2026-06-08 UTC
 - URL: https://developers.google.com/style/headings
 - 取得日: 2026-11-22
 - 検証区分: A
 - ライセンス: 頁の本文は CC BY 4.0（出典の表示が条件。コードは Apache 2.0）。短く引用する
-- 備考: 引用した sentence case の規則は英語固有で、日本語には当てはまらない。動詞の形・文頭の -ing の規則は引いていない
+- 備考: 頁の sentence case と動詞の形・文頭の -ing の規則は英語固有で、日本語には当てはまらない。引いていない
 
 ### S017 文化審議会「公用文作成の考え方（建議）」標題と見出し
 
@@ -283,11 +255,7 @@
 
 ### S018 Google「Voice and tone」
 
-> In your documents, aim for a voice and tone that's conversational, friendly, and respectful without using slang or being overly colloquial or frivolous.
-
-> But remember that the primary purpose of the document is to provide information to someone who's looking for it and may be in a hurry.
-
-> Try reading parts of your document out loud, or at least mouthing the words. Does it sound natural?
+> Try reading parts of your document out loud, or at least mouthing the words.
 
 > If you're uncertain about your phrasing or tone, ask a colleague to take a look.
 
@@ -298,7 +266,7 @@
 - 取得日: 2026-11-22
 - 検証区分: A
 - ライセンス: 頁の本文は CC BY 4.0（出典の表示が条件。コードは Apache 2.0）。短く引用する
-- 備考: 「話すように書く」と「話したままは書かない」の両方を出典が書く。Microsoft の「Write like you speak」と読み合わせる場合は出典と範囲を添える
+- 備考: 頁は「話したままは書かない」と書く。Microsoft の「Write like you speak」と読み合わせる場合は出典と範囲を添える
 
 ### S019 Google「Highlights」
 
@@ -360,18 +328,14 @@
 
 ### S023 Write the Docs「Documentation principles」
 
-> Save your readers' time by writing like a newspaper instead of a novel.
-
 > Consider incorrect documentation to be worse than missing documentation.
-
-> Paragraphs and list items - should begin with identifiable concepts as early as possible.
 
 - 媒体・日付: Write the Docs の Documentation guide。リポジトリの当該ファイルの最終コミット 2024-09-11。頁に版番号なし
 - URL: https://www.writethedocs.org/guide/writing/docs-principles/
 - 取得日: 2026-11-22
 - 検証区分: A
 - ライセンス: CC BY-NC-SA 4.0（リポジトリ writethedocs/www の LICENSE.md で確認）。非営利条項があるので、短い引用にとどめ、本文を転載しない
-- 備考: コミュニティの公開ガイド。権威でなく、自称の原則集として扱う。3 つ目の引用は、原文で見出しの語と「should」の間にあるダッシュに揃えた形
+- 備考: コミュニティの公開ガイド。権威でなく、自称の原則集として扱う
 
 ### S024 Diátaxis「Start here」（4 つの種類の核）
 
@@ -420,7 +384,9 @@
 
 ### S028 Diátaxis（説明の定義）
 
-> Explanatory guides provide context and background. They serve the need to understand and put things in a bigger picture. Explanation joins things together, and helps answer the question why?
+> Explanatory guides provide context and background.
+
+> Explanation joins things together, and helps answer the question why?
 
 > It can contain opinions and take perspectives.
 
@@ -434,7 +400,7 @@
 
 > Crossing or blurring the boundaries described in the map is at the heart of a vast number of problems in documentation.
 
-> In Diátaxis, tutorials and how-to guides are strongly distinguished. It's a distinction that's often not made; in fact the single most common conflation made in software product documentation is that between the tutorial and the how-to guide.
+> It's a distinction that's often not made; in fact the single most common conflation made in software product documentation is that between the tutorial and the how-to guide.
 
 > Often, writers of tutorials who are anxious that their students should know things overload their tutorials with distracting and unhelpful explanation.
 
@@ -447,9 +413,9 @@
 
 ### S030 Diátaxis（作者の位置づけ。自称）
 
-> You can do what you like with Diátaxis. You don't have to believe in it and there is no exam. It is a wholly pragmatic approach.
+> You don't have to believe in it and there is no exam. It is a wholly pragmatic approach.
 
-> Diátaxis is proven in practice. Its principles have been adopted successfully in hundreds of documentation projects.
+> Its principles have been adopted successfully in hundreds of documentation projects.
 
 - 媒体・日付: Diátaxis の start-here（1 つ目）とトップの頁（2 つ目）。日付の表示なし
 - URL: https://diataxis.fr/start-here/ 、https://diataxis.fr/
@@ -486,16 +452,6 @@
 
 ### S033 Orwell「Politics and the English Language」（1946。6 つの規則）
 
-> Never use a metaphor, simile or other figure of speech which you are used to seeing in print.
-
-> Never use a long word where a short one will do.
-
-> If it is possible to cut a word out, always cut it out.
-
-> Never use the passive where you can use the active.
-
-> Never use a foreign phrase, a scientific word or a jargon word if you can think of an everyday English equivalent.
-
 > Break any of these rules sooner than say anything outright barbarous.
 
 - 媒体・日付: 随筆。頁表示は Horizon, April 1946。公開元は The Orwell Foundation（遺産管理者の許可を得た掲載）
@@ -503,17 +459,13 @@
 - 取得日: 2026-11-22
 - 検証区分: A
 - ライセンス: 頁に「This material remains under copyright in some jurisdictions, including the US, and is reproduced here with the permission of the Orwell Estate」とある。短い引用に留める
-- 備考: 原文の順に 1〜6 番目の規則の文を 1 文ずつ引いた。規則の番号（i〜vi）は引いていない。6 つ目の規則が、規則より言いたいことを優先させる
+- 備考: 6 つ目の規則だけを引いた。規則の番号（vi）は引いていない。この規則が、規則より言いたいことを優先させる
 
 ### S034 Orwell「Politics and the English Language」（規則の位置づけと、本人の留保）
-
-> These rules sound elementary, and so they are, but they demand a deep change of attitude in anyone who has grown used to writing in the style now fashionable.
 
 > One could keep all of them and still write bad English, but one could not write the kind of stuff that I quoted in those five specimens at the beginning of this article.
 
 > I have not here been considering the literary use of language, but merely language as an instrument for expressing and not for concealing or preventing thought.
-
-> Afterward one can choose - not simply accept - the phrases that will best cover the meaning, and then switch round and decide what impression one's words are likely to make on another person.
 
 - 媒体・日付: 同上。頁表示は Horizon, April 1946
 - URL: https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/
