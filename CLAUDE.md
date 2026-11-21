@@ -144,6 +144,9 @@ skills/                               -- スキル本体（各ディレクトリ
     SKILL.md
     references/
       sources.md                      -- 出典台帳（引用原文・発言者・媒体・日付・URL・検証区分）
+      history.md                      -- 分野の歴史の要点（見取り図・繰り返すパターン・相談の種類別の使い方）
+      review-checklist.md             -- 推敲の観点（原稿だけで判断できる項目と読者に確かめる項目）
+      document-types.md               -- 文書の種類の使い分け（解説・手順・参照・提案・報告）
 .agents/
   skills/                             -- npx skills add で vendored した開発用 CLI・参照スキル（23 件。anthropic-claude-code, commitlint, github-docs, … ）
 .claude/
