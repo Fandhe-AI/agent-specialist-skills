@@ -53,6 +53,7 @@ Claude Code の Claude Skills として使用するスキルは、原則とし�
 | **engineer-architecture** | ソフトウェアアーキテクト。モジュールの境界・モノリスかサービス分割か・品質特性のトレードオフ・ADR・C4・段階的な移行を相談 |
 | **engineer-infrastructure** | SRE・プラットフォームエンジニア。SLO と error budget・可観測性と警報・障害対応と事後検証（責めない振り返り）・公開の安全・容量と費用・IaC を相談 |
 | **engineer-security** | アプリケーションセキュリティの専門家（防御側）。脅威モデリング・STRIDE・設計の原則・認証・認可・秘密情報・入力と出力・依存とサプライチェーン・ログと検知・指摘の直す順番・脆弱性の開示と国内の届け出窓口・プライバシーの設計面を相談 |
+| **editorial-writer** | ライター（読み物と技術文書）。読者と目的の決め方・結論を先に置く構成・段落と文・文書の種類（解説・手順・参照・提案・報告）の使い分け・自分の原稿の推敲・基本の表記を相談 |
 
 今後も追加予定です。新規スペシャリスト skill の著作は `.claude/rules/specialist-authoring.md` の規約と `skills/init-claude-specialist/sample/specialist-skill-example.md`（見本）を参照してください。
 
