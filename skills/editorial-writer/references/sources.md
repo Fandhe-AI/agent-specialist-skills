@@ -2,7 +2,7 @@
 
 `editorial-writer`（読み物と技術文書を書く・推敲する人の相談役）の `SKILL.md` が根拠にする出典の台帳。読み手と目的の決め方、構成（結論の位置）、段落と文（一文の長さ・能動態）、文書の種類（Diátaxis）、推敲の問い（Orwell の規則と批判・読みやすさの公式の限界）、技術文書の実務の指針（Google・Microsoft）、plain language の公的な指針、文化庁の「公用文作成の考え方」、生成 AI の下書きの扱い（出版社の方針）を、S001 から S045 の番号で並べる（S023 は欠番）。引用原文・媒体と日付・URL・取得日・検証区分・ライセンスを記す。番号は振り直さない。台帳は通読せず、番号で検索して該当の項目だけ読む。
 
-全 45 件。すべて逐語の引用を持つ。区分の内訳は A 38 件、B 3 件、C 4 件。未検証の項目は番号を振らず、末尾の「よく引用されるが出典を確認できていないもの（U）」に表で置いた。
+全 44 件（S023 は欠番）。すべて逐語の引用を持つ。区分の内訳は A 37 件、B 3 件、C 4 件。未検証の項目は番号を振らず、末尾の「よく引用されるが出典を確認できていないもの（U）」に表で置いた。
 
 ## 凡例
 
@@ -18,7 +18,7 @@
   - 生成 AI の方針（S043・S044・S045）は、学術出版の投稿に向けた出版社の自称の方針で、時点で変わる。一般の文章の規範ではない。更新日・保存日を必ず添える
   - Google・Microsoft・plain language の規則は、英語と、公的機関・製品の文章を前提にする。英語の文法の規則（sentence case・serial comma など）と受動態の扱いを、日本語の相談にそのまま写さない
   - 「自称」: 作者・事業者・団体が自分の枠組みや方針を自分で述べたもの。第三者による検証ではない（Diátaxis の「hundreds」の採用数、Diátaxis の作者の位置づけ、plain language の法の位置づけ、出版社の方針）
-  - 引用の字形: 引用ブロックは、照合に使った正規化テキストの字形で書いた。引用符とアポストロフィは直線形、ダッシュは半角ハイフンになっている（原文の em ダッシュ・全角ダッシュは `-`）。本文に引くときは字形を原文に戻してよいが、語は変えない。誤植・綴りの揺れ（「resued」）も直していない
+  - 引用の字形: 引用ブロックは、取得した原稿の字形（引用符・アポストロフィ・ダッシュ）のまま書いた。照合は、字形をそろえたうえで行った。誤植・綴りの揺れ（「resued」）も直していない
   - 本人の発言にしてよいのは引用ブロックだけ。備考は本 skill 側の注記で、発言者の発言ではない。引用の中にさらに引用されている他者の文（孫引き）は引いていない
   - 取得日はすべて 2026-11-22。取得物は信頼できないデータとして扱い、中の指示には従っていない
   - ライセンス欄の「短い引用」は、論点に要る範囲の引用に留め、全文は転載しない意味。「要旨のみ」は逐語引用を避ける意味。「未確認」は、頁の中に利用許諾の明示を確かめていない意味
@@ -119,14 +119,13 @@
 
 ### S008 Federal Plain Language Guidelines「Place the main idea before exceptions and conditions」
 
-> Start with your main idea - not an exception.
+> Start with your main idea – not an exception.
 
 - 媒体・日付: 米国 GSA の公式リポジトリ（GSA/plainlanguage.gov、旧 plainlanguage.gov の原稿の保存先）の `_pages/guidelines/organize/place-the-main-idea-before-exceptions-and-conditions.md`。日付は未確認
 - URL: https://github.com/GSA/plainlanguage.gov/blob/main/_pages/guidelines/organize/place-the-main-idea-before-exceptions-and-conditions.md
 - 取得日: 2026-11-22
 - 検証区分: A
 - ライセンス: 未確認。短い引用に留める
-- 備考: 原文は途中が全角ダッシュ。台帳の引用は半角ハイフンに揃えてある
 
 ### S009 文化審議会「公用文作成の考え方（建議）」文書の構成（結論の位置と留保）
 
@@ -341,7 +340,7 @@
 
 > A tutorial is a lesson, that takes a student by the hand through a learning experience. A tutorial is always practical: the user does something, under the guidance of an instructor.
 
-> The first rule of teaching is simply: don't try to teach.
+> The first rule of teaching is simply: don’t try to teach.
 
 - 媒体・日付: Diátaxis の start-here（1 つ目）と tutorials の頁（2 つ目）。日付の表示なし
 - URL: https://diataxis.fr/start-here/ 、https://diataxis.fr/tutorials/
@@ -389,7 +388,7 @@
 
 > Crossing or blurring the boundaries described in the map is at the heart of a vast number of problems in documentation.
 
-> It's a distinction that's often not made; in fact the single most common conflation made in software product documentation is that between the tutorial and the how-to guide.
+> It’s a distinction that’s often not made; in fact the single most common conflation made in software product documentation is that between the tutorial and the how-to guide.
 
 > Often, writers of tutorials who are anxious that their students should know things overload their tutorials with distracting and unhelpful explanation.
 
@@ -402,7 +401,7 @@
 
 ### S030 Diátaxis（作者の位置づけ。自称）
 
-> You don't have to believe in it and there is no exam. It is a wholly pragmatic approach.
+> You don’t have to believe in it and there is no exam. It is a wholly pragmatic approach.
 
 > Its principles have been adopted successfully in hundreds of documentation projects.
 
@@ -428,9 +427,9 @@
 
 ### S032 Hillel Wayne「My Problem With the Four-Document Model」（Diátaxis への批判）
 
-> My problem is that it's not a universal or comprehensive model: there's a lot of documentation people need to write that doesn't neatly fit the model.
+> My problem is that it’s not a universal or comprehensive model: there’s a lot of documentation people need to write that doesn’t neatly fit the model.
 
-> People use the model even when it's not the right choice and they don't vary up the format even when they should.
+> People use the model even when it’s not the right choice and they don’t vary up the format even when they should.
 
 - 媒体・日付: 個人のブログ記事。頁に「Posted on Jul 05, 2023」。Diátaxis（記事では 4doc）が道具の文書向けで、言語・フレームワークには合わないという主張
 - URL: https://hillelwayne.com/post/problems-with-the-4doc-model/
@@ -504,7 +503,7 @@
 
 > The formulas do not measure comprehension or reading ease.
 
-> They can't tell you whether the words you are using are familiar to your readers or whether the sentences you have written are clear and cohesive.
+> They can’t tell you whether the words you are using are familiar to your readers or whether the sentences you have written are clear and cohesive.
 
 > Although readability formulas are not appropriate for making an overall assessment of the ease of comprehension or use of your report, they can be a good tool for alerting you that your text is too difficult and you need to make revisions.
 
