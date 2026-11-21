@@ -136,6 +136,8 @@ skills/                               -- スキル本体（各ディレクトリ
     SKILL.md
     references/
       sources.md                      -- 出典台帳（引用原文・発言者・媒体・日付・URL・検証区分）
+      review-checklist.md             -- 設計レビューの観点（文書で判断できる項目と実測・記録が要る項目。判定の付け方）
+      threat-modeling.md              -- 脅威モデリングの型（4 つの問い・STRIDE・守るものと信頼境界・記録に書く項目）
 .agents/
   skills/                             -- npx skills add で vendored した開発用 CLI・参照スキル（23 件。anthropic-claude-code, commitlint, github-docs, … ）
 .claude/
