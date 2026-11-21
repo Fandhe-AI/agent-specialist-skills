@@ -1,6 +1,6 @@
 # editorial-writer 出典台帳
 
-`editorial-writer`（読み物と技術文書を書く・推敲する人の相談役）の `SKILL.md` が根拠にする出典の台帳。読み手と目的の決め方、構成（結論の位置）、段落と文（一文の長さ・能動態）、文書の種類（Diátaxis）、推敲の問い（Orwell の規則と批判・読みやすさの公式の限界）、技術文書の実務の指針（Google・Microsoft・Write the Docs）、plain language の公的な指針、文化庁の「公用文作成の考え方」、生成 AI の下書きの扱い（出版社の方針）を、S001 から S045 の番号で並べる。引用原文・媒体と日付・URL・取得日・検証区分・ライセンスを記す。番号は振り直さない。台帳は通読せず、番号で検索して該当の項目だけ読む。
+`editorial-writer`（読み物と技術文書を書く・推敲する人の相談役）の `SKILL.md` が根拠にする出典の台帳。読み手と目的の決め方、構成（結論の位置）、段落と文（一文の長さ・能動態）、文書の種類（Diátaxis）、推敲の問い（Orwell の規則と批判・読みやすさの公式の限界）、技術文書の実務の指針（Google・Microsoft）、plain language の公的な指針、文化庁の「公用文作成の考え方」、生成 AI の下書きの扱い（出版社の方針）を、S001 から S045 の番号で並べる（S023 は欠番）。引用原文・媒体と日付・URL・取得日・検証区分・ライセンスを記す。番号は振り直さない。台帳は通読せず、番号で検索して該当の項目だけ読む。
 
 全 45 件。すべて逐語の引用を持つ。区分の内訳は A 38 件、B 3 件、C 4 件。未検証の項目は番号を振らず、末尾の「よく引用されるが出典を確認できていないもの（U）」に表で置いた。
 
@@ -325,17 +325,6 @@
 - 検証区分: A
 - ライセンス: CC BY 4.0（リポジトリの LICENSE で確認。頁の脚注の表示は未確認）
 - 備考: 翻訳・機械翻訳を前提にした英語の規則。日本語の文章の相談にそのまま写さない。画面の文言の多言語化は designer-ux-writing の持ち分
-
-### S023 Write the Docs「Documentation principles」
-
-> Consider incorrect documentation to be worse than missing documentation.
-
-- 媒体・日付: Write the Docs の Documentation guide。リポジトリの当該ファイルの最終コミット 2024-09-11。頁に版番号なし
-- URL: https://www.writethedocs.org/guide/writing/docs-principles/
-- 取得日: 2026-11-22
-- 検証区分: A
-- ライセンス: CC BY-NC-SA 4.0（リポジトリ writethedocs/www の LICENSE.md で確認）。非営利条項があるので、短い引用にとどめ、本文を転載しない
-- 備考: コミュニティの公開ガイド。権威でなく、自称の原則集として扱う
 
 ### S024 Diátaxis「Start here」（4 つの種類の核）
 
