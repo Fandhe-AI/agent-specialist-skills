@@ -482,7 +482,7 @@
 - 使いどころ: FIDO Alliance が自らの標準をどう位置づけているかの確認のみ。効果の根拠には WebAuthn の仕様（S102）と NIST の文書（S099）を使う。
 - 備考: 区分の根拠・範囲: 団体の説明の頁。頁に並ぶ導入企業・ベンダー・団体自身の統計は自称で、一般化せず引用もしない（説明の部分は団体の文書なので A とした）。
 
-### S033 NIST SP 800-63B-3「Digital Identity Guidelines: Authentication and Lifecycle Management」（2017 年 6 月。2020 年 3 月の更新を含む。800-63-4 に置き換え済み）
+### S033 NIST SP 800-63B（2017 年版）「Digital Identity Guidelines: Authentication and Lifecycle Management」（2017 年 6 月。2020 年 3 月の更新を含む。800-63-4 に置き換え済み）
 
 > Verifiers SHOULD NOT impose other composition rules (e.g., requiring mixtures of different character types or prohibiting consecutively repeated characters) for memorized secrets. Verifiers SHOULD NOT require memorized secrets to be changed arbitrarily (e.g., periodically).
 
@@ -1338,7 +1338,7 @@
 
 > Verifiers SHOULD permit claimants to use the "paste" function when entering a password to facilitate password manager use when password autofill APIs are unavailable.
 
-- 媒体・日付: NIST SP 800-63B-4 の 3.1.1.2「Password Verifiers」の項。HTML 版は pages.nist.gov の公開版（取得時の頁のタイムスタンプは「Tue, 26 Aug 2025」。csrc の頁の表示は Date Published: July 2025）。前の版（SP 800-63B-3）の頁は、2025 年 8 月 1 日に 800-63-4 へ置き換えられたと表示する。csrc の頁の発行月（2025 年 7 月）、前の版の頁が置き換えを表示する日（2025 年 8 月 1 日）、HTML 版のタイムスタンプ（2025-08-26）は、頁の表示である。日付どうしの関係は確かめていない
+- 媒体・日付: NIST SP 800-63B-4 の 3.1.1.2「Password Verifiers」の項。HTML 版は pages.nist.gov の公開版（取得時の頁のタイムスタンプは「Tue, 26 Aug 2025」。csrc の頁の表示は Date Published: July 2025）。前の版（SP 800-63B。2017 年版）の頁は、2025 年 8 月 1 日に 800-63-4 へ置き換えられたと表示する。csrc の頁の発行月（2025 年 7 月）、前の版の頁が置き換えを表示する日（2025 年 8 月 1 日）、HTML 版のタイムスタンプ（2025-08-26）は、頁の表示である。日付どうしの関係は確かめていない
 - URL: https://pages.nist.gov/800-63-4/sp800-63b.html
 - 取得日: 2026-11-21
 - 検証区分: A
@@ -1426,7 +1426,7 @@
 | OWASP Top 10:2021 年版の本文、全版の項目の変化 | 2021 年版は使い方の頁（S090）だけ引いた。2003 年以降の全版の比較は行っていない | 2021 年版の文言は S090 の範囲だけ。版ごとの項目の変化は書かない |
 | OWASP Cheat Sheet の頁ごとの版番号 | 頁に版番号も日付も表示されない | リポジトリの最終コミット日で代える（Git の履歴で確かめられる） |
 | SSDF 版 1.2 の確定の有無 | 確定の記述が取れなかった（確定していない、とも確かめていない） | 版 1.1 を確定版、1.2 をドラフトと書き、確定の有無は取得日の時点で未確認と明記する |
-| NIST SP 800-63 の他の部（63-4 の本体・63A・63C）と、63B-3 との差分、2013 年の 800-63-2 の本文 | 63B-4（S099）と 63B-3（S033）の引用以外は取得していない。800-63-2 は目次の確認のみ | 版の差分は、引用で示す範囲に限る |
+| NIST SP 800-63 の他の部（63-4 の本体・63A・63C）と、63B（2017 年版）との差分、2013 年の 800-63-2 の本文 | 63B-4（S099）と 63B（2017 年版。S033）の引用以外は取得していない。800-63-2 は目次の確認のみ | 版の差分は、引用で示す範囲に限る |
 | NIST SP 800-63B-4 の発行に関わる日付 | csrc の頁の発行月は July 2025、前の版の頁の置き換えの表示日は 2025-08-01、HTML 版のタイムスタンプは 2025-08-26（S099）。日付どうしの関係は確かめていない | 3 つを頁の表示として並べる。項目の媒体の欄のとおり |
 | 「一人の人物の後悔の言葉」として流通するパスワード規則の話（NIST の旧版の著者） | 流通する出どころの記事（新聞）は取得していない。規則が SHOULD NOT へ転じ、SHALL NOT へ強まったこと（S033・S099）は一次で確認した | 後悔の言葉とその文面は使わない |
 | Secure by Design への外部の批判の一次、各社の誓約の中身と履行 | 作り手に責任を寄せる方針（S010）への外部の批判の一次は取れていない。誓約の履行は事業者の自称（S012） | 外部の批判として書かない |
