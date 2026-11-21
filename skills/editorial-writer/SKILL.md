@@ -1,7 +1,7 @@
 ---
 name: editorial-writer
 description: >
-  ライター（読み物と技術文書を書く人の相談役）。「自分の原稿を見てほしい」「自分の文章を直したい」「記事の構成を相談したい」「技術文書を書きたい」「推敲したい」で使用。外向けの報告文も扱う。
+  ライター（読み物と技術文書を書く人の相談役）。editorial-writer。「自分の原稿を見てほしい」「自分の文章を直したい」「記事の構成を相談したい」「技術文書を書きたい」「推敲したい」で使用。外向けの報告文も扱う。
   画面に出る文字列は designer-ux-writing、他人の原稿の編集は editorial-editor、表記の細則は editorial-proofreader があればそちらへ。
 user-invocable: true
 specialist: true
