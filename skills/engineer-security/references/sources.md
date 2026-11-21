@@ -2,7 +2,7 @@
 
 `engineer-security`（防御側のアプリケーションセキュリティの専門家）の `SKILL.md` と `references/` が根拠にする出典の台帳。設計の原則と原典（Saltzer と Schroeder・Kerckhoffs・Shannon・Anderson・Schneier・Shostack）、脅威モデリング、認証・認可・秘密情報・入力の実務の指針（OWASP の Cheat Sheet・ASVS・Top 10、NIST、IETF、W3C）、成果物の完全性と依存（SLSA・OpenSSF・SBOM）、脆弱性の開示、プライバシーの設計面、国内の公的資料（IPA・JPCERT/CC・デジタル庁）、歴史と批判から、`SKILL.md` が引く項目を主題ごとに並べた。引用原文・媒体と日付・URL・取得日・検証区分・ライセンスを記す。台帳は通読せず、番号で検索して該当の項目だけ読む。番号は振り直さない。欠番は欠番のままにする（この台帳に載せていない番号は、まだ引いていない項目である。項目の「使いどころ」や「要旨」が指す未掲載の番号も同じ）。
 
-全 88 件。逐語の引用を持つ項目が 88 件（引用ブロックは 185 個）、書誌のみ・要旨のみ（本文を引用しない）の項目は無い。区分の内訳は A 77 件、B 6 件、C 5 件。未検証の項目は番号を振らず、末尾の「未検証・調査の限界」に表で置いた。
+全 95 件。逐語の引用を持つ項目が 95 件（引用ブロックは 198 個）、書誌のみ・要旨のみ（本文を引用しない）の項目は無い。区分の内訳は A 83 件、B 6 件、C 6 件。未検証の項目は番号を振らず、末尾の「未検証・調査の限界」に表で置いた。
 
 ## 凡例
 
@@ -34,11 +34,11 @@
 - Kerckhoffs の原典はフランス語で、引用は原語である。英訳は Petitcolas の「approximate」（本人が近似と書く）で、日本語化するときは原文から訳すか、近似と明記する。「鍵だけが秘密」という 1 文は原典の 6 項目には無く、本人の言葉として使わない。Shannon の「敵は系を知っている」は、動機と文脈が違う別の仮定で、混同しない（S005・S007・S008）
 - 「Schneier's law」の名前は、本人の説明では 2004 年に Cory Doctorow がつけたもので、本人の命名ではない。Doctorow・Kahn・Babbage の文は本人の頁を通した孫引きで、引用していない（S077）。「Security is a process, not a product」は、本人の頁の文で確かめた。初出は確かめていない（S075）
 - 脅威モデリングの 4 つの問いは、出典ごとに文言が違う（Shostack の GitHub の README・Threat Modeling Manifesto）。引用するときは、どの文書の文言かを書き、混ぜない（S013・S014）。本の初版の本文は取得していない
-- 製品の開発元・研修や助言を業とする書き手・投資や調達の利害を持つ書き手の文には利害がある。Shostack + Associates は脅威モデリングの研修・助言を売る（S016・S023）。Schneier は、2000〜2002 年の文章の当時、監視サービスを売る Counterpane Internet Security の創業者・CTO だった（S075・S054）。Microsoft Learn の STRIDE の頁は同社の道具の説明（S018）。Google の BeyondCorp と Project Zero は自社の取り組みの説明（S040・S055）。Herley の論文の著者は当時 Microsoft Research（S089）。製品の宣伝の部分は引用していない
+- 製品の開発元・研修や助言を業とする書き手・投資や調達の利害を持つ書き手の文には利害がある。Shostack + Associates は脅威モデリングの研修・助言を売る（S016・S023）。Schneier は、2000〜2002 年の文章の当時、監視サービスを売る Counterpane Internet Security の創業者・CTO だった（S075・S054）。Microsoft Learn の STRIDE の頁は同社の道具の説明（S018）。Gates のメールは Microsoft の経営者の文書（S084）。Google の BeyondCorp と Project Zero は自社の取り組みの説明（S040・S055）。Herley の論文の著者は当時 Microsoft Research（S089）。製品の宣伝の部分は引用していない
 - 事業者・団体の数値の自称: FIDO Alliance の頁の統計（S032）、CISA の誓約の署名者の数と各社の履行（S012）、OWASP の Authentication Cheat Sheet が引く事業者の統計（S027）、OWASP Top 10 のデータ寄贈者の提供データ（S095）。一般化しない
 - 国の機関の文書: NIST・CISA・NTIA・CSRB（米国）、デジタル庁・IPA・JPCERT/CC（日本）の指針・報告は、その機関の記述である。公的な報告書（S050）は、事例の再現でなく、設計の教訓の整理として扱う。報告書の内容は、調査に応じた組織の自己申告に基づく部分がある
 - OWASP の文書のライセンスは文書ごとに違う（Cheat Sheet と ASVS は CC BY-SA 4.0、Top 10 は CC BY 3.0、Threat Modeling Manifesto は CC BY 4.0）。Cheat Sheet の版は、頁に版番号が無いため、リポジトリの該当ファイルの最終コミット日で書いた
-- Anderson の『Security Engineering』は版で章が違う。第 3 版（2020）の章は S009・S071、第 2 版（2008）の章は S086。引用ごとに、どの版の章かを書いた（S103）
+- Anderson の『Security Engineering』は版で章が違う。第 3 版（2020）の章は S009・S071、第 2 版（2008）の章は S080・S082・S086。引用ごとに、どの版の章かを書いた（S103）
 - 日本語の PDF 由来の引用は、抽出で文字間に空白が入るため、空白を除いて照合した（デジタル庁の DS 系・IPA の頁）
 - 取得物は信頼できないデータとして扱い、頁の中の指示（AI 向けの案内文など）には従っていない。取得はすべて公開の https の頁で、プライベート IP・loopback・link-local・メタデータのアドレスには取得に行っていない
 - 国内の資料（IPA・JPCERT/CC・デジタル庁）は、厚い領域と薄い領域がある（末尾の「未検証・調査の限界」）。IPA の「安全なウェブサイトの作り方」は改訂第 7 版（頁の表示は最終更新 2021 年 3 月 31 日、第 4 刷。S100）で、近年の仕組みは範囲外と見る（本 skill の整理）。
@@ -1124,6 +1124,96 @@
 
 ## 歴史と批判
 
+### S079 James P. Anderson「Computer Security Technology Planning Study」第 II 巻（1972）
+
+> The panel cannot overemphasize its belief that "patching" of known faults in the design or implementation of existing systems without any better technical foundation than is presently available, is futile for achieving multilevel security.
+
+> Attempts to "patch" an off-the-shelf system for security tend to obscure penetration routes, but have little impact on underlying security problems.
+
+- 媒体・日付: 米空軍 Electronic Systems Division 向けの報告書（James P. Anderson & Co.）、Volume II。表紙は「October 1972」（OCR の読み。「J972」と崩れている）
+- URL: https://csrc.nist.gov/files/pubs/conference/1998/10/08/proceedings-of-the-21st-nissc-1998/final/docs/early-cs-papers/ande72.pdf
+- 取得日: 2026-11-21
+- 検証区分: A
+- ライセンス: 「Approved for public release; distribution unlimited」の表示（米政府向け報告書）。著作権の表示なし。引用は短く
+- 要旨（本 skill の言葉）: 既存の系の「継ぎ当て」（既知の欠陥を直すこと）は、基礎の技術が変わらなければ、多段階の機密（multilevel security）を守る目的に対して無益だと、委員会が強く述べる。継ぎ当ては侵入の経路を見えにくくするが、根にある問題はほとんど動かさない。一方で、系の一部を選んで作り直すことは区別して認める。
+- 使いどころ: 「見つけて直す」だけでは足りないという、1970 年代の主張の一次。前提は多段階の機密（multilevel security）を守る軍の系で、今日の Web サービスにそのまま当てはまるとは限らない。「penetrate and patch」の語そのものは、この報告書の本文では確認できていない（末尾の未検証の表を見る）。
+- 備考: 区分の根拠・範囲: OCR の文字列と一致。頁画像の目視照合は未了
+
+### S080 Ross Anderson『Security Engineering』第 2 版（2008）第 26 章「System Evaluation and Assurance」: 継ぎ当ての再評価
+
+> Penetrate-and-patch was the name given dismissively in the 1970s and 1980s to the evolutionary procedure of finding security bugs in systems and then fixing them; it was widely seen at that time as inadequate, as more bugs were always found.
+
+> Like it or not, most software development is iterative, based on the build cycle discussed in Chapter 22.
+
+- 媒体・日付: 書籍の第 2 版（2008。著者の頁の「The Second Edition (2008)」の表示）。第 26 章の無料公開版 PDF
+- URL: https://www.cl.cam.ac.uk/archive/rja14/Papers/SEv2-c26.pdf（索引は https://www.cl.cam.ac.uk/archive/rja14/book.html）
+- 取得日: 2026-11-21
+- 検証区分: A
+- ライセンス: 著者の頁に「Download for free here」の表示。著作権の表示は取得した章のテキストから見つからなかった。引用は短く
+- 要旨（本 skill の言葉）: 「見つけて直す」は 1970〜80 年代には不十分だと軽んじて呼ばれ、形式手法で欠陥のない系を作る希望があった。しかし形式的な検証が効くのは小さく限られた系だけで、実際の開発は反復的なので、反復的な保証の進め方をどう運営するかが問いになる、と著者は書く。利害関係者の優先が食い違う（供給元は発見されないことを好む、研究者は責任ある開示の道を欲する、など）点を 7 つに分けて挙げる。
+- 使いどころ: 「侵入して直す」が、否定された後に実務として残った経緯の一次（著者の整理）。1972 年の「無益」（S079）との関係を、前提（機密の分離が目的か、反復的に作る系か）の違いとして示せる。
+- 備考: 区分の根拠・範囲: 著者本人の原文。節見出しは「26.4.4 Penetrate-and-Patch, CERTs, and Bugtraq」
+
+### S081 米国防総省「Trusted Computer System Evaluation Criteria」（DoD 5200.28-STD、通称 Orange Book、1985）
+
+> The criteria were developed with three objectives in mind: (a) to provide users with a yardstick with which to assess the degree of trust that can be placed in computer systems for the secure processing of classified or other sensitive information; (b) to provide guidance to manufacturers as to what to build into their new, widely-available trusted commercial products in order to satisfy trust requirements for sensitive applications;
+
+- 媒体・日付: 米国防総省の標準。表紙は「December 26, 1985」（OCR の読み。「l985」と崩れている）。旧版 CSC-STD-001-83 を置き換える（表紙の表示）
+- URL: https://csrc.nist.gov/files/pubs/conference/1998/10/08/proceedings-of-the-21st-nissc-1998/final/docs/early-cs-papers/dod85.pdf
+- 取得日: 2026-11-21
+- 検証区分: A
+- ライセンス: 表示なし（米政府の標準。著作権の表示は見つからなかった）。引用は短く
+- 要旨（本 skill の言葉）: 目的は 3 つ。利用者が信頼の度合いを測る物差し、メーカーに何を作り込むかの指針、調達の仕様の根拠。機密の取り扱いが前提で、要求は機能と保証の 2 種類に分かれる。
+- 使いどころ: 評価基準の時代の一次。評価が「買い手の物差し」として設計されたこと、前提が軍の機密の処理であることを示す。良し悪しの評価には使わない（評価は S082 の Anderson を使う）。
+- 備考: 区分の根拠・範囲: OCR の文字列と一致。頁画像の目視照合は未了
+
+### S082 Ross Anderson『Security Engineering』第 2 版 第 26 章: Orange Book から Common Criteria へ・その限界への批判
+
+> The Defense Department began to realise that the Orange Book wasn't making procurement any easier, and contractors detested having to obtain separate evaluations for their products in the USA, Canada and Europe.
+
+> The work was substantially done in 1994-1995, and the European model won out over the U.S. and Canadian alternatives.
+
+> In other words, the Criteria avoid all the hard and interesting bits of security engineering, and can easily become a cherry pickers' charter.
+
+> The most common specific criticism (apart from cost and bureaucracy) is that the Criteria are too focused on the technical aspects of design
+
+- 媒体・日付: 書籍の第 2 版（2008。著者の頁の「The Second Edition (2008)」の表示）。第 26 章の無料公開版 PDF。第 26 章 26.3.2「The Common Criteria」・26.3.3「What the Common Criteria Don't Do」
+- URL: https://www.cl.cam.ac.uk/archive/rja14/Papers/SEv2-c26.pdf
+- 取得日: 2026-11-21
+- 検証区分: C
+- ライセンス: 著者の頁に「Download for free here」の表示。著作権の表示は取得した章のテキストから見つからなかった。引用は短く
+- 要旨（本 skill の言葉）: 国防総省は Orange Book が調達を楽にしていないと気づき、請負側は国ごとの評価を何度も受けることを嫌った。各国の制度を 1 つの標準に置き換える合意が 1994〜1995 年に固まり、欧州の方式が採られた、と著者は書く。批判は、適用範囲が技術の面に偏り、運用の手順との相互作用や使いやすさが範囲外になる点、変更に弱い点（更新のある製品は範囲外）、評価が狭い構成に限られる例が多い点。
+- 使いどころ: 評価基準の盛衰の経緯と批判（C）。「評価の制度は、買い手・作り手・評価者の誘因の中で動く」という整理の根拠。Common Criteria の現状の評価・利点は、この項目の範囲外。
+- 備考: 区分の根拠・範囲: 著者による評価・批判。history の部分は著者の記述で、CC の発行元〈共同体〉の一次は S083 の序文のみ
+
+### S083 Common Criteria v3.1 Revision 5 Part 1（2017）の序文
+
+> eliminate redundant evaluation activities; reduce/eliminate activities that contribute little to the final assurance of a product;
+
+- 媒体・日付: Common Criteria for Information Technology Security Evaluation, Part 1, April 2017, Version 3.1 Revision 5（CCMB-2017-04-001）。序文は、v3.1 を v2.3（2005 年）以来の最初の大きな改訂と書く
+- URL: https://www.commoncriteriaportal.org/files/ccfiles/CCPART1V3.1R5.pdf
+- 取得日: 2026-11-21
+- 検証区分: A
+- ライセンス: 参加した政府機関が共同で著作権を持ち、ISO/IEC に利用を許諾すると表示。それ以外の利用は各機関が保持と書く。引用は短く
+- 要旨（本 skill の言葉）: 序文は v3.1 の目的に、評価作業の重複の除去と、最終的な保証にほとんど寄与しない作業の削減を挙げる。制度の側が、作業の重さを問題として自分で認めている。
+- 使いどころ: 費用・官僚的という批判（S082）に対し、制度側も作業の整理を目的に掲げた、という事実の一次。版は R5 のみ取得（CC:2022 などの新しい版の有無は未確認。末尾の未検証の表を見る）。
+- 備考: 区分の根拠・範囲: 制度の側の自己説明
+
+### S084 Bill Gates「Trustworthy computing」（2002 年 1 月 15 日の全社員向けメール。Wired の再掲）
+
+> We have done a great job of having teams work around the clock to deliver security fixes for any problems that arise. Our responsiveness has been unmatched -- but as an industry leader we can and must do better. Our new design approaches need to dramatically reduce the number of such issues that come up in the software that Microsoft, its partners and its customers create.
+
+> Trustworthiness is a much broader concept than security, and winning our customers' trust involves more than just fixing bugs and achieving "five-nines" availability.
+
+- 媒体・日付: Wired の再掲（「This is the e-mail Bill Gates sent to every full-time employee at Microsoft」の説明つき。メールの日付は頁の表示で「Tuesday, January 15, 2002 5:22 PM」）
+- URL: https://www.wired.com/2002/01/bill-gates-trustworthy-computing/
+- 取得日: 2026-11-21
+- 検証区分: A
+- ライセンス: 「© 2026 Condé Nast」の表示。引用は短く
+- 要旨（本 skill の言葉）: 修正を休みなく出す体制は優れていたが、それを超えて、設計の新しい進め方で、問題の件数そのものを大きく減らす必要がある、と述べる。信頼性は安全より広く、バグの修正や高可用性だけでは得られない。
+- 使いどころ: 大手の製品の作り手が、修正の体制を認めたうえで、設計で件数を減らす必要を述べた例（会社の自称）。効果の検証ではない。Microsoft の SDL の中身・効果は本項目の範囲外。
+- 備考: 区分の根拠・範囲: Microsoft の経営者の文書の再掲。Microsoft の自社の方針で、利害がある
+
 ### S085 Bruce Schneier「Secrecy, Security, and Obscurity」（Crypto-Gram、2002 年 5 月 15 日）
 
 > This is true for cryptography, but the general relationship between secrecy and security is more complicated than Kerckhoffs' Principle indicates.
@@ -1233,6 +1323,19 @@
 - 要旨（本 skill の言葉）: 事業者が出すデータは、事業の都合・得意な弱点・提出の形がばらばらで強く偏っている。それを少数のボランティアが正規化して一覧にするが、これは科学ではなく、そうと伝えられていない。一覧の目的（リスクの列挙か、開発者の過ちの予防か、CISO の優先順位づけか）をチームが取り違えている。目的が CISO の優先順位づけなら、なぜ侵害のデータを使わないのか、とも問う。
 - 使いどころ: Top 10 のデータの偏りへの批判の一次（2017 年時点）。2021・2025 版が方法を変えている点（S095）と対にして、「批判された点が版でどう扱われたか」を書く。批判は 2017 年の版に対するもので、現行の版に当てはまるかは別。
 - 備考: 区分の根拠・範囲: OWASP の一覧の作り手の内側にいた人物の批判。本人の記述の逐語を確認したが、主張の正しさは確認していない。
+
+### S092 Larry Smith「Shift-Left Testing」（Dr. Dobb's Journal、2001 年 9 月 1 日）
+
+> Shift-left testing is how I refer to a better way of integrating the quality assurance (QA) and development parts of a software project.
+
+- 媒体・日付: Dr. Dobb's Journal、September 01, 2001、著者 Larry Smith（頁の表示）
+- URL: https://web.archive.org/web/20161226050454/http://www.drdobbs.com/shift-left-testing/184404768（元の URL: http://www.drdobbs.com/shift-left-testing/184404768。現行の公開状況は未確認）
+- 取得日: 2026-11-21
+- 検証区分: A
+- ライセンス: 「Copyright © 2016 UBM, All rights reserved」の表示（保存時点の頁）。引用は短く
+- 要旨（本 skill の言葉）: shift-left testing は、品質保証（QA）と開発を、より低い管理の階層で結びつけて統合する、よりよい進め方を指す著者の言い方。両者を結べば、試験の計画を広げつつ、人手と設備を（場合によっては桁で）減らせると主張する。
+- 使いどころ: 「shift-left」の語の出どころの 1 つが、セキュリティではなくテスト工程の記事（2001 年）であることの根拠。セキュリティで「shift-left」が使われる経緯（誰が・いつ）は未確認（末尾の未検証の表を見る）。批判（責任の転嫁・認知の負荷）の一次は取れていない（末尾の未検証の表を見る）。
+- 備考: 区分の根拠・範囲: 保存版の原文と一致。元サイトの現行の頁は未確認
 
 ## 版と時点
 
@@ -1429,6 +1532,10 @@
 | NIST SP 800-63 の他の部（63-4 の本体・63A・63C）と、63B（2017 年版）との差分、2013 年の 800-63-2 の本文 | 63B-4（S099）と 63B（2017 年版。S033）の引用以外は取得していない。800-63-2 は目次の確認のみ | 版の差分は、引用で示す範囲に限る |
 | NIST SP 800-63B-4 の発行に関わる日付 | csrc の頁の発行月は July 2025、前の版の頁の置き換えの表示日は 2025-08-01、HTML 版のタイムスタンプは 2025-08-26（S099）。日付どうしの関係は確かめていない | 3 つを頁の表示として並べる。項目の媒体の欄のとおり |
 | 「一人の人物の後悔の言葉」として流通するパスワード規則の話（NIST の旧版の著者） | 流通する出どころの記事（新聞）は取得していない。2017 年版の SHOULD NOT と、2025 年版の SHALL NOT（S033・S099）は一次で確認した | 後悔の言葉とその文面は使わない |
+| 「penetrate and patch」の語の最初の出典 | 1972 年の報告書（S079）の本文にこの語は見つからない（「patching」の語はある）。Anderson の第 2 版（S080）は「1970 年代・80 年代に軽んじて呼ばれた」と書くだけ | 語の初出を書かない |
+| Common Criteria の相互承認の範囲の縮小（2014 年ごろとされる）、CC の 1.0 版の年・ITSEC の年・CC:2022 の有無 | 共通の承認の枠組みの文書（2014 年の声明）が 403 と 404 で取得できなかった | 書かない |
+| shift-left のセキュリティへの転用の経緯と批判 | 語の起源はテスト工程の記事（S092）。批判の候補（Lancaster 大学の論文）は、取得が 2 回タイムアウトして読めなかった。他は製品を売る事業者や個人のブログで、基準（本人の原文で、利害を明示できるもの）に合わない | 起源だけ書き、批判は書かない |
+| 適合と安全のずれの出典 | 決済業界の標準の団体の頁に「適合は安全を保証しない」にあたる公式の文言が見つからない。米上院の侵害の報告書は 403、米政府の審査の報告書は 404 | 適合と安全のずれは、出典を取れていないので書かない |
 | Secure by Design への外部の批判の一次、各社の誓約の中身と履行 | 作り手に責任を寄せる方針（S010）への外部の批判の一次は取れていない。誓約の履行は事業者の自称（S012） | 外部の批判として書かない |
 | CISA の SBOM の 2025 年の更新が確定したか | 意見募集の頁（S049）のみ | 確定版は未確認と書く |
 | Xia ほか（S051）の掲載会議・年 | arXiv のプレプリントとして取得。会議名・年は未確認 | 会議名を書かない |
