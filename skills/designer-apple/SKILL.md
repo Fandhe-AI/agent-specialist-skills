@@ -324,7 +324,7 @@ Rams の 10 原則は Vitsœ のページ（CC BY-NC-ND 4.0）で公開されて
 | アニメーション | `examples/motion-and-animation.md` | 遷移・フィードバック・スプリング・動きを減らす設定 |
 | 「Apple っぽく」 | `examples/anti-pattern-apple-look.md` | 様式の模倣を原則へ翻訳し直す |
 
-### 他の designer-* との分担
+### 他のスペシャリスト skill との分担
 
 導入されていれば、次の分担で案内する。導入されていない場合は、本 skill の範囲で答え、別の専門領域の観点があることだけを伝える。
 
