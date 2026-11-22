@@ -418,6 +418,10 @@ specialist: true
 | designer-industrial・designer-creative-coding | 物理製品・WebGL | 現場の端末の誤操作の接点だけ。ほぼ範囲外 | なし |
 | designer-ux-writing | 文言の書き方・用語集・ボイスとトーン・敬語・状態の文言 | 業務画面の状態（空・エラー・権限なし）の情報設計と、表の中の表記（`references/jp-notation.md`） | なし（名詞止めなどの文体は jp-notation と重なる。業務画面は本 skill、画面全般は ux-writing） |
 | designer-accessibility | 達成基準での監査・支援技術での確認 | 表・並べ替え・フォーカスの a11y の実装の要点 | なし（監査と、表・一括操作の支援技術での確認は accessibility） |
+| engineer-architecture | 一覧の裏の検索や集計の構成・データモデル・認可の置き場所 | 業務画面の情報設計 | なし（データと構成は architecture） |
+| engineer-security | 権限の方針の安全性 | 業務画面の権限と操作の記録の見せ方 | なし（方針の安全性は security） |
+| engineer-infrastructure | 運用の記録（ログ・警報）の設計 | 業務画面の設計と、操作の記録の見せ方 | なし（ログ・警報の設計は infrastructure） |
+| product-manager | 何を作るかの判断の整理と成果指標 | 画面に載せる指標の選別 | なし（何を作るか・何を測るかの判断の整理は product-manager） |
 
 ### 付属ファイルの索引
 
