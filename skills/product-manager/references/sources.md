@@ -1,15 +1,15 @@
 # product-manager 出典台帳
 
-`product-manager`（何を作るかを決める人の判断を、選択肢・判断の基準・確かめる前提・記録の形として整えるプロダクトマネージャーの相談役）の `SKILL.md` が根拠にする出典の台帳。このファイルには、`SKILL.md` が引く項目だけを写した。ディスカバリー、問題と解決策を分ける考え方、優先順位の付け方と枠組みの限界、成果と出力・機能を作る工場への批判、指標の決め方と指標を目標にする害、作らない・止める判断、関係者との合意とロードマップ、記録、政府の実務の指針の出典を、S 番号の順に並べる。引用原文・媒体と日付・URL・取得日・検証区分・ライセンスを記す。番号は振り直さず、欠番は欠番のままにする。台帳は通読せず、番号で検索して該当の項目だけ読む。
+`product-manager`（何を作るかを決める人の判断を、選択肢・判断の基準・確かめる前提・記録の形として整えるプロダクトマネージャーの相談役）の `SKILL.md` と付属ファイル（`history.md`・`review-checklist.md`）が根拠にする出典の台帳。このファイルには、これらが引く項目だけを写した。プロダクトマネジメントの役割の来歴と「CEO of the product」の言い回しへの批判、ディスカバリー、問題と解決策を分ける考え方、優先順位の付け方と枠組みの限界、成果と出力・機能を作る工場への批判、指標の決め方と指標を目標にする害、作らない・止める判断、関係者との合意とロードマップ、記録、政府の実務の指針の出典を、S 番号の順に並べる。引用原文・媒体と日付・URL・取得日・検証区分・ライセンスを記す。番号は振り直さず、欠番は欠番のままにする。台帳は通読せず、番号で検索して該当の項目だけ読む。
 
-全 49 件（欠番あり。欠番は S001〜S005、S007〜S009、S012、S014〜S016、S028、S031〜S032、S038、S042〜S043、S063、S069）。逐語の引用を持つ項目が 43 件（引用ブロックは 87 件）、「要旨のみ」（逐語を置かない項目）が 6 件で、うち書誌のみが 1 件。区分の内訳は A 36 件、B 7 件、C 6 件。未検証の項目は番号を振らず、末尾の「よく引用されるが出典を確認できていないもの（U）」に表で置いた。
+全 56 件（欠番あり。欠番は S004、S012、S014〜S016、S028、S031〜S032、S038、S042〜S043、S063、S069）。逐語の引用を持つ項目が 50 件（引用ブロックは 98 件）、「要旨のみ」（逐語を置かない項目）が 6 件で、うち書誌のみが 1 件。区分の内訳は A 37 件、B 8 件、C 11 件。未検証の項目は番号を振らず、末尾の「よく引用されるが出典を確認できていないもの（U）」に表で置いた。
 
 ## 凡例
 
 - 検証区分。区分は、文を書いた人ではなく、取得した頁の持ち主で決める
   - A: 頁の持ち主（著者本人・発行元・公的機関・公式サイト・運営元）の原稿から取得し、引用が、字形をそろえたうえで、保存した原稿から抽出した文字列に部分一致することを、機械で照合した。引用が取得日の時点で頁にあることの確認であり、主張の正しさの保証ではない。自分の枠組みや主張を本人が述べた頁と、推進側・作り手が自分で書いた留保・限界も、頁の持ち主が本人なので A とする。PDF は抽出した文字列との一致で照合し、頁画像の目視照合はしていない。引用ブロックの無い区分 A の項目は、取得した原稿を読んで要旨にした（機械の照合の対象外）。HTML は、コメント・script・style を除いた本文との一致で、頁に見えない文字列は照合の対象にしない
-  - B: 保存版・抄録・要旨のみ。次の 3 通りがある。(1) 第三者の置き場に置かれた写し（S037）。引用は写しの本文と一致したが、元の原本と同じとは限らない。(2) 抄録だけを読んだもの（S025、S026、S044）。引用は抄録の文に限り、論文の本文の内容は確かめていない。(3) 逐語を置かない「要旨のみ」の項目（S024、S040、S041）。区分 A の S021・S035 と区分 C の S039 も、逐語を置かない要旨のみの項目。非営利条項のもの、原典を取得できなかったもの、孫引きの引用を含むものが入る。要旨の言葉は本 skill 側のもので、発言者の発言ではない
-  - C: 批判側・二次資料・転記・当事者の回想（宣伝を含む）・百科事典の記述（S019、S020、S023、S036、S039、S055）。ほかの人の主張や枠組みへの個人の批判、来歴の調査、宣伝を含む回想が入る。引用が逐語であることのみ確認し（引用ブロックのある項目）、主張の正しさ・因果は確認していない
+  - B: 保存版・抄録・要旨のみ。次の 3 通りがある。(1) 第三者の置き場に置かれた写し（S005、S037）。引用は写しの本文と一致したが、元の原本と同じとは限らない。(2) 抄録だけを読んだもの（S025、S026、S044）。引用は抄録の文に限り、論文の本文の内容は確かめていない。(3) 逐語を置かない「要旨のみ」の項目（S024、S040、S041）。区分 A の S021・S035 と区分 C の S039 も、逐語を置かない要旨のみの項目。非営利条項のもの、原典を取得できなかったもの、孫引きの引用を含むものが入る。要旨の言葉は本 skill 側のもので、発言者の発言ではない
+  - C: 批判側・二次資料・転記・当事者の回想（宣伝を含む）（S002、S003、S007、S008、S009、S019、S020、S023、S036、S039、S055）。ほかの人の主張や枠組みへの個人の批判、転記、来歴の調査、宣伝を含む回想が入る。引用が逐語であることのみ確認し（引用ブロックのある項目）、主張の正しさ・因果は確認していない
   - U: 未検証。事実・引用として使わない。表に集め、番号を振らない
   - 本人の発言として逐語の引用で示すのは区分 A だけで、区分 B・C は要旨で使う。B・C の項目の引用ブロックは、書かれた言葉が逐語であることの記録で、本人の発言の代わりではない
 - 使うときの注意
@@ -19,6 +19,7 @@
   - 政府の指針（S056、S057、S058、S059、S060、S061、S062、S064、S065、S066、S067、S068）は、その国の公共サービスの指針で、民間の製品の義務ではない。英国政府・米国連邦政府・日本の行政で前提が違う。Shape Up の方法（S046、S047、S048、S053）は 1 つの会社（Basecamp）の運用で、小さなチームの特定の作り方を前提にしている
   - 古い記事と新しい記事: SVPG の 2006〜2009 年の記事（S011・S045・S049）は、筆者の最新の見解と同じとは限らない。2025〜2026 年の記事（S029・S050）は、長く確かめられた通説にしない。媒体・日付に年を書いた
   - 指標の言葉の帰属: 「When a measure becomes a target, it ceases to be a good measure」は Strathern の地の文（S037）で、Goodhart の文ではない。Goodhart の原典は取得できていない（S040）。Campbell の論文は非営利条項のため要旨のみ（S041）
+  - 事例と来歴: P&G の覚え書き（S002・S003）と Microsoft の program manager の職能（S005）は、出典が書く範囲までで、現在の PM の職務の良し悪しを決めるものではない。覚え書きの 2 つの転記は文面が違う（S002・S003）。「覚え書きが brand management を発明した」は通説（lore）とされる（S001）。同じ論文は、20 世紀前半の代理店の実践はほとんど知られていないと書く
   - 帰属が確かめられない言葉（「速い馬」・「ドリルでなく穴」・「CEO of the product」の初出）は、発言者の言葉として載せない。確かめられた範囲は、U の表と S006・S018・S020・S021 の備考に書いた
   - 数値（GOV.UK の期間の目安と指標の数、Shape Up の期間の値など）は出典の側の値で、skill の目標値にしない。この台帳には、これらの数値を写していない
   - 有償の書籍は、本文を取得していない。書籍の本文を本人の文として書かない
@@ -32,6 +33,54 @@
 
 ---
 
+### S001 Stefan Schwarzkopf「Turning Trade Marks into Brands: how Advertising Agencies Created Brands in the Global Market Place, 1900-1930」
+
+> While historians and management students are familiar with the lore of how an internal memo at Procter & Gamble ‘invented’ brand management in 1931 (Fullerton, Low 1994; Dyer et al. 2004), little is known about how advertising agencies conceptualised and practiced branding during the early parts of the twentieth century.
+
+- 媒体・日付: Queen Mary, University of London の Centre for Globalization Research、CGR Working Paper 18、2008 年 8 月。筆者は Stefan Schwarzkopf。引用は抄録の 1 文
+- URL: https://cgr.sbm.qmul.ac.uk/CGRWP18.pdf
+- 取得日: 2026-11-22
+- 検証区分: A（頁の持ち主の原稿から取得し、保存した原稿と照合した。この文献の引用は 1 文）
+- ライセンス: 表示なし。短い引用に留める（1 文）
+- 備考: 範囲: 20 世紀前半の広告代理店のブランドの実践を論じる経営史のワーキングペーパー。査読の有無は頁で確かめていない。引用は 1 文が長いが 1 文と数えた。本文は 1931 年の P&G を、brand management が管理技法として正式に確立された時点として著者・年の引用つきで書くが（引用の Fullerton・Low 1994、Dyer ほか 2004 は参考文献表に書誌があるだけで未取得）、論文の主題は代理店の実践で、覚え書きの内容の評価ではない。使い方（本 skill の整理）: 「覚え書きが brand management を発明した」と書かず、「通説（lore）とされる（S001）。同じ論文は、20 世紀前半の代理店の実践はほとんど知られていないと書く」と書く
+
+### S002 Neil McElroy の覚え書き（1931）の転記（Sasank Chilamkurthy「Classic Papers」）
+
+> In past years the brand men have been forced to do work that should have been passed on to assistant brand men, if they had been available and equal to the job.
+
+> This outline does not represent the situation as it is but as we will have it when we have sufficient man power.
+
+- 媒体・日付: 個人ブログの転記頁。頁は「Neil McElroy | 1931 May」と表示する（1931 は覚え書きの年の表示で、転記の公開日は頁から取得していない）。転記者の注釈（強調）を含む。覚え書きの原本（P&G の社内文書）は未確認
+- URL: https://chsasank.github.io/classic_papers/neil-mcelroy-brand-men.html（chsasank.com へ転送）
+- 取得日: 2026-11-22
+- 検証区分: C（批判・論評・転記・二次資料・回想のいずれか。引用が逐語であることだけを確認した。この文献の引用は 2 文）
+- ライセンス: 頁末に「All content copyright Sasank Chilamkurthy © 2025 • All rights reserved」の表示。覚え書き自体の権利は頁に書かれていない。短い引用に留める（2 文）
+- 備考: 範囲: 1931 年の P&G の社内の覚え書きの、第三者による転記。ブランドごとの担当者（brand man）と補佐（assistant brand man）の職務を述べる。覚え書きは、書かれた姿が現状ではなく人手が足りたときの姿だと断る（引用の 2 文目）。転記の本文に「priorit」「roadmap」の語は出ない（検索で確認）。現在の PM の職務と覚え書きの職務を同じものとして書かない。S003 の転記と文面が一致しない箇所がある
+
+### S003 Kevin Gee「Letter #95: Neil McElroy, 1931」（A Letter a Day）
+
+> In the past years the brand men have been forced to do work that should have been passed on to assistant brand men, if they had been available and equal to the job.
+
+- 媒体・日付: Substack「A Letter a Day」。Letter #95、2023-06-27（記事の日付で、覚え書きの年の 1931 ではない）。筆者は Kevin Gee
+- URL: https://aletteraday.substack.com/p/letter-95-neil-mcelroy-1931
+- 取得日: 2026-11-22
+- 検証区分: C（批判・論評・転記・二次資料・回想のいずれか。引用が逐語であることだけを確認した。この文献の引用は 1 文）
+- ライセンス: 頁に「© 2026 KG」の表示。短い引用に留める（1 文）
+- 備考: 範囲: S002 と同じ覚え書きの、別の転記。S002 の同じ文と比べると、「In past years」が「In the past years」になっていて、文面が違う。どちらも原本を示さない。覚え書きの文面を使うときは、転記の差を注記する。McElroy の 1931 年当時の地位は、この台帳では確かめていない
+
+### S005 Steven Sinofsky「PM at Microsoft」（Microsoft TechTalk。UMich の授業頁にある保存版）
+
+> Program managers got started at Microsoft while developing Excel for the Macintosh.
+
+> So at Microsoft a new role was created in Program Management with the explicit goal of partnering with development and working through the entire product cycle as the advocate for end-users and customers.
+
+- 媒体・日付: Microsoft の TechTalk ブログの記事、筆者表示は steven_sinofsky、2005-12-16。取得したのは UMich の授業の資料頁に置かれた Archive Team の保存版（2017-03-30〜2019-02-14 の捕捉）で、原本の URL の現存は確かめていない。保存版のコメント欄は 2007 年のものを含む
+- URL: https://web.eecs.umich.edu/~weimerw/2022-481W/readings/PM%20at%20Microsoft%20%E2%80%93%20Steven%20Sinofsky's%20Microsoft%20TechTalk.html
+- 取得日: 2026-11-22
+- 検証区分: B（保存版（第三者の置き場の写し。原本と同じかは未確認）。この文献の引用は 2 文）
+- ライセンス: 保存版の頁に「© 2019 Microsoft」の表示。短い引用に留める（2 文）
+- 備考: 範囲: Microsoft のソフトウェア開発の職能（program manager）の成り立ちを、筆者本人が書いたもの。筆者は、自分の経験に基づく分析的な記述だと断る。他社で「product manager」と呼ばれる職（需要を作る・マーケティング側）とは別の系統だと同じ文書が書き、職名の「manager」に注意を促す。保存版が原本と同じかは確かめていない。他の資料での裏づけは取れていない
+
 ### S006 Ben Horowitz「Good Product Manager/Bad Product Manager」（a16z の再掲）
 
 > Warning: This document was written 15 years ago and is probably not relevant for today’s product managers.
@@ -44,6 +93,43 @@
 - 検証区分: A（頁の持ち主の原稿から取得し、保存した原稿と照合した。この文献の引用は 2 文）
 - ライセンス: 頁に「© 2026 Andreessen Horowitz」の表示。短い引用に留める（2 文）
 - 備考: 範囲: 新興企業の社内文書として書かれた、PM への期待の文書。「CEO of the product」の言い回しの出どころの 1 つだが、初出とは確かめていない。初出の年と共著者（1998 年、David Weiden とする資料がある）は、この頁に出ず、Khosla Ventures の PDF は 404 で取得できず未確認。本人が付けた注意書きを、言い回しと並べて示す
+
+### S007 Martin Eriksson「Product managers — you are not the CEO of anything」（Mind the Product）
+
+> Unless you’re the founder and the product manager at the same time, you are not the CEO of anything.
+
+> Product managers simply don’t have any direct authority over most of the things needed to make their products successful — from user and data research through design and development to marketing, sales, and support.
+
+- 媒体・日付: Mind the Product の記事、2017-03-15。筆者は Martin Eriksson
+- URL: https://www.mindtheproduct.com/product-managers-not-ceo-anything/
+- 取得日: 2026-11-22
+- 検証区分: C（批判・論評・転記・二次資料・回想のいずれか。引用が逐語であることだけを確認した。この文献の引用は 2 文）
+- ライセンス: 頁に「© 2026 Pendo.io, Inc. All rights reserved.」の表示。短い引用に留める（2 文）
+- 備考: 範囲: 実務家 1 人の意見（PM は直接の権限を持たない、という論旨）。記事は Ken Norton と Mina Radhakrishnan の発言を引くが孫引きなので引かない
+
+### S008 Phillip Keiken「The great fallacy: “I’m the CEO of the product!”」（Mind the Product）
+
+> Product managers have a shared responsibility, but do not have sole decision rights.
+
+> A product manager should not have sole decision rights.
+
+- 媒体・日付: Mind the Product の Community Post、2023-09-07。筆者は Phillip Keiken（頁の肩書は Farm Credit Services of America の Senior Vice President of Digital Strategy）
+- URL: https://www.mindtheproduct.com/the-great-fallacy-im-the-ceo-of-the-product/
+- 取得日: 2026-11-22
+- 検証区分: C（批判・論評・転記・二次資料・回想のいずれか。引用が逐語であることだけを確認した。この文献の引用は 2 文）
+- ライセンス: 頁に「© 2026 Pendo.io, Inc. All rights reserved.」の表示。短い引用に留める（2 文）
+- 備考: 範囲: 実務家 1 人の意見（金融の事業会社の経営層の立場）。PM が CEO に似た特性を持つこと自体は否定せず、責任は共有でも単独の決定権は持たない、と論じる。「Product Trio」と「CEO」の比喩が両立しないという論証は筆者のもの
+
+### S009 Kimberly Shyu「Stop calling product managers “CEOs of the product”」（LogRocket）
+
+> A real CEO has budgetary power, a deep network, and years of cross-functional experience.
+
+- 媒体・日付: LogRocket Blog の記事、2026-05-27。筆者は Kimberly Shyu（頁の肩書は deep tech の product leader）
+- URL: https://blog.logrocket.com/product-management/ceo-of-product-metaphor/
+- 取得日: 2026-11-22
+- 検証区分: C（批判・論評・転記・二次資料・回想のいずれか。引用が逐語であることだけを確認した。この文献の引用は 1 文）
+- ライセンス: 表示なし（頁に個人の意見である旨の注記あり）。短い引用に留める（1 文）
+- 備考: 範囲: 実務家 1 人の意見。LogRocket は製品分析の会社の公式ブログ。頁は、McElroy の覚え書きが P&G の事業部の制度につながったことと、Horowitz と David Weiden が 1998 年に定義したことを書くが、この台帳では裏づけを確かめておらず（S002・S006 を参照）、来歴としては使わない
 
 ### S010 Marty Cagan「The Four Big Risks」（SVPG）
 
@@ -664,12 +750,15 @@ skill では事実・引用として使わない。番号を振らない。未�
 | 「顧客に聞いたら『もっと速い馬』と言われた」（Henry Ford の発言とされる言葉） | Ford の発言と確かめられていない。Quote Investigator（S020）は、Ford に結びつく最も早い記録を 1999 年の発言とし、Ford の名で書かれた最初を 2001 年の読者の手紙とする。The Henry Ford（S021）は、Ford にさかのぼれると十分に確かめられていないと書く。Steve Jobs の発言として流布する版は取っていない（未照合）。Ford の発言として載せない。論点を言うときは「帰属が疑わしい通説」と注記するか、言葉を使わない |
 | 「顧客はドリルが欲しいのではなく穴が欲しい」 | Christensen Institute の頁（S018）に当該の語がない（「drill」は 0 件）。Theodore Levitt などへの帰属は、原典に当たれていない。載せない |
 | 「プロダクトマネージャーはプロダクトの CEO」の初出と共著 | a16z の再掲（S006）は、2012 年の日付と「15 年前に書かれた」注意書きを書くが、初出の年と共著者は書かない。1998 年・共著者ありとする資料は、頁では裏づけを確かめていない。Khosla Ventures の PDF は 404 で取得できなかった。初出として載せない |
+| McElroy の覚え書き（1931）の原本 | 公開の原本を取得できていない。P&G の文書館にあるとの検索の要約は未確認。覚え書きの日の日付（5 月 13 日とする検索の要約）は、取得した頁が「1931 May」までなので書かない。Alexander Jarvis の紹介頁は、覚え書きの文を載せない要旨で、使わない。HBS Working Knowledge の P&G の記事は取得を拒否された（403・404）。取得できたのは 2 つの転記（S002・S003）だけで、文面の差は備考に書いた |
+| Fullerton・Low（1994）、Dyer ほか（2004） | S001 の抄録・本文の引用と参考文献表に書誌が挙がるだけで、本文は取得していない。載せない |
 | 「When a measure becomes a target, it ceases to be a good measure」 | Strathern の地の文（S037）で、Goodhart の文ではない。Goodhart の 1975 年の原文は取得できていない（S040）。Wikipedia が挙げる原文は孫引きで、載せない。Goodhart の言葉として載せない |
 | 狩野モデルの図・質問票の様式・呼称の由来 | 1984 年の論文の PDF はログインを求められ、本文を取得できていない（回避していない）。抄録（S025）にない。載せない |
 | OKR・RICE・北極星指標・JTBD の有効性・精度を測った査読研究 | 検索では実務家のブログとベンダーの記事が中心で、見つからなかった。批判と擁護は、実務家の意見として扱う |
 | RICE・ICE へのほかの批判と擁護（Itamar Gilad の ICE・Confidence Meter、Goetzmann・Khan の元記事、擁護側の記事）、MoSCoW・WSJF・Opportunity Scoring | 推測した URL が 404、または取得していない。S023 は Goetzmann・Khan に依拠すると書くだけで、元の記事は未取得。載せない |
 | Teresa Torres の「output から outcome へ」の専用の記事、North Star Metric と OKR の原典 | 推測した URL が 404 で、頁を探しきれていない。専用の一次資料は取得していない |
 | Amazon の PR/FAQ の公式の説明 | Amazon 自身の PR/FAQ の公式の説明と AWS の頁は、404・403 で取得できなかった。Vogels の記事（S054）と元社員の頁（S055）で代えた |
+| Ken Norton・Mina Radhakrishnan・Casey Winters の発言 | S007・S036 の記事が引く孫引きで、原典に当たれていない。載せない |
 | Rodamar「There ought to be a law! Campbell versus Goodhart」（Significance、2018）、Mikulić・Prebežac（2011） | 取得を拒否された（403）。検索の要約でしか見ていない。Campbell（S041）と Goodhart の先後は、確かめていない。載せない |
 | 「Google で OKR が報酬と結びついて gaming された」という話、方法の示されない頁にある OKR の効果の数値 | 一次の出典に着けなかった、または出典の方法が示されていない。載せない |
 | 「PM は CEO のミニチュア」「MVP は最小の機能」などの言い方 | 出典を取得して確かめていない。骨子にしない |
