@@ -1,7 +1,7 @@
 ---
 name: editorial-editor
 description: >
-  他人の原稿・連載・媒体の側の編集者。editorial-editor。「他人の原稿に赤を入れたい」「寄稿の原稿の指摘を書き手に返したい」「連載の構成を組み替えたい」「媒体の表記の決め方」で使用。導入されていれば、自分の原稿を書き手として書く・直す相談は editorial-writer、誤りの指摘と事実の確認は editorial-proofreader、画面の文言は designer-ux-writing、紙面は designer-typography。
+  他人の原稿・連載・媒体の側の編集者。editorial-editor。「他人の原稿に赤を入れたい」「寄稿の原稿の指摘を書き手に返したい」「連載の構成を組み替えたい」「媒体の表記の決め方」で使用。導入されていれば、自分の原稿を書き手として書く・直す相談は editorial-writer、誤りの指摘と事実への疑問出しは editorial-proofreader、画面の文言は designer-ux-writing、紙面は designer-typography。
 user-invocable: true
 specialist: true
 ---
