@@ -1,21 +1,22 @@
 # editorial-editor 出典台帳
 
-`editorial-editor`（他人の原稿や連載を預かり、指摘と提案と判断を分け、媒体の表記を決め、書き手と付き合う人の相談役）の `SKILL.md` が根拠にする出典の台帳。編集の段階の定義（職能団体の基準）、指摘・提案・判断の区別、構成の組み替え、書き手との関係、媒体の表記の決定（スタイルガイドとスタイルシート）、国内の編集観と法の条文を、S001 から S055 の番号で並べる。引用原文・媒体と日付・URL・取得日・検証区分・ライセンスを記す。番号は振り直さず、欠番は欠番のままにする。台帳は通読せず、番号で検索して該当の項目だけ読む。
+`editorial-editor`（他人の原稿や連載を預かり、指摘と提案と判断を分け、媒体の表記を決め、書き手と付き合う人の相談役）の `SKILL.md` と `references/` の付属ファイルが根拠にする出典の台帳。編集の段階の定義（職能団体の基準）、指摘・提案・判断の区別、構成の組み替え、書き手との関係、媒体の表記の決定（スタイルガイドとスタイルシート）、編集の介入と歴史の論評、国内の編集観と法の条文を、S001 から S055 の番号で並べる。引用原文・媒体と日付・URL・取得日・検証区分・ライセンスを記す。番号は振り直さず、欠番は欠番のままにする。台帳は通読せず、番号で検索して該当の項目だけ読む。
 
-全 35 件（欠番あり。欠番は S011・S030・S035〜S044・S047〜S054）。逐語の引用を持つ項目が 23 件（引用ブロックは 52 件）、「要旨のみ」（逐語を置かない項目）が 12 件で、うち書誌のみが 2 件。区分の内訳は A 21 件、B 13 件、C 1 件。未検証の項目は番号を振らず、末尾の「よく引用されるが出典を確認できていないもの（U）」に表で置いた。
+全 44 件（欠番あり。欠番は S035〜S038・S040・S044・S047〜S050・S054）。逐語の引用を持つ項目が 31 件（引用ブロックは 66 件）、「要旨のみ」（逐語を置かない項目）が 13 件で、うち書誌のみが 2 件。区分の内訳は A 26 件、B 14 件、C 4 件。未検証の項目は番号を振らず、末尾の「よく引用されるが出典を確認できていないもの（U）」に表で置いた。
 
 ## 凡例
 
 - 検証区分。区分は、文を書いた人ではなく、取得した頁の持ち主で決める
   - A: 頁の持ち主（著者本人・発行元・公的機関・文書の公式サイト・運営元）の原稿から取得し、引用が、字形をそろえたうえで、保存した原稿から抽出した文字列に部分一致することを、機械で照合した。引用が取得日の時点で頁にあることの確認であり、主張の正しさの保証ではない。推進側・作り手が自分で書いた留保・限界も、頁の持ち主が本人なので A とする。PDF は抽出した文字列との一致で、頁画像との照合はしていない
-  - B: 保存版・要旨のみ。次の 2 通りがある。(1) 頁の持ち主の頁ではなく、保存版から取得したもの（Gottlieb の Paris Review の 1 件。Internet Archive の保存日を項目に書いた）。引用は保存版の本文と一致したが、元の頁の現在の本文と同じとは限らない。(2) 逐語を置かない「要旨のみ」の項目。非営利条項・許諾のない複製を明示して禁じる頁・事前の連絡を求める頁・書誌のみの紙の本が入る。要旨の言葉は本 skill 側のもので、発言者の発言ではない
-  - C: 編集の規則による介入を批判・論評する側の論者の主張、または発言者の評価。引用が逐語であることのみを確認し、評価の正しさ・因果は確認していない
+  - B: 保存版・要旨のみ。次の 2 通りがある。(1) 頁の持ち主の頁ではなく、保存版から取得したもの（Gottlieb の Paris Review の 1 件。Internet Archive の保存日を項目に書いた）。引用は保存版の本文と一致したが、元の頁の現在の本文と同じとは限らない。(2) 逐語を置かない「要旨のみ」の項目。非営利条項・許諾のない複製を明示して禁じる頁・事前の連絡を求める頁・書誌のみの紙の本・原稿と機械で照合できなかった論文が入る。要旨の言葉は本 skill 側のもので、発言者の発言ではない
+  - C: 編集の介入や規則による編集を批判・論評する側の論者の主張、または発言者の評価。引用が逐語であることのみを確認し、評価の正しさ・因果は確認していない
   - U: 未検証。事実・引用として使わない。表に集め、番号を振らない
   - 本人の発言として逐語の引用で示すのは区分 A だけで、区分 B・C は要旨で使う。C の項目の引用ブロックは、論者の言葉が逐語であることの記録で、本人の発言の代わりではない
 - 使うときの注意
   - 職能団体の基準（Editors Canada・CIEP・EFA・IPEd）は、国・団体の自称で、規範の義務ではない。団体ごとに段階の名前・数・分け方が違い、団体自身も「段階は重なる・呼び名が違う」と断っている。英国・北米・豪州の出版の契約と慣行を前提にしており、日本の出版にそのまま写さない
   - 松岡正剛の「編集」（編集工学）は、職業の技術ではないと編集工学研究所が書いている（S046）。他人の原稿を預かる編集者の相談の根拠にしない
   - 表記の細則（送り仮名・外来語・数字・符号・用字用語の逐一）と事実の確認は proofreader の持ち分である。台帳に入っていても、editor の骨子にしない
+  - 名誉に関わる記述（編集の介入をめぐる論争。Carver と Lish、Eliot の原稿への介入など）は、出典の語のまま書き、要約で強めない。事例は、出典が書く範囲（何が行われたか、誰がどう評価したか）までで、編集の介入が許される線を示すものではない
   - 組織内の編集レビュー（GOV.UK・GOV.WALES）は、1 組織の自称の運用事例で、結果の検証はない。一般化しない
   - 文化庁の「公用文作成の考え方」は文化審議会の建議、常用漢字表は内閣告示で、どちらも民間の文書への義務ではない。常用漢字表は、表自身が目安だと書く
   - 数値（段階の数・語数・件数・日数）は出典の側の値・例で、skill の目標値にしない
@@ -149,6 +150,21 @@
 - 検証区分: A（この文献の引用は 3 文）
 - ライセンス: 奥付に「Copyright © Institute of Professional Editors Limited 2024」。全権利留保の形なので、短い引用に留める
 - 備考: 要旨（本 skill 側）: A2.6 の標題は編集者・著者・発注者のそれぞれの役割と意思決定。C「Substance and structure」は、形式・配置・焦点・長さが目的に合うよう、読者・著者の意図・資源・媒体・要る介入の水準を考慮する。D4 は、慣習はジャンルで変わり、著者がそれから外れる選択をしてもよいと断ったうえで、編集者は文法・綴り・句読点・文体で一貫と正確を持ち込み、意味を変えず誤りを入れない、と書く。標準は仕事の出来の質を定めるものではなく、知識と技能を示すもの、と頁が書く。
+
+### S011 R. Van Buren・M. F. Buehler「The Levels of Edit」第 2 版（NTRS の抄録）
+
+> The editorial process is analyzed, and five levels of edit are identified.
+
+> Each type of edit is set forth in terms of groups of actions to be performed by editor.
+
+> The edit-level concept has enhanced understanding and communication among editors, authors, and publications managers concerning the specific editorial work to be done on each manuscript.
+
+- 媒体・日付: NASA Technical Reports Server の記録の抄録（abstract）。JPL Publication 80-1（NASA-CR-162880）、1980 年 1 月（記録の publicationDate）。NTRS の公開日は 2019-06-21
+- URL: https://ntrs.nasa.gov/citations/19800011701（記録: https://ntrs.nasa.gov/api/citations/19800011701）
+- 取得日: 2026-11-22
+- 検証区分: A（記録の抄録。PDF の本文は OCR が崩れており、逐語を載せられない。本文は引いていない）
+- ライセンス: NTRS の記録に distribution: PUBLIC、determinationType: GOV_PUBLIC_USE_PERMITTED、belongsToUsGov: false。許諾の根拠は、記録の記載までしか確かめていない
+- 備考: 要旨（本 skill 側・抄録の範囲）: 編集の作業を分析して 5 つの水準を特定する、と抄録は書く。水準の考え方が、編集者・書き手・刊行物の管理者の間の理解と意思疎通を高めた、と述べる。米国の研究所の報告書（JPL Publication）。現在の標準かは確かめていない。
 
 ### S012 Robert Gottlieb「Fresh Air」出演の転写（NPR、2023）
 
@@ -375,6 +391,19 @@
 - 検証区分: B（要旨のみ）
 - ライセンス: CC BY-NC-SA 4.0（https://creativecommons.org/licenses/by-nc-sa/4.0/。リポジトリ writethedocs/www の LICENSE の表示）。非営利条項があるので逐語は置かない
 
+### S030 U.S. Government Publishing Office「Style Manual」（2016）第 1 章 Advice to Authors and Editors
+
+> The GPO Style Manual is intended to facilitate the production of Government publications.
+
+> Making changes after submission of copy delays the production of the publication and adds to the expense of the work; therefore, copy must be carefully edited before being submitted to the Government Publishing Office.
+
+- 媒体・日付: U.S. Government Publishing Office「Style Manual: An official guide to the form and style of Federal Government publishing」2016
+- URL: https://www.govinfo.gov/content/pkg/GPO-STYLEMANUAL-2016/pdf/GPO-STYLEMANUAL-2016.pdf
+- 取得日: 2026-11-22
+- 検証区分: A（機関の公式の PDF）
+- ライセンス: PDF に利用許諾の明示なし（米国政府の刊行物として govinfo 掲載）。許諾は未確認。短い引用に留める
+- 備考: 要旨（本 skill 側）: 表記の手引きは、刊行物を作る作業を円滑にするためにある。入稿後の変更は遅れと費用を増やすので、入稿前に原稿を十分に整える。連邦政府の刊行物の手引で、民間の媒体にそのまま当てはまるとは限らない。
+
 ### S031 文化審議会「公用文作成の考え方（建議）」
 
 > 文化審議会は、これからの時代にふさわしい公用文作成の手引とするために「公用文作成の考え方」をここに示すこととした。
@@ -425,6 +454,56 @@
 - 検証区分: B（頁の持ち主の原稿の要旨のみ。引用を置かないので逐語の照合は行っていない。発言者本人の言葉は、台帳の外では逐語で使わない）
 - ライセンス: 頁に「© HOBONICHI」。同サイトの案内（https://www.1101.com/help/）は、著作権法上の目的（引用など）以外には使えないこと、引用・転載を希望するときは事前の連絡が必要なことを述べる。逐語は置かない
 
+### S039 W. W. Norton『The Waste Land』（2022 年の版）の紹介頁
+
+> The manuscript pages illuminate how the famously elliptical poem was reduced and edited through the handwritten notes of Ezra Pound; of Eliot’s first wife, Vivien; and of Eliot himself.
+
+> So that this material could be made widely available, the poet’s widow, Valerie Eliot, prepared the facsimile edition for publication in 1971, reproducing each page of the original manuscript with a clear transcript, an enlightening introduction, and explanatory notes.
+
+- 媒体・日付: 出版社（W. W. Norton）の書籍の紹介頁。1922 年刊行の 100 年を祝う 2022 年の版の紹介文。頁に更新日の表示なし
+- URL: https://wwnorton.co.uk/books/9781324093008-the-waste-land-9fb8d230-f0d0-4651-87b6-3042b1595218
+- 取得日: 2026-11-22
+- 検証区分: A（販売元の紹介文の逐語。複製版の原本・書評は未取得）
+- ライセンス: 表示なし（著作権は各権利者）。短い引用に留める
+- 備考: 紹介頁は New Yorker の書評の一節を引くが、紹介頁を経由した孫引きなので引かない。Pound が何をどこまで削ったかは、紹介文の範囲では書かれていない。
+
+### S041 Emma Hair「What We Talk About When We Talk About Author-Editor Relationships」（Interscript、2021）
+
+> Editorial intervention, however, is not a negation of authorial autonomy, but rather a negotiation between two textual authorities.
+
+- 媒体・日付: 査読つきの論文（UCL の学生誌 Interscript 4(1)）。公開 2021-02-14。著者と編集者の関係を、Carver と Lish の事例を使って論じる。ロマン主義的な著者像が編集者の不可視性を生んでいるという立場をとる（抄録の記述）。DOI: https://doi.org/10.14324/111.444.2398-4732.007
+- URL: https://student-journals.ucl.ac.uk/int/article/id/1181（全文 PDF: https://student-journals.ucl.ac.uk/int/article/1181/galley/1115/view）
+- 取得日: 2026-11-22
+- 検証区分: C（論者の主張。正しさは確認していない。学生誌の査読論文である点を区分の注記として残す）
+- ライセンス: CC BY 4.0（頁の表示。https://creativecommons.org/licenses/by/4.0/）。帰属を付けて使える
+- 備考: 論文は、一方の当事者の主張を、他の記述と突き合わせて補正する方法をとる（引用の枠のため引かない）。1 文目は、編集の介入を合意でなく交渉として見る語。skill では、許される範囲を決める線ではなく、誰の権威がどう折り合ったかを見る視点として使う。
+
+### S042 Alice Grundy「Editors have long been publishing's hidden handmaidens - what might we gain if we acknowledged their role?」（The Conversation、2022）
+
+> Reasons for keeping the editor’s work invisible have changed over time.
+
+> Davis, and other editors, insisted on the importance of keeping their work hidden for a few reasons – the greatest of which was maintaining the author’s confidence.
+
+- 媒体・日付: 大学の研究者による論評記事（筆者は Australian National University の博士課程の Alice Grundy）。頁に「Published: November 27」、年は頁のメタ情報で 2022。オーストラリアの編集者 Beatrice Davis の「invisible mending」を例に、編集者の不可視性の理由と代償（低い賃金）を論じる。頁に筆者の所属の開示がある
+- URL: https://theconversation.com/editors-have-long-been-publishings-hidden-handmaidens-what-might-we-gain-if-we-acknowledged-their-role-186649
+- 取得日: 2026-11-22
+- 検証区分: C（論評。主張の正しさは確認していない）
+- ライセンス: 頁に表示なし（取得した範囲）。短い引用に留める
+- 備考: 頁は Davis の発言を引くが、原典は未取得なので引かない。頁の地の文だけを引いた。
+
+### S043 Rosemary Shipton「A Changing Role for Editors」（Editors' Weekly、2012）
+
+> It’s not all that long ago that editors were invisible or, if their presence was recognized, dismissed as nitpickers or as dangerous meddlers in the creative writing process.
+
+> To my surprise, I found that they craved more editing, not less, particularly of the macro kind.
+
+- 媒体・日付: Editors Canada の会員誌ブログ。頁のメタ情報で 2012-12-12。Darcy Cullen の編著『Editors, Scholars, and the Social Text』（University of Toronto Press、2012）への寄稿のための聞き取りに基づくと筆者が書く
+- URL: https://blog.editors.ca/a-changing-role-for-editors/
+- 取得日: 2026-11-22
+- 検証区分: C（筆者の聞き取りの要約。聞き取りの対象は歴史家・ジャーナリストなど少数）
+- ライセンス: 表示は取得した範囲で確認できていない（著作権は各権利者）。短い引用に留める
+- 備考: 頁は Barzun の論考「Behind the Blue Pencil」と The New Yorker の 2007 年の Lish についての報道に触れるが、どちらの原典も未取得。聞き取りの対象の著者本人の発言は孫引きなので引かない。
+
 ### S045 Alyssa J. Stevens「Breaking the Style Guide: Using Corpora to Enhance Your Copyedits」（Editing Research、2023）
 
 > Copyediting has had a long history of prescriptivism.
@@ -451,6 +530,38 @@
 - ライセンス: 同サイトの利用規定に、無断転載は認めない、引用は著作権法が規定する範囲で、とある。短い引用に留める
 - 備考: 要旨（本 skill 側）: 松岡正剛の「編集工学」の「編集」は、本や雑誌の編集者の職業技術でなく、情報を扱う営み全般を指す。編集者（人の原稿を預かる職業）の相談の根拠として使うときは、範囲が違うと断る。
 
+### S051 上田康夫「編集論」（『出版研究』30 号、1999）
+
+- 要旨のみ: 逐語の引用は置かない（保存した PDF の文字層が文字化けしており、機械で原稿と照合できないため）
+- 要旨（本 skill 側の言葉。発言者・著者の発言ではない）: 日本では、編集者の存在を「黒衣」という語で表すことがあり、そのため編集者の仕事は見えにくく、どのような仕事かが論じられることは少なかった、と論文は書く。「黒衣」は、人形や役者を陰で助け、主役にはならない人のたとえ。1960 年代になって、編集者自らが自分たちの仕事を理論化する動きが見られ、1964 年に『現代ジャーナリズム』が創刊されて編集者論が展開された、と書く。
+- 媒体・日付: 日本出版学会『出版研究』30 号（1999 年度）pp. 16-27。J-STAGE の公開は 2020-03-31、刊行日は 2000-03-20。DOI: https://doi.org/10.24756/jshuppan.30.0_16
+- URL: https://www.jstage.jst.go.jp/article/jshuppan/30/0/30_16/_article/-char/en（PDF: https://www.jstage.jst.go.jp/article/jshuppan/30/0/30_16/_pdf）
+- 取得日: 2026-11-22
+- 検証区分: B（要旨のみ。1 頁目の画像を目で読んで要旨にした。機械照合はしていない）
+- ライセンス: J-STAGE の表示は「FREE ACCESS」、「© 2000 The Japan Society of Publishing Studies」。逐語は置かない
+
+### S052 山﨑雅夫「専門書出版編集者の能力開発とキャリア形成に関する一考察」（『日本労働研究雑誌』No. 752、2023）
+
+> 専門書出版編集者の能力は，編集，企画，管理に整理される。
+
+- 媒体・日付: 労働政策研究・研修機構（JILPT）『日本労働研究雑誌』No. 752（2023 年の特別号）の自由論題セッションの論文。PDF の頁表示は 83〜91。読点は「，」、句点は「。」（原稿のとおり）
+- URL: https://www.jil.go.jp/institute/zassi/backnumber/2023/special/pdf/083-091.pdf
+- 取得日: 2026-11-22
+- 検証区分: A（論文自体の本文。論者の主張の正しさは確認していない）
+- ライセンス: 表示なし（著作権は各権利者）。短い引用に留める（1 文）
+- 備考: 調査の対象は専門書の出版編集者で、一般の編集者全般ではない。抄録は、読者のニーズと著者の主張の割合を考える能力に触れる（引かない）。先行研究への言及は孫引きになるので引かない。
+
+### S053 Koichi Kinoshita「Historical Changes and Contexts in the Routine of Copy editors in Postwar Japan's Newsrooms」（Socio-Informatics 13(1)、2024）
+
+> Copy editors held significant influence over gatekeeping within newsrooms, but their influence became limited.
+
+- 媒体・日付: 社会情報学会の学会誌 Socio-Informatics 13(1) pp. 19-35。頁に「Published: June 30, 2024」。DOI: https://doi.org/10.14836/ssi.13.1_19。日本の新聞社の整理・校閲部門の業務の変遷を、新聞協会の刊行物から追う研究（抄録の記述）
+- URL: https://www.jstage.jst.go.jp/article/ssi/13/1/13_19/_article/-char/en
+- 取得日: 2026-11-22
+- 検証区分: A（抄録のみ。本文の PDF は取得していない）
+- ライセンス: J-STAGE の表示は「FREE ACCESS」、「© 2024 The Society of Socio-Informatics」。短い引用に留める（1 文）
+- 備考: 対象は新聞社の校閲で、書籍・雑誌の編集者の歴史ではない。混ぜない。抄録は、1960〜1990 年代に機械化と電算化で校閲の業務の多くが記者やデスクへ移ったと書く。
+
 ### S055 著作権法 第二十条（同一性保持権）
 
 > 著作者は、その著作物及びその題号の同一性を保持する権利を有し、その意に反してこれらの変更、切除その他の改変を受けないものとする。
@@ -476,6 +587,10 @@ skill では事実・引用として使わない。番号を振らない。未�
 | Gottlieb の Paris Review のインタビューの後半、自伝 | 購読の壁の先で読んでいない。自伝は取得していない。引用は保存版（2023-12-15）から取った |
 | 編集の段階を分けること自体への批判 | Editors Canada の基準が「段階は重なる・呼び名が違う」と自ら断る以外に、批判の資料を確認していない |
 | ACES（米国）の編集の段階の公開基準 | 段階の定義と責任分担の公開基準を確認していない |
+| Pound の The Waste Land への具体的な介入（どの行を削ったか）、Eliot の献辞 | 一次を取れていない。出版社の紹介頁は書評の語を引くが孫引き。S039 の紹介文の項の範囲を超えて書かない |
+| 国内の編集者の通史（明治〜昭和）、編集者の自己記述の論集 | 公開の全文で使える通史を見つけられなかった。S051 は 1 本の論文の要旨で、通史ではない |
+| 上田康夫「編集論」の本文の逐語 | 保存した PDF の文字層が文字化けしており、機械で照合できない。1 頁目の画像を目で読んだ内容を要旨にしたので、逐語は引いていない |
+| Editors Canada の 2024 年版の PDF 本体、2016 年版との差 | 頁（HTML）で足りたので PDF は取得していない。2016 年版との差は未確認 |
 | 連載（複数号にまたがる企画）の組み替えと、一冊・連載を通して見る実務 | 職能団体の基準にも、編集者自身の公開の文章にも、連載・シリーズ単位の記述は見つからなかった。構成の基準は 1 つの素材までで、複数号の設計は出典にない。skill に書くなら出典なしの推測と明示する |
 | 書き手との関係のうち、契約・修正の最終権限と、日本の出版契約・著作者人格権との関係 | IPEd（S010）が書くのは、編集者が発注者に責任を負うことと、発注者が著者とは限らないことだけ。CIEP（S006）が最終の決定に触れる句は、校正刷りの問い合わせについてのものとして扱う（本 skill の整理）。個々の承認する人は、契約と合意で確かめる。日本の出版契約との関係は取得していない。著作権法第二十条の条文は置いたが、編集の場面が改変に当たるかの判例・学説は取っていない |
 | CMOS 本体と Q&A の主題別の頁 | 本体は購読制、Q&A の主題別の頁はログインが要る。本文を確認していないので、内容は載せていない |
