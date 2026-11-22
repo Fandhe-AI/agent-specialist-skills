@@ -349,7 +349,7 @@
 - URL: https://developers.google.com/style
 - 取得日: 2026-11-22
 - 検証区分: A（「Page Summary」の自動要約は出典として使わない）
-- ライセンス: CC BY 4.0（頁の脚注。コードは Apache 2.0）。帰属を付けて使える。引用は Google の指針全体（About と Philosophy の 2 頁）で 3 文
+- ライセンス: CC BY 4.0（頁の脚注。コードは Apache 2.0。https://creativecommons.org/licenses/by/4.0/）。帰属を付けて使える。引用は Google の指針全体（About と Philosophy の 2 頁）で 3 文
 - 備考: 要旨（本 skill 側）: 3 段の参照順（プロジェクト固有の流儀、この指針、第三者の参照）。この指針は、プロジェクト固有の指針が明示していない場合に従うもの、と位置づける。第三者の参照は、綴りが Merriam-Webster、非技術の流儀が Chicago Manual of Style、技術の流儀が Microsoft Writing Style Guide（製品固有の記述が当てはまらないことがある、と断る）。各段階で、組織内の文書にある確立した用法を見ることが助けになる、とも書く。英語と技術文書を前提にする。
 
 ### S028 Google developer documentation style guide「Philosophy of this style guide」
@@ -362,7 +362,7 @@
 - URL: https://developers.google.com/style/philosophy
 - 取得日: 2026-11-22
 - 検証区分: A
-- ライセンス: CC BY 4.0（頁の脚注）。帰属を付けて使える。Google の指針全体で引用は 3 文（前項と合わせる）。この頁で 2 文
+- ライセンス: CC BY 4.0（頁の脚注。https://creativecommons.org/licenses/by/4.0/）。帰属を付けて使える。Google の指針全体で引用は 3 文（前項と合わせる）。この頁で 2 文
 - 備考: 要旨（本 skill 側）: この指針は、業界標準を示す・他の指針と競う・既に従っている指針に取って代わる・基本的な書き方を網羅する・法的助言をする、のいずれも意図しないと断る。大半の規則の理由は書かない（理由はアクセシビリティ・ローカライズ・国際化・分かりやすさのことが多く、一貫のために 1 つに決めたものもある、と本文に書く）。
 
 ### S029 Write the Docs「Style Guides」
@@ -373,7 +373,7 @@
 - URL: https://www.writethedocs.org/guide/writing/style-guides/
 - 取得日: 2026-11-22
 - 検証区分: B（要旨のみ）
-- ライセンス: CC BY-NC-SA 4.0（リポジトリ writethedocs/www の LICENSE の表示）。非営利条項があるので逐語は置かない
+- ライセンス: CC BY-NC-SA 4.0（https://creativecommons.org/licenses/by-nc-sa/4.0/。リポジトリ writethedocs/www の LICENSE の表示）。非営利条項があるので逐語は置かない
 
 ### S031 文化審議会「公用文作成の考え方（建議）」
 
