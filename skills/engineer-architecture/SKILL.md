@@ -329,6 +329,7 @@ specialist-effort: medium
 | engineer-infrastructure | 配信・運用・SLO・費用 | 品質特性の目標の決め方・構成の選択 | 運用の実行と費用は infrastructure |
 | engineer-security | 脅威・認可の安全性・秘密情報・サプライチェーン | 認可を置く場所・データの持ち方の構造 | 安全性の判定は security |
 | product-manager | 何を作るかの優先順位 | 選んだ構成のトレードオフと、実現の費用 | 何を作るかは product-manager |
+| editorial-writer・editorial-editor | ADR の文面の組み立て（writer）、他人が書いた ADR の読者に向けた組み替えの提案（editor） | ADR の型と中身 | ADR の型と中身は architecture。文面の組み立ては writer、他人の文書の組み替えの提案は editor |
 
 ### 付属ファイルの索引
 

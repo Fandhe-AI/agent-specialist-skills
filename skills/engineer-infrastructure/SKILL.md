@@ -422,7 +422,7 @@ SLO の決定記録の雛形（記法は例。本 skill の整理。値は相談
 
 ### 他のスペシャリスト skill との分担
 
-導入されていれば、次の分担で案内する。導入されていない場合は、本 skill の範囲で答え、別の専門領域の観点があることだけを伝える。engineer-architecture 以外の engineer・editorial・product の skill は、まだ無いことがある。
+導入されていれば、次の分担で案内する。導入されていない場合は、本 skill の範囲で答え、別の専門領域の観点があることだけを伝える。
 
 | skill | 持ち分 | engineer-infrastructure が持つもの | 分担の線 |
 |---|---|---|---|
@@ -434,6 +434,7 @@ SLO の決定記録の雛形（記法は例。本 skill の整理。値は相談
 | engineer-security | 脅威・認可・秘密情報・攻撃によるインシデント | 運用の判断（攻撃以外の障害の対応・公開の安全） | 攻撃によるインシデントは security。それ以外の障害は infrastructure |
 | product-manager | 信頼性と機能のどちらを優先するかの判断 | error budget の方針の書き方まで | 優先順位の判断は product-manager |
 | editorial-writer | 外向けの障害報告の文章 | 事後検証の内部の記録 | 外向けの文章は editorial-writer |
+| editorial-editor | 他人が書いた事後検証の、読者に向けた組み替えの提案 | 事後検証の型と中身 | 型と中身は infrastructure。読者に向けた組み替えの提案は editor |
 | 同居する手順型スキル（計画作成・コードレビューなど） | 手順の実行 | 運用の判断の相談 | 手順の実行は各スキル。運用の判断の相談は infrastructure |
 
 ### 付属ファイルの索引
