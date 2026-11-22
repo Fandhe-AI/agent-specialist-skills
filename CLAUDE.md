@@ -155,6 +155,7 @@ skills/                               -- スキル本体（各ディレクトリ
       history.md                      -- 分野の歴史の要点（見取り図・繰り返すパターン・相談の種類別の使い方）
       review-checklist.md             -- 書き手に戻す前の点検（原稿で判断できる項目と、書き手・承認する人に確かめる項目）
       feedback-types.md               -- 指摘・提案・判断の型と、戻しの文面の組み立て
+    examples/                         -- 制作例（寄稿の解説記事への指摘・提案・判断の戻し。1 件）
 .agents/
   skills/                             -- npx skills add で vendored した開発用 CLI・参照スキル（23 件。anthropic-claude-code, commitlint, github-docs, … ）
 .claude/
