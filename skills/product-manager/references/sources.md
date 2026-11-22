@@ -666,10 +666,10 @@ skill では事実・引用として使わない。番号を振らない。未�
 | 「プロダクトマネージャーはプロダクトの CEO」の初出と共著 | a16z の再掲（S006）は、2012 年の日付と「15 年前に書かれた」注意書きを書くが、初出の年と共著者は書かない。1998 年・共著者ありとする資料は、頁では裏づけを確かめていない。Khosla Ventures の PDF は 404 で取得できなかった。初出として載せない |
 | 「When a measure becomes a target, it ceases to be a good measure」 | Strathern の地の文（S037）で、Goodhart の文ではない。Goodhart の 1975 年の原文は取得できていない（S040）。Wikipedia が挙げる原文は孫引きで、載せない。Goodhart の言葉として載せない |
 | 狩野モデルの図・質問票の様式・呼称の由来 | 1984 年の論文の PDF はログインを求められ、本文を取得できていない（回避していない）。抄録（S025）にない。載せない |
-| OKR・RICE・北極星指標・JTBD の有効性・精度を測った査読研究 | 検索では実務家のブログとベンダーの記事が中心で、見つからなかった。批判と擁護は、実務家の意見として扱う（S026 を除く） |
+| OKR・RICE・北極星指標・JTBD の有効性・精度を測った査読研究 | 検索では実務家のブログとベンダーの記事が中心で、見つからなかった。批判と擁護は、実務家の意見として扱う |
 | RICE・ICE へのほかの批判と擁護（Itamar Gilad の ICE・Confidence Meter、Goetzmann・Khan の元記事、擁護側の記事）、MoSCoW・WSJF・Opportunity Scoring | 推測した URL が 404、または取得していない。S023 は Goetzmann・Khan に依拠すると書くだけで、元の記事は未取得。載せない |
 | Teresa Torres の「output から outcome へ」の専用の記事、North Star Metric と OKR の原典 | 推測した URL が 404 で、頁を探しきれていない。専用の一次資料は取得していない |
-| Amazon の PR/FAQ の公式の説明 | aboutamazon.com の 2017 年の手紙と AWS の頁は、404・403 で取得できなかった。Vogels の記事（S054）と元社員の頁（S055）で代えた。2017 年の手紙の言及の有無は未確認 |
+| Amazon の PR/FAQ の公式の説明 | Amazon 自身の PR/FAQ の公式の説明と AWS の頁は、404・403 で取得できなかった。Vogels の記事（S054）と元社員の頁（S055）で代えた |
 | Rodamar「There ought to be a law! Campbell versus Goodhart」（Significance、2018）、Mikulić・Prebežac（2011） | 取得を拒否された（403）。検索の要約でしか見ていない。Campbell（S041）と Goodhart の先後は、確かめていない。載せない |
 | 「Google で OKR が報酬と結びついて gaming された」という話、方法の示されない頁にある OKR の効果の数値 | 一次の出典に着けなかった、または出典の方法が示されていない。載せない |
 | 「PM は CEO のミニチュア」「MVP は最小の機能」などの言い方 | 出典を取得して確かめていない。骨子にしない |
