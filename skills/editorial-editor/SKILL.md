@@ -335,7 +335,7 @@ specialist: true
 |---|---|---|---|
 | editorial-writer | 自分の原稿を組む・推敲する | 他人の原稿の組み替えの提案・赤入れ・媒体の表記の方針の案と判断の材料の整理 | 振り分けは「最初に立てる問い」による |
 | editorial-proofreader（導入されていれば） | 表記の細則・拠り所との突き合わせ・誤りの指摘・事実への疑問の出し方と確認の記録 | 媒体の表記の方針の案と判断の材料の整理と、確認の依頼 | 細則・突き合わせ・疑問と確認の記録は proofreader。方針の案と判断の材料の整理、確認の依頼は editor。方針を決めるのは媒体の決める人 |
-| designer-ux-writing | 画面に出る文字列と製品の用語集 | 画面の外の、読まれることが目的の原稿。ただし製品の操作を支えるメール・ヘルプの文言は ux-writing | 画面に出る文字列は ux-writing。画面の外でも製品の操作を支えるメール・ヘルプの文言は ux-writing。それ以外の画面の外の原稿は editor |
+| designer-ux-writing | 画面に出る文字列と製品の用語集。画面の外でも、製品の操作を支えるメール・ヘルプの文言 | 画面の外の、読まれることが目的の原稿。ただし製品の操作を支えるメール・ヘルプの文言は ux-writing | 画面に出る文字列は ux-writing。画面の外でも製品の操作を支えるメール・ヘルプの文言は ux-writing。それ以外の画面の外の原稿は editor |
 | designer-typography | 文字組・紙面 | 中身の構成と表記の方針の案の整理 | 文字組・紙面は typography。中身は editor |
 | engineer-architecture・engineer-infrastructure・engineer-security | ADR・事後検証・脅威モデルの型と中身 | 他人が書いたそれらの文書の、読者に向けた組み替えの提案 | 型と中身はそれぞれ。読者に向けた組み替えの提案は editor |
 | product-manager | 何を作るかの判断の整理と PRD の論点 | 他人が書いた PRD・説明文書への指摘と組み替えの提案 | 判断の整理と論点は product-manager、採否は相談者側の決める人。文面への指摘は editor（product-manager が editor へ渡している） |
