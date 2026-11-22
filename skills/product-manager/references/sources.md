@@ -287,7 +287,7 @@
 - 検証区分: A（頁の持ち主の原稿から取得し、読んで確認した。引用ブロックなし。本 skill 側の要旨で使う）
 - ライセンス: PDF に「© ACM, 2010. This is the author’s version of the work. It is posted here by permission of ACM for your personal use. Not for redistribution.」。再配布不可。逐語を置かない（要旨のみ）。PDF は保存しない
 - 要旨（本 skill 側。論文の主張で、引用ではない）: 指標は単独で用いるべきでなく、目標に明示的に結びつかなければ、実際には役に立ちにくい。
-- 備考: 範囲: 大規模な行動データによる、Web アプリの利用者中心の指標の論文。区分の名前（Happiness・Engagement・Adoption・Retention・Task success）は著者の語で、5 区分すべてを使う必要はないと論文自身が書く。HEART を必須の 5 指標と読まない。頁の要旨（本 skill 側）: 過程は Goals → Signals → Metrics で、目標の段階が、チーム内の意見の違いを集めて合意を得る機会になる。指標は他の資料（利用の検証・現地調査）と合わせて読み、公開した製品の評価に主に有効で、初期の調査の代わりにならない、とも書く
+- 備考: 範囲: 大規模な行動データによる、Web アプリの利用者中心の指標の論文
 
 ### S036 Brian Balfour「Don’t Let Your North Star Metric Deceive You」
 
