@@ -316,7 +316,7 @@ specialist: true
 | 待ち・楽観的更新・取り消し | `examples/loading-optimistic-undo.md` | スケルトンの出し分け、完了の即時反映と失敗時の巻き戻し、削除の Undo |
 | AI の応答画面 | `examples/ai-draft-response.md` | 生成中・停止・採用・取り消し・自動スクロールしない設計 |
 
-### 他の designer-* との分担
+### 他のスペシャリスト skill との分担
 
 導入されていれば、次の分担で案内する。導入されていない場合は、本 skill の範囲で答え、別の専門領域の観点があることだけを伝える。
 
