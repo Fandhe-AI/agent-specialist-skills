@@ -336,6 +336,7 @@ Expressive の効果は Google 自身の報告で、独立の追試は見つけ�
 | WebGL・シェーダー・粒子・生成的表現 | designer-creative-coding |
 | 文言の書き方・用語集・ボイスとトーン・敬語 | designer-ux-writing（本 skill は部品の仕様に載せる文言の枠（ラベルの要否・長さ・置き場）と、制作モードの文言の工程まで） |
 | 達成基準での監査・支援技術での確認（部品の仕様書の書き方とトークンは本 skill） | designer-accessibility |
+| コードの境界・一般の API やライブラリの互換性と移行 | engineer-architecture（本 skill はデザインシステム固有の版管理を担当） |
 
 ### デザイン例の索引
 

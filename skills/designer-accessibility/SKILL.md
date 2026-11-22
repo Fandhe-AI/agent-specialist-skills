@@ -243,6 +243,7 @@ specialist: true
 | designer-ux-research | 検証の計画 | 障害のある参加者との検証の観点。募集・同意・謝礼の計画は ux-research と共同（S193・S194・S195・S196） |
 | designer-typography・designer-web・designer-creative-coding・designer-brand | 各領域 | 監査と支援技術での確認。WebGL の代替表示の判定は creative-coding と共同 |
 | designer-industrial | 物理製品の人間工学 | 画面の部分だけ。物理の握り・触覚は industrial |
+| engineer-security | 認証の安全性と、認証の方針の根拠 | 認証画面の使いやすさと、達成基準での適合の判断 |
 
 消える通知の各 skill の線（本 skill の整理。各 skill の記述を否定しない）:
 
