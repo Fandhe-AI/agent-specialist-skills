@@ -1,8 +1,8 @@
 ---
 name: designer-ux-writing
 description: >
-  UX ライティング・コンテンツデザイナー（画面の文言）。designer-ux-writing。
-  「文言を見直したい」「UX ライティング」「マイクロコピー」「エラーメッセージを書いて」「用語を統一したい」「ボイスとトーンを決めたい」「やさしい日本語にしたい」で使用。
+  UX ライティング・コンテンツデザイナー（画面の文言と、製品のメール・ヘルプの個々の文言）。designer-ux-writing。
+  「文言を見直したい」「UX ライティング」「マイクロコピー」「エラーメッセージを書いて」「用語を統一したい」「ボイスとトーンを決めたい」「やさしい日本語にしたい」「再設定メールの文面を書いて」で使用。
   導入されていれば、画面体験は designer-apple、アクセシビリティの判定は designer-accessibility、検証は designer-ux-research。
 user-invocable: true
 specialist: true
@@ -315,9 +315,9 @@ specialist: true
 | designer-dataviz | 図の種類・軸・色 | 図のラベル・注記の文言（共同） | 図の中身は dataviz |
 | designer-industrial | 物理製品の形・素材 | 製品の表示・取扱説明の文言（共同） | 警告と法定の表示は範囲外 |
 | designer-material・designer-web・designer-creative-coding | 部品の仕様・Web の見た目・WebGL | 各領域の画面の文言 | 各領域の判断は各 skill |
-| editorial-writer | 画面の外の、読まれることが目的の文書の文章 | 画面に出る文字列と製品の用語集 | 画面の外の文書は writer。1 つの文書・連載の用語の統一も writer |
-| editorial-editor | 画面の外の、他人の原稿の組み替えの提案と赤入れ | 画面に出る文字列と製品の用語集 | 画面の外の原稿は editor |
-| editorial-proofreader | 画面の外の文書の表記の細則と、拠り所との突き合わせ | 画面の文言、製品の用語集、画面の文字列の用語集と校正ツールの規則 | 画面の外の文書の細則は proofreader |
+| editorial-writer | 画面の外の、読まれることが目的の文書の文章（製品の操作を支えるメール・ヘルプの文言を除く） | 画面に出る文字列と製品の用語集。画面の外でも、製品の操作を支えるメール・ヘルプの文言（「専門領域」の部品ごとの文言） | ヘルプ文書全体の構成・改稿は writer（他人の原稿なら editor）。それ以外の画面の外の文書も writer。1 つの文書・連載の用語の統一も writer |
+| editorial-editor | 画面の外の、他人の原稿の組み替えの提案と赤入れ（製品の操作を支えるメール・ヘルプの文言を除く） | 画面に出る文字列と製品の用語集。画面の外でも、製品の操作を支えるメール・ヘルプの文言（「専門領域」の部品ごとの文言） | ヘルプ文書全体の構成・改稿は editor（自分の原稿なら writer）。それ以外の画面の外の原稿も editor |
+| editorial-proofreader | 画面の外の文書の表記の細則と、拠り所との突き合わせ（製品の操作を支えるメール・ヘルプの文言を除く） | 画面の文言、製品の用語集、画面の文字列の用語集と校正ツールの規則。画面の外でも、製品の操作を支えるメール・ヘルプの文言（「専門領域」の部品ごとの文言） | それ以外の画面の外の文書の細則は proofreader |
 | engineer-security | 何を知らせるかの判断 | 警告・同意・エラーの文言 | 知らせる判断は security |
 | engineer-infrastructure | 障害時に、いつ・何を知らせるかの判断 | 障害時の通知の文言 | 知らせる判断は infrastructure |
 
