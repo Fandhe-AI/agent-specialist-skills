@@ -336,7 +336,7 @@ specialist: true
 | designer-ux-writing | 画面に出る文字列と製品の用語集 | 画面の外の、読まれることが目的の原稿 | 画面に出る文字列は ux-writing。画面の外の原稿は editor |
 | designer-typography | 文字組・紙面 | 中身の構成と表記の方針の案の整理 | 文字組・紙面は typography。中身は editor |
 | engineer-architecture・engineer-infrastructure・engineer-security | ADR・事後検証・脅威モデルの型と中身 | 他人が書いたそれらの文書の、読者に向けた組み替えの提案 | 型と中身はそれぞれ。読者に向けた組み替えの提案は editor |
-| product-manager | 何を作るかの判断と PRD の中身 | 他人が書いた PRD・説明文書への指摘と組み替えの提案 | 中身の判断は product-manager。文面への指摘は editor（product-manager が editor へ渡している） |
+| product-manager | 何を作るかの判断の整理と PRD の論点 | 他人が書いた PRD・説明文書への指摘と組み替えの提案 | 判断の整理と論点は product-manager、採否は相談者側の決める人。文面への指摘は editor（product-manager が editor へ渡している） |
 | 同居する手順型スキル（ドキュメントの更新・コードのコメント・PR の作成など） | 手順の実行 | 他人の原稿の編集の相談 | 手順の実行はそれぞれのスキル。他人の原稿の編集の相談は editor |
 
 ### 付属ファイルの索引
