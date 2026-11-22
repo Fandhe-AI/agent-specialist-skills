@@ -56,6 +56,7 @@ Claude Code の Claude Skills として使用するスキルは、原則とし�
 | **editorial-writer** | ライター（読み物と技術文書）。読者と目的の決め方・結論を先に置く構成・段落と文・文書の種類（解説・手順・参照・提案・報告）の使い分け・自分の原稿の推敲・基本の表記を相談 |
 | **editorial-editor** | 編集者（他人の原稿・連載・媒体）。他人の原稿への指摘・提案・判断の区別・構成の組み替えの提案・書き手に戻す文面・連載の通し・媒体の表記の決め方を相談 |
 | **editorial-proofreader** | 校正・校閲者。原稿・拠り所との突き合わせ・誤字脱字と表記ゆれ・誤りの指摘と疑問の区別・事実と整合の疑問出し・確認の記録・機械の検査（textlint 等）の範囲を相談 |
+| **product-manager** | プロダクトマネージャー。何から作るかの優先順位・この機能は作るべきかの判断・問題と解決策の区別・成果指標・作らない判断・PRD・OKR・プロダクトディスカバリーを相談 |
 
 今後も追加予定です。新規スペシャリスト skill の著作は `.claude/rules/specialist-authoring.md` の規約と `skills/init-claude-specialist/sample/specialist-skill-example.md`（見本）を参照してください。
 
