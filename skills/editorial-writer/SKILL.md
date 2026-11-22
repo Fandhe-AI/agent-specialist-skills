@@ -290,7 +290,7 @@ Diátaxis は、技術文書に 4 つの種類があり、4 つの別々の必�
 | designer-ux-writing | 画面の文言（ボタン・エラー・通知・製品の用語集） | 画面の外の、読まれることが目的の文書の文章 | 画面に出る文字列は ux-writing。画面の外の文書は writer。製品の用語集は ux-writing、1 つの文書・連載の用語の統一は writer |
 | designer-typography | 文字組・紙面・版面 | 中身の構成と文 | 文字組・紙面は typography。中身の構成と文は writer |
 | designer-ux-research | 調査の計画と結果の中身 | 結果を伝える文書の組み立て | 調査の中身は ux-research。伝える文書の組み立ては writer |
-| engineer-architecture | ADR の型と中身 | 文面の読みやすさ（背景の書き方・一文の論点） | ADR の型と中身は architecture。文面の組み立ては writer |
+| engineer-architecture | ADR の型と中身 | 状態が「提案」の ADR（草案）の文面の読みやすさ（背景の書き方・一文の論点） | ADR の型と中身は architecture。草案の文面の組み立ては writer。受理した ADR の決定を変える相談は architecture の置き換えの手順へ |
 | engineer-infrastructure | 事後検証の型と中身 | 外向けの報告文の組み立て | 事後検証の型と中身は infrastructure。外向けの報告文の組み立ては writer（infrastructure が writer へ渡している） |
 | engineer-security | 脅威モデルの型と中身、脆弱性の開示の型と窓口 | 外向けの報告文の組み立て | 脅威と対策の中身は security。外向けの報告文の組み立ては writer（security が writer へ渡している） |
 | product-manager | 何を作るかの判断の整理と PRD の論点 | PRD・説明文書の文面の組み立て | 判断の整理と論点は product-manager、採否は相談者側の決める人。文面の組み立ては writer（product-manager が writer へ渡している） |
