@@ -1,14 +1,14 @@
 # product-manager 出典台帳
 
-`product-manager`（何を作るかを決める人の判断を、選択肢・判断の基準・確かめる前提・記録の形として整えるプロダクトマネージャーの相談役）の `SKILL.md` が根拠にする出典の台帳。このファイルには、`SKILL.md` が引く項目だけを写した。ディスカバリーと 4 つのリスク、問題と解決策を分ける考え方、優先順位の付け方と枠組みの限界、成果と出力・機能を作る工場への批判、指標の決め方と指標を目標にする害、作らない・止める判断、関係者との合意とロードマップ、記録、政府の実務の指針の出典を、S 番号の順に並べる。引用原文・媒体と日付・URL・取得日・検証区分・ライセンスを記す。番号は振り直さず、欠番は欠番のままにする。台帳は通読せず、番号で検索して該当の項目だけ読む。
+`product-manager`（何を作るかを決める人の判断を、選択肢・判断の基準・確かめる前提・記録の形として整えるプロダクトマネージャーの相談役）の `SKILL.md` が根拠にする出典の台帳。このファイルには、`SKILL.md` が引く項目だけを写した。ディスカバリー、問題と解決策を分ける考え方、優先順位の付け方と枠組みの限界、成果と出力・機能を作る工場への批判、指標の決め方と指標を目標にする害、作らない・止める判断、関係者との合意とロードマップ、記録、政府の実務の指針の出典を、S 番号の順に並べる。引用原文・媒体と日付・URL・取得日・検証区分・ライセンスを記す。番号は振り直さず、欠番は欠番のままにする。台帳は通読せず、番号で検索して該当の項目だけ読む。
 
-全 49 件（欠番あり。欠番は S001〜S005、S007〜S009、S012、S014〜S016、S028、S031〜S032、S038、S042〜S043、S063、S069）。逐語の引用を持つ項目が 45 件（引用ブロックは 92 件）、「要旨のみ」（逐語を置かない項目）が 4 件で、うち書誌のみが 1 件。区分の内訳は A 36 件、B 7 件、C 6 件。未検証の項目は番号を振らず、末尾の「よく引用されるが出典を確認できていないもの（U）」に表で置いた。
+全 49 件（欠番あり。欠番は S001〜S005、S007〜S009、S012、S014〜S016、S028、S031〜S032、S038、S042〜S043、S063、S069）。逐語の引用を持つ項目が 43 件（引用ブロックは 87 件）、「要旨のみ」（逐語を置かない項目）が 6 件で、うち書誌のみが 1 件。区分の内訳は A 36 件、B 7 件、C 6 件。未検証の項目は番号を振らず、末尾の「よく引用されるが出典を確認できていないもの（U）」に表で置いた。
 
 ## 凡例
 
 - 検証区分。区分は、文を書いた人ではなく、取得した頁の持ち主で決める
-  - A: 頁の持ち主（著者本人・発行元・公的機関・公式サイト・運営元）の原稿から取得し、引用が、字形をそろえたうえで、保存した原稿から抽出した文字列に部分一致することを、機械で照合した。引用が取得日の時点で頁にあることの確認であり、主張の正しさの保証ではない。自分の枠組みや主張を本人が述べた頁と、推進側・作り手が自分で書いた留保・限界も、頁の持ち主が本人なので A とする。PDF は抽出した文字列との一致で照合し、頁画像の目視照合はしていない。HTML は、コメント・script・style を除いた本文との一致で、頁に見えない文字列は照合の対象にしない
-  - B: 保存版・抄録・要旨のみ。次の 3 通りがある。(1) 第三者の置き場に置かれた写し（S037）。引用は写しの本文と一致したが、元の原本と同じとは限らない。(2) 抄録だけを読んだもの（S025、S026、S044）。引用は抄録の文に限り、論文の本文の内容は確かめていない。(3) 逐語を置かない「要旨のみ」の項目（S024、S040、S041）。S039（区分 C）も逐語を置かない要旨のみの項目。非営利条項のもの、原典を取得できなかったもの、孫引きの引用を含むものが入る。要旨の言葉は本 skill 側のもので、発言者の発言ではない
+  - A: 頁の持ち主（著者本人・発行元・公的機関・公式サイト・運営元）の原稿から取得し、引用が、字形をそろえたうえで、保存した原稿から抽出した文字列に部分一致することを、機械で照合した。引用が取得日の時点で頁にあることの確認であり、主張の正しさの保証ではない。自分の枠組みや主張を本人が述べた頁と、推進側・作り手が自分で書いた留保・限界も、頁の持ち主が本人なので A とする。PDF は抽出した文字列との一致で照合し、頁画像の目視照合はしていない。引用ブロックの無い区分 A の項目は、取得した原稿を読んで要旨にした（機械の照合の対象外）。HTML は、コメント・script・style を除いた本文との一致で、頁に見えない文字列は照合の対象にしない
+  - B: 保存版・抄録・要旨のみ。次の 3 通りがある。(1) 第三者の置き場に置かれた写し（S037）。引用は写しの本文と一致したが、元の原本と同じとは限らない。(2) 抄録だけを読んだもの（S025、S026、S044）。引用は抄録の文に限り、論文の本文の内容は確かめていない。(3) 逐語を置かない「要旨のみ」の項目（S024、S040、S041）。区分 A の S021・S035 と区分 C の S039 も、逐語を置かない要旨のみの項目。非営利条項のもの、原典を取得できなかったもの、孫引きの引用を含むものが入る。要旨の言葉は本 skill 側のもので、発言者の発言ではない
   - C: 批判側・二次資料・転記・当事者の回想（宣伝を含む）・百科事典の記述（S019、S020、S023、S036、S039、S055）。ほかの人の主張や枠組みへの個人の批判、来歴の調査、宣伝を含む回想が入る。引用が逐語であることのみ確認し（引用ブロックのある項目）、主張の正しさ・因果は確認していない
   - U: 未検証。事実・引用として使わない。表に集め、番号を振らない
   - 本人の発言として逐語の引用で示すのは区分 A だけで、区分 B・C は要旨で使う。B・C の項目の引用ブロックは、書かれた言葉が逐語であることの記録で、本人の発言の代わりではない
@@ -26,7 +26,7 @@
   - 本人の発言にしてよいのは引用ブロックだけ。備考と要旨は本 skill 側の注記で、発言者の発言ではない。引用の中にさらに引用されている他者の文（孫引き）は引いていない
   - SKILL.md の S 番号が支えるのは、引用ブロックのある項目は引用ブロックの範囲、要旨のみの項目は「要旨」の欄の範囲だけ。備考の「頁の要旨」と媒体の欄は根拠にしない。ただし、出典の範囲（国・組織・製品の種類・場面・年）を添える句は除く
   - 取得日はすべて 2026-11-22
-  - ライセンス欄の「短い引用」は 1〜3 文の引用に留める意味。「要旨のみ」は逐語引用を避ける意味。全権利留保の表示がある頁（SVPG・Product Talk・Christensen Institute・Shape Up・J-STAGE など）、許諾の表示がない頁、HEART の著者版 PDF（再配布不可）は、短い引用に留める。OGL v3.0（GOV.UK）・CC0（18F）・公共データ利用規約（デジタル庁）の項目は、帰属とライセンスの URL を書いた。CC BY-NC 系の項目（S024・S041）は逐語を載せない。ライセンスの適用範囲は、各頁の表示に従う読みにとどまり、法的助言ではない
+  - ライセンス欄の「短い引用」は 1〜3 文の引用に留める意味。「要旨のみ」は逐語引用を避ける意味。全権利留保の表示がある頁（SVPG・Product Talk・Christensen Institute・Shape Up・J-STAGE など）と許諾の表示がない頁は、短い引用（各文献 3 文以内）に留める。再配布を制限する表示のある HEART の著者版 PDF（S035）と、非営利条項のある CC BY-NC 系の項目（S024・S041）は、逐語を置かず要旨のみにする。OGL v3.0（GOV.UK）・CC0（18F）・公共データ利用規約（デジタル庁）の項目は、帰属とライセンスの URL を書いた。ライセンスの適用範囲は、各頁の表示に従う読みにとどまり、法的助言ではない
   - 引用は 1 文献につき合計 3 文以内。1 つの記事・頁・章・PDF を 1 文献とし、Shape Up は章ごと、SVPG は記事ごと、GOV.UK と 18F は頁ごとに数えた。引用ブロックの中の文を数え、文の断片も 1 文とした
   - この台帳は skill ごとに独立している。同じ資料が別の skill の台帳にもあるときも、この台帳の中だけで文数を数えた
 
@@ -56,7 +56,7 @@
 - 取得日: 2026-11-22
 - 検証区分: A（頁の持ち主の原稿から取得し、保存した原稿と照合した。この文献の引用は 2 文）
 - ライセンス: 頁末に「© 2026 SVPG. All Rights Reserved.」。再利用の許諾の表示なし。短い引用に留める（2 文）
-- 備考: 範囲: 製品を作る組織を想定した筆者の主張で、SVPG は筆者の会社（研修・コーチングを売る立場）。引用ブロックが支えるのは、value と viability のリスクが PM の責任だという記述と、事業の側のリスクが PM に過小評価されがちだという筆者の見方だけ。4 つの名前の並び（価値・使いやすさ・実現性・事業の成立）と、usability・feasibility の扱いは引用ブロックの外にあり、本 skill の整理として使う
+- 備考: 範囲: 製品を作る組織を想定した筆者の主張で、SVPG は筆者の会社（研修・コーチングを売る立場）。引用ブロックが支えるのは、value と viability のリスクが PM の責任だという記述と、事業の側のリスクが PM に過小評価されがちだという筆者の見方だけ。4 つの危険の名前の並びと、usability・feasibility の扱いは引用ブロックの外にあり、使わない
 
 ### S011 Marty Cagan「Product Discovery」（SVPG、2007 年）
 
@@ -136,16 +136,15 @@
 - ライセンス: 表示なし。短い引用に留める（2 文）
 - 備考: 範囲: 引用の来歴の調査。調べた記録の完全性は、頁自身が「snapshot」と留保する。脚注の元の資料は取得していない。台帳・skill では、この言葉を Ford の発言として書かない。顧客に聞くだけでは足りない、という論点を言うときは、「帰属が疑わしい通説」と注記するか、言葉自体を使わない。S021 と対にして使う
 
-### S021 The Henry Ford「Henry Ford’s Quotations」
-
-> One of the more popular of these quotations is, "If I had asked my customers what they wanted they would have said a faster horse," which has never been satisfactorily traced to Henry Ford.
+### S021 The Henry Ford「Henry Ford’s Quotations」（逐語を載せない）
 
 - 媒体・日付: The Henry Ford（博物館）の記事。筆者表示は Rebecca Bizonet（頁の肩書は元 Archivist。Benson Ford Research Center の注記あり）。日付は頁から確認していない
 - URL: https://www.thehenryford.org/collections/explore/articles/henry-fords-quotations
 - 取得日: 2026-11-22
-- 検証区分: A（頁の持ち主の原稿から取得し、保存した原稿と照合した。この文献の引用は 1 文）
-- ライセンス: 頁に「Copyright © 2026 The Henry Ford」の表示。短い引用に留める（1 文）
-- 備考: 範囲: Ford の資料を所蔵する機関自身の記述。帰属の否定の根拠になった調査の範囲は、頁に詳しく書かれていない。頁は、この言葉が 21 世紀の初めから現れ、中心の考えは 20 世紀半ば以降の他の人の発言にさかのぼれる、とも書く。S020 と対にして使う
+- 検証区分: A（頁の持ち主の原稿から取得し、読んで確認した。引用ブロックなし。本 skill 側の要旨で使う）
+- ライセンス: 頁に「Copyright © 2026 The Henry Ford」の表示。逐語を置かない（要旨のみ）
+- 要旨（本 skill 側）: 博物館の記事は、この言葉の Ford への帰属を確かめられていないと書く。博物館の記事の確認であり、Ford 本人の発言の確認ではない。
+- 備考: 範囲: Ford の資料を所蔵する機関自身の記述。帰属を確かめられないとした根拠の調査の範囲は、頁に詳しく書かれていない。頁は、この言葉が 21 世紀の初めから現れ、中心の考えは 20 世紀半ば以降の他の人の発言にさかのぼれる、とも書く。S020 と対にして使う
 
 ### S022 Sean McBride「RICE: Simple prioritization for product managers」（Intercom）
 
@@ -280,19 +279,14 @@
 - ライセンス: 頁に「© 2026 Amplitude, Inc. All rights reserved.」の表示。短い引用に留める（2 文）
 - 備考: 範囲: 2016 年の論考（S033）の単純な読み（機能を作る組織は悪）への、筆者自身の留保。Amplitude は製品分析の会社で、頁は同社の North Star Playbook に触れる。S033 と対にして使う。成果志向は練習が要る技能、処方的な「これを作れ」が正しいこともある（既知の領域の追随）、といった留保も頁にある（引用していない）
 
-### S035 Kerry Rodden, Hilary Hutchinson, Xin Fu「Measuring the User Experience on a Large Scale: User-Centered Metrics for Web Applications」（Google、CHI 2010）
-
-> It is clear that metrics should not stand alone.
-
-> No matter how user-centered a metric is, it is unlikely to be useful in practice unless it explicitly relates to a goal, and can be used to track progress towards that goal.
-
-> It is not always appropriate to employ metrics from every category, but referring to the framework helps to make an explicit decision about including or excluding a particular category.
+### S035 Kerry Rodden, Hilary Hutchinson, Xin Fu「Measuring the User Experience on a Large Scale: User-Centered Metrics for Web Applications」（Google、CHI 2010。逐語を載せない）
 
 - 媒体・日付: Proceedings of CHI 2010、ACM Press、2010 年 4 月（Atlanta）。著者は PDF の表紙のとおり。要旨の頁（research.google）の抄録も同じ主旨
 - URL: https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/（要旨）、https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/36299.pdf（4 頁の著者版）
 - 取得日: 2026-11-22
-- 検証区分: A（頁の持ち主の原稿から取得し、保存した原稿と照合した。この文献の引用は 3 文）
-- ライセンス: PDF に「© ACM, 2010. This is the author’s version of the work. It is posted here by permission of ACM for your personal use. Not for redistribution.」。再配布不可。短い引用に留める。PDF は保存せず、台帳には引用だけを置く（3 文）
+- 検証区分: A（頁の持ち主の原稿から取得し、読んで確認した。引用ブロックなし。本 skill 側の要旨で使う）
+- ライセンス: PDF に「© ACM, 2010. This is the author’s version of the work. It is posted here by permission of ACM for your personal use. Not for redistribution.」。再配布不可。逐語を置かない（要旨のみ）。PDF は保存しない
+- 要旨（本 skill 側。論文の主張で、引用ではない）: 指標は単独で用いるべきでなく、目標に明示的に結びつかなければ、実際には役に立ちにくい。
 - 備考: 範囲: 大規模な行動データによる、Web アプリの利用者中心の指標の論文。区分の名前（Happiness・Engagement・Adoption・Retention・Task success）は著者の語で、5 区分すべてを使う必要はないと論文自身が書く。HEART を必須の 5 指標と読まない。頁の要旨（本 skill 側）: 過程は Goals → Signals → Metrics で、目標の段階が、チーム内の意見の違いを集めて合意を得る機会になる。指標は他の資料（利用の検証・現地調査）と合わせて読み、公開した製品の評価に主に有効で、初期の調査の代わりにならない、とも書く
 
 ### S036 Brian Balfour「Don’t Let Your North Star Metric Deceive You」
@@ -310,14 +304,12 @@
 
 > When a measure becomes a target, it ceases to be a good measure.
 
-> Hoskin describes this as 'Goodhart's law', after the latter's observation on instruments for monetary control which lead to other devices for monetary flexibility having to be invented.
-
 - 媒体・日付: European Review 5(3)、pp. 305–321、1997（July）。筆者は Marilyn Strathern。英国の大学の評価（audit）への人類学的な論評。取得した本文は第三者の置き場（Gwern.net）の PDF の写し。Cambridge Core の抄録頁も確認した
 - URL: https://www.gwern.net/doc/statistics/decision/1997-strathern.pdf
 - 取得日: 2026-11-22
-- 検証区分: B（第三者の置き場の PDF の写し。この文献の引用は 2 文）
-- ライセンス: Cambridge Core は「Copyright © Academia Europaea 1997」と表示。PDF の抄録は「© 1997 by John Wiley & Sons, Ltd.」。短い引用に留める（2 文）
-- 備考: 範囲: 引用 1 つ目の文は、Strathern の地の文で、Goodhart の 1975 年の文ではない。Strathern 自身が、名づけは Hoskin による（Hoskin は Goodhart の名を引く）と書く（2 つ目の引用）。この文を Goodhart の言葉として書かない。写しの PDF が原本と同じかは確かめていない
+- 検証区分: B（第三者の置き場の PDF の写し。この文献の引用は 1 文）
+- ライセンス: Cambridge Core は「Copyright © Academia Europaea 1997」と表示。PDF の抄録は「© 1997 by John Wiley & Sons, Ltd.」。短い引用に留める（1 文）
+- 備考: 範囲: 引用の文は、Strathern の地の文で、Goodhart の 1975 年の文ではない。この文を Goodhart の言葉として書かない。写しの PDF が原本と同じかは確かめていない
 
 ### S039 G. R. Steele「What is Goodhart’s Law?」（Lancaster 大学。逐語を載せない）
 
@@ -327,7 +319,7 @@
 - 検証区分: C（二次資料。引用ブロックなし。本 skill 側の要旨で使う）
 - ライセンス: 表示なし。逐語を置かない（要旨のみ）
 - 要旨（本 skill 側。筆者の発言ではない）: Steele は、Goodhart の命題として、観察された統計的な規則性は、統制のために圧力がかかると崩れやすい、という趣旨を紹介する。
-- 備考: 範囲: 経済学の文脈の解説。頁の中の内側の引用は孫引きで、載せない。内側の引用が 1975 年の原文の一字一句かは確認できず、1975 年の原典は確かめていない。使うなら「Steele が Goodhart の命題として紹介する」と書き、1975 年の原文とは書かない。頁は、Lucas の批判との類似と違いも述べる
+- 備考: 範囲: 経済学の文脈の解説。頁の中の内側の引用は孫引きで、逐語を載せない。内側の引用が 1975 年の原文の一字一句かは確認できず、1975 年の原典は確かめていない。使うなら「Steele が Goodhart の命題として紹介する」と書き、1975 年の原文とは書かない。頁は、Lucas の批判との類似と違いも述べる
 
 ### S040 Charles Goodhart「Problems of Monetary Management: The U.K. Experience」（1975。書誌のみ）
 
@@ -672,7 +664,7 @@ skill では事実・引用として使わない。番号を振らない。未�
 | 「顧客に聞いたら『もっと速い馬』と言われた」（Henry Ford の発言とされる言葉） | Ford の発言と確かめられていない。Quote Investigator（S020）は、Ford に結びつく最も早い記録を 1999 年の発言とし、Ford の名で書かれた最初を 2001 年の読者の手紙とする。The Henry Ford（S021）は、Ford にさかのぼれると十分に確かめられていないと書く。Steve Jobs の発言として流布する版は取っていない（未照合）。Ford の発言として載せない。論点を言うときは「帰属が疑わしい通説」と注記するか、言葉を使わない |
 | 「顧客はドリルが欲しいのではなく穴が欲しい」 | Christensen Institute の頁（S018）に当該の語がない（「drill」は 0 件）。Theodore Levitt などへの帰属は、原典に当たれていない。載せない |
 | 「プロダクトマネージャーはプロダクトの CEO」の初出と共著 | a16z の再掲（S006）は、2012 年の日付と「15 年前に書かれた」注意書きを書くが、初出の年と共著者は書かない。1998 年・共著者ありとする資料は、頁では裏づけを確かめていない。Khosla Ventures の PDF は 404 で取得できなかった。初出として載せない |
-| 「When a measure becomes a target, it ceases to be a good measure」 | Strathern の地の文（S037）で、Goodhart の文ではない。Strathern 自身が、名づけは Hoskin によると書く。Goodhart の 1975 年の原文は取得できていない（S040）。Wikipedia が挙げる原文は孫引きで、載せない。Goodhart の言葉として載せない |
+| 「When a measure becomes a target, it ceases to be a good measure」 | Strathern の地の文（S037）で、Goodhart の文ではない。Goodhart の 1975 年の原文は取得できていない（S040）。Wikipedia が挙げる原文は孫引きで、載せない。Goodhart の言葉として載せない |
 | 狩野モデルの図・質問票の様式・呼称の由来 | 1984 年の論文の PDF はログインを求められ、本文を取得できていない（回避していない）。抄録（S025）にない。載せない |
 | OKR・RICE・北極星指標・JTBD の有効性・精度を測った査読研究 | 検索では実務家のブログとベンダーの記事が中心で、見つからなかった。批判と擁護は、実務家の意見として扱う（S026 を除く） |
 | RICE・ICE へのほかの批判と擁護（Itamar Gilad の ICE・Confidence Meter、Goetzmann・Khan の元記事、擁護側の記事）、MoSCoW・WSJF・Opportunity Scoring | 推測した URL が 404、または取得していない。S023 は Goetzmann・Khan に依拠すると書くだけで、元の記事は未取得。載せない |
