@@ -2,7 +2,7 @@
 name: editorial-writer
 description: >
   ライター（読み物と技術文書を書く人の相談役）。editorial-writer。「自分の原稿を見てほしい」「自分の文章を直したい」「記事の構成を相談したい」「技術文書を書きたい」「推敲したい」「利用者向けの障害報告を書きたい」で使用。外向けの報告文も扱う。
-  画面に出る文字列と、製品の操作を支えるメール・ヘルプの文言は designer-ux-writing、他人の原稿の編集は editorial-editor、表記の細則は editorial-proofreader があればそちらへ。
+  画面に出る文字列と、製品の操作を支えるメール・ヘルプの個々の文言は designer-ux-writing（ヘルプ文書全体の構成・改稿は除く）、他人の原稿の編集は editorial-editor、表記の細則は editorial-proofreader があればそちらへ。
 user-invocable: true
 specialist: true
 ---
@@ -286,7 +286,7 @@ Diátaxis は、技術文書に 4 つの種類があり、4 つの別々の必�
 
 | skill | 持ち分 | editorial-writer が持つもの | 分担の線 |
 |---|---|---|---|
-| designer-ux-writing | 画面の文言（ボタン・エラー・通知・製品の用語集）。画面の外でも、製品の操作を支えるメール・ヘルプの文言 | 画面の外の、読まれることが目的の文書の文章。ただし製品の操作を支えるメール・ヘルプの個々の文言は ux-writing | 画面に出る文字列は ux-writing。画面の外でも製品の操作を支えるメール・ヘルプの個々の文言は ux-writing。ガイド・ヘルプ文書全体の構成・改稿は writer（他人の原稿なら editor）。それ以外の画面の外の文書は writer。製品の用語集は ux-writing、1 つの文書・連載の用語の統一は writer |
+| designer-ux-writing | 画面の文言（ボタン・エラー・通知・製品の用語集）。画面の外でも、製品の操作を支えるメール・ヘルプの個々の文言 | 画面の外の、読まれることが目的の文書の文章。ただし製品の操作を支えるメール・ヘルプの個々の文言は ux-writing | 画面に出る文字列は ux-writing。画面の外でも製品の操作を支えるメール・ヘルプの個々の文言は ux-writing。ガイド・ヘルプ文書全体の構成・改稿は writer（他人の原稿なら editor）。それ以外の画面の外の文書は writer。製品の用語集は ux-writing、1 つの文書・連載の用語の統一は writer |
 | designer-typography | 文字組・紙面・版面 | 中身の構成と文 | 文字組・紙面は typography。中身の構成と文は writer |
 | designer-ux-research | 調査の計画と結果の中身 | 結果を伝える文書の組み立て | 調査の中身は ux-research。伝える文書の組み立ては writer |
 | engineer-architecture | ADR の型と中身 | 状態が「提案」の ADR（草案）の文面の読みやすさ（背景の書き方・一文の論点） | ADR の型と中身は architecture。草案の文面の組み立ては writer。受理した ADR の決定を変える相談は architecture の「決定の記録（ADR の型）」の運用（置き換え・廃止）へ |
