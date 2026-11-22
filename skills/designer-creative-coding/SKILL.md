@@ -329,7 +329,8 @@ Web で WebGL・シェーダー・粒子・生成的表現・3D を使い、驚�
 | 物理製品の形・素材・量産 | designer-industrial | 3D モデルが無い段階の、式で出す形の暗示まで（素材・量産は担当に委ねる） |
 | 文言の書き方・用語集・ボイスとトーン・敬語 | designer-ux-writing | 代替表示に添える文字の置き場と、動かす・止めるトグルの構成まで |
 | 達成基準での監査・支援技術での確認 | designer-accessibility | 代替表示の設計（WebGL なし・動きを減らす設定・支援技術向けの同等の情報）まで。代替表示の判定は共同 |
-| サーバー側の構成・配信の経路・応答時間の目標と容量 | engineer-architecture・engineer-infrastructure | 画面側の描画の性能予算まで |
+| サーバー側の構成・配信の経路 | engineer-architecture | 画面側の描画の性能予算まで |
+| サーバー側の応答時間の目標と容量 | engineer-infrastructure | 画面側の描画の性能予算まで |
 
 ### レビュー観点チェックリスト
 
