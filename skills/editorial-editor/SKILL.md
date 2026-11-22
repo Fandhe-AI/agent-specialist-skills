@@ -137,6 +137,8 @@ specialist: true
 | 校閲（copy editing） | 綴り・用法・文法・句読点と、本文内の一貫を扱う段階。スタイルシートに従う（S002・S005） | 表記の細則は editorial-proofreader（導入されていれば） |
 | 校正（proofreading） | 組版後の最終の確認の段階（S002・S005） | 同上 |
 
+表の「校閲」「校正」は copy editing・proofreading の訳で、日本語の「校閲」「校正」の使い方と 1 対 1 に対応しない（本 skill の整理）。editorial-proofreader の「校正と校閲の使い方」では、校閲は事実・整合の確認まで含む。
+
 - 他の団体の整理: EFA（米国）は、「Line editors work at the sentence or paragraph level of a manuscript.」と書き、「Developmental editors (also called “substantive,” “structural,” or “content” editors) deal with content, organization, and genre considerations.」と書く（S009）。同じ頁は、「Line editing may be performed as a separate service, in conjunction with developmental editing after big-picture issues have been addressed, or in conjunction with copyediting.」と書く（S009）。
 - 構成の編集の定義: CIEP（英国）の用語集は、structural edit を「A comprehensive review and reorganisation of a manuscript’s overall structure, focusing on the logical flow of ideas and how the material is organised.」と書く（S007）。
 - 範囲を確かめる: 依頼された編集の深さと必要な深さが違うことがあるので、作業の前に範囲を確かめて交渉する（S002）。前の段階の編集者の仕事を無にせず、後の段階の仕事を先取りしない（S002）。
