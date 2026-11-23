@@ -46,14 +46,14 @@
 - ライセンス上の扱い
   - 本文を引用しないもの: ETSI EN 301 549（著作権表示が複製を禁じる）、JIS X 8341-3 の規格本文（転載不可）、ISO・ISO/IEC 40500 のページと規格本文、Microsoft Inclusive Design Toolkit（CC BY-NC-ND。逐語・翻訳・図の転載をしない）。根拠にした事実の要旨と引用しない理由だけを「補足の参照」の表に置いた。JIS の内容は WAIC の解説とデジタル庁の記述で示す
   - 要旨のみにしたもの: SmartHR Design System（リポジトリに LICENSE が無く、文書サイトの利用規約が再配布を目的とする利用と提供コンテンツの他サイトへの掲載・配布を NG とする。要旨と URL と短い照合語だけ）。OSS のソースのコードコメント（ライセンスの問題ではなく、実装の意図のメモで公開の文書の文ではないため、逐語を載せず要旨にする）
-  - 短い引用に限るもの: W3C の仕様・WAI のページ・APG（W3C Document License）、WHATWG HTML、WAIC の独自文書、内閣府・総務省のページ、EUR-Lex（欧州委員会の再利用方針の本文は未取得）、WebAIM・Deque・PowerMapper・NV Access・CUDO、個人のブログ（Roselli・Pickering・O'Hara・Matuzović など）、ベンダーの報告。出典を明記した短い引用にとどめ、段落単位の転載・翻訳をしない
+  - 短い引用に限るもの: W3C の仕様・WAI のページ・APG（ライセンスは「W3C の文書の権利表示」の節を参照）、WHATWG HTML、WAIC の独自文書、内閣府・総務省のページ、EUR-Lex（欧州委員会の再利用方針の本文は未取得）、WebAIM・Deque・PowerMapper・NV Access・CUDO、個人のブログ（Roselli・Pickering・O'Hara・Matuzović など）、ベンダーの報告。出典を明記した短い引用にとどめ、段落単位の転載・翻訳をしない
   - 出典を明記して逐語引用してよいもの: 日本の法令・政令（著作権法第 13 条）、米国連邦政府の文書（パブリックドメイン）、USWDS（CC0 1.0）、GOV.UK（OGL v3.0。Design System のリポジトリのコードは MIT）、デジタル庁（公共データ利用規約 PDL1.0）、Carbon・Material Web（Apache-2.0）、GitHub Annotation Toolkit（CC BY 4.0。帰属の表示が必要）、CC BY の論文
   - 個別の条件は各項目の備考と、下の「帰属上の注意」に書いた
 
 ## 帰属上の注意
 
 - 規範と参考を分ける。規範は WCAG 2.2 本体の達成基準と適合要件、WAI-ARIA 1.2、ARIA in HTML、HTML Standard。Understanding・Techniques（S033）、APG（S055）、WCAG 本体の注記・例（S005）は参考で、適合の要件を作らない
-- APG は規範ではなく、適合モデルを持たない（S055）。個別パターン（S251・S252・S253・S254・S255・S256）の引用は要点だけで、全てのキー・例外・選択肢は載せていない。ライセンスは、GitHub の判定が NOASSERTION で、W3C 文書一般の前提では W3C Document License
+- APG は規範ではなく、適合モデルを持たない（S055）。個別パターン（S251・S252・S253・S254・S255・S256）の引用は要点だけで、全てのキー・例外・選択肢は載せていない。ライセンスは、GitHub の判定が NOASSERTION で、各ページの表記は「W3C の文書の権利表示」の節に記録した
 - 「ARIA の第 1 規則」は廃止扱いの草案の文。Using ARIA は 2026-02-24 に W3C Discontinued Draft になった（S063）。第 1 規則（S062）を引くときはこの位置づけを添え、規範の根拠は WAI-ARIA 1.2（S047）と ARIA in HTML（S060・S061）で示す
 - 「No ARIA is better than Bad ARIA」は APG の Read Me First にある語で（S052）、誰かの発言として帰属しない
 - WCAG 3 は作業草案（S042・S043・S044）。要件・数値を設計の根拠にしない。AccName 1.2（S064・S065）、Media Queries 5・CSS Values 4（S074・S075・S076）も作業草案で、時点情報として扱う
@@ -73,7 +73,7 @@
 
 **規格・法令・行政資料**
 
-- W3C の文書（WCAG 2.2・Understanding・APG・ARIA in HTML・AccName・Media Queries など）: W3C Document License または W3C の permissive license。短い逐語引用
+- W3C の文書（WCAG 2.2・Understanding・APG・ARIA in HTML・AccName・Media Queries など）: W3C Document License または W3C Software and Document License（文書ごとの表記は「W3C の文書の権利表示」の節）。短い逐語引用
 - JIS X 8341-3 の経緯・表記・試験は、WAIC の文書（独自文書。利用許諾の明示を見つけられず、短い引用にとどめる）と総務省・デジタル庁の記述で示す。JIS の規格本文は引用しない
 - 内閣府・総務省のページは各サイトの利用規約。法令・政令は著作権法第 13 条により著作権の目的とならない
 - デジタル庁の文書は公共データ利用規約（PDL1.0）で、出典の記載が必要。デジタル庁デザインシステムは更新が続く版（β）で、各項目に更新日を書いた
@@ -99,7 +99,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 序論（非規範）。WCAG に適合しても、すべての障害の種類・程度・組み合わせの必要は満たせないと規格自身が述べる。「適合＝使える」と言い切らない根拠。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用 ／ 標準自身が限界を書いている箇所。「WCAG 適合 = 誰でも使える」という誤解への反証。
+- 備考: 序論（非規範）。WCAG に適合しても、すべての障害の種類・程度・組み合わせの必要は満たせないと規格自身が述べる。「適合＝使える」と言い切らない根拠。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用 ／ 標準自身が限界を書いている箇所。「WCAG 適合 = 誰でも使える」という誤解への反証。
 
 ### S002 W3C WCAG 2.2（序論・2.2 で扱った領域）
 
@@ -109,7 +109,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 認知・学習の障害、弱視、モバイル等の領域で前進したが、すべての必要は満たさないと作業部会が強調する。限界・批判の一次的な根拠（自己言及）。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 認知・学習の障害、弱視、モバイル等の領域で前進したが、すべての必要は満たさないと作業部会が強調する。限界・批判の一次的な根拠（自己言及）。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S003 W3C WCAG 2.2（序論・4.1.1 の削除）
 
@@ -119,7 +119,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 4.1.1 は 2.2 で削除。ただし制度が 2.0/2.1（JIS X 8341-3:2016 も 2.0 と一致）を参照する場合、4.1.1 の試験・報告が残りうる。国内の適合表明で注意。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用 ／ 削除理由として同文書の注記に「Assistive technology no longer has any need to directly parse」とある。支援技術の変化で基準が要らなくなった例。
+- 備考: 4.1.1 は 2.2 で削除。ただし制度が 2.0/2.1（JIS X 8341-3:2016 も 2.0 と一致）を参照する場合、4.1.1 の試験・報告が残りうる。国内の適合表明で注意。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用 ／ 削除理由として同文書の注記に「Assistive technology no longer has any need to directly parse」とある。支援技術の変化で基準が要らなくなった例。
 
 ### S004 W3C WCAG 2.2（4.1.1 Parsing の注記）
 
@@ -129,7 +129,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 削除理由の規範文書内の記述。支援技術が HTML を直接解析しなくなったため。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 削除理由の規範文書内の記述。支援技術が HTML を直接解析しなくなったため。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S005 W3C WCAG 2.2（規範と参考の区別）
 
@@ -141,7 +141,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 注記・例・図は参考（非規範）。達成基準の本文と注記を混同しない。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 注記・例・図は参考（非規範）。達成基準の本文と注記を混同しない。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S006 W3C WCAG 2.2（5.2.1 適合レベル）
 
@@ -151,7 +151,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: AA 適合の定義。適合はウェブページ単位（5.2.2 Full pages）。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: AA 適合の定義。適合はウェブページ単位（5.2.2 Full pages）。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S007 W3C WCAG 2.2（5.2.1 の注 2・AAA）
 
@@ -161,7 +161,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: サイト全体に AAA を一律に課すことは推奨されない。AAA の個別基準を目標に採るのは可。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: サイト全体に AAA を一律に課すことは推奨されない。AAA の個別基準を目標に採るのは可。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S008 W3C WCAG 2.2（1.1.1 Non-text Content, Level A）
 
@@ -187,7 +187,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 代替テキストは「同等の目的」を果たすこと。例外（装飾・テスト・CAPTCHA 等）は本文の列挙による。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 代替テキストは「同等の目的」を果たすこと。例外（装飾・テスト・CAPTCHA 等）は本文の列挙による。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S009 W3C WCAG 2.2（1.3.1 Info and Relationships, Level A）
 
@@ -201,7 +201,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 見た目で示す構造（見出し・表・ラベルの関係）をマークアップでも示す。デザインの引き継ぎで構造を指定する根拠。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 見た目で示す構造（見出し・表・ラベルの関係）をマークアップでも示す。デザインの引き継ぎで構造を指定する根拠。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S010 W3C WCAG 2.2（1.4.1 Use of Color, Level A）
 
@@ -211,7 +211,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 色だけで状態・エラー・リンクを区別しない。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 色だけで状態・エラー・リンクを区別しない。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S011 W3C WCAG 2.2（1.4.3 Contrast (Minimum), Level AA）
 
@@ -223,7 +223,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 数値（出典あり）: 本文 4.5:1、大きな文字 3:1。例外（非活性の部品・装飾・ロゴ）は本文の列挙による。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 数値（出典あり）: 本文 4.5:1、大きな文字 3:1。例外（非活性の部品・装飾・ロゴ）は本文の列挙による。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S012 W3C WCAG 2.2（用語集 large scale (text)）
 
@@ -233,7 +233,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 大きな文字の定義は pt（18pt・太字 14pt）で、CJK は「同等の大きさ」とだけ書く。和文の具体値は規格にない（px 換算・和文の値は目安扱い）。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 大きな文字の定義は pt（18pt・太字 14pt）で、CJK は「同等の大きさ」とだけ書く。和文の具体値は規格にない（px 換算・和文の値は目安扱い）。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S013 W3C WCAG 2.2（用語集 contrast ratio）
 
@@ -251,7 +251,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: コントラスト比の式。計算は相対輝度（用語集 relative luminance）による。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: コントラスト比の式。計算は相対輝度（用語集 relative luminance）による。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S014 W3C WCAG 2.2（1.4.4 Resize Text, Level AA）
 
@@ -261,7 +261,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 数値（出典あり）: 200%。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 数値（出典あり）: 200%。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S015 W3C WCAG 2.2（1.4.10 Reflow, Level AA）
 
@@ -273,7 +273,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 数値（出典あり）: 幅 320 CSS px で二方向スクロールなし（1280px の 400% 相当）。2 次元の配置が必要な部分（地図・データ表など）は例外。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 数値（出典あり）: 幅 320 CSS px で二方向スクロールなし（1280px の 400% 相当）。2 次元の配置が必要な部分（地図・データ表など）は例外。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S016 W3C WCAG 2.2（1.4.11 Non-text Contrast, Level AA）
 
@@ -285,7 +285,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 数値（出典あり）: 部品の境界・状態・図の必要部分は隣接色と 3:1。入力欄の枠・チェック状態・グラフの線に効く。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 数値（出典あり）: 部品の境界・状態・図の必要部分は隣接色と 3:1。入力欄の枠・チェック状態・グラフの線に効く。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S017 W3C WCAG 2.2（1.4.12 Text Spacing, Level AA）
 
@@ -303,7 +303,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 利用者がこの値まで広げても内容・機能が失われないこと（作り手がこの値で組む義務ではない）。数値は出典あり。和文で単語間隔が無い場合の扱いは例外文による。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 利用者がこの値まで広げても内容・機能が失われないこと（作り手がこの値で組む義務ではない）。数値は出典あり。和文で単語間隔が無い場合の扱いは例外文による。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S018 W3C WCAG 2.2（2.1.1 Keyboard, Level A）
 
@@ -313,7 +313,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 全機能をキーボードで。例外は手書きのような軌跡に依存する機能。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 全機能をキーボードで。例外は手書きのような軌跡に依存する機能。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S019 W3C WCAG 2.2（2.2.2 Pause, Stop, Hide, Level A）
 
@@ -323,7 +323,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 数値（出典あり）: 自動で始まり 5 秒を超えて動くもの。カルーセル・自動再生の背景動画に効く。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 数値（出典あり）: 自動で始まり 5 秒を超えて動くもの。カルーセル・自動再生の背景動画に効く。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S020 W3C WCAG 2.2（2.3.1 Three Flashes or Below Threshold, Level A）
 
@@ -337,7 +337,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 数値（出典あり）: 1 秒に 3 回。閾値の定義は用語集。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 数値（出典あり）: 1 秒に 3 回。閾値の定義は用語集。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S021 W3C WCAG 2.2（2.4.7 Focus Visible, Level AA）
 
@@ -367,7 +367,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 焦点の表示を消さない。見え方の大きさ・コントラストは 2.4.13（AAA）が扱う。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 焦点の表示を消さない。見え方の大きさ・コントラストは 2.4.13（AAA）が扱う。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S022 W3C WCAG 2.2（2.4.11 Focus Not Obscured (Minimum), Level AA, 2.2 で追加）
 
@@ -383,7 +383,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 固定ヘッダー・固定フッター・Cookie バナーの下に焦点が完全に隠れない。完全に隠れないことが AA、一部も隠れないことは AAA（2.4.12）。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 固定ヘッダー・固定フッター・Cookie バナーの下に焦点が完全に隠れない。完全に隠れないことが AA、一部も隠れないことは AAA（2.4.12）。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S023 W3C WCAG 2.2（2.4.13 Focus Appearance, Level AAA, 2.2 で追加）
 
@@ -397,7 +397,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 数値（出典あり）: 2 CSS px の外周相当の面積、焦点前後で 3:1。AAA であり AA の要件ではない。焦点の見た目を設計するときの目標値に使う。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 数値（出典あり）: 2 CSS px の外周相当の面積、焦点前後で 3:1。AAA であり AA の要件ではない。焦点の見た目を設計するときの目標値に使う。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S024 W3C WCAG 2.2（2.5.7 Dragging Movements, Level AA, 2.2 で追加）
 
@@ -431,7 +431,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 並べ替え・スライダー・カンバンのドラッグに、ドラッグなしの代替（ボタン・選択）を用意する。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 並べ替え・スライダー・カンバンのドラッグに、ドラッグなしの代替（ボタン・選択）を用意する。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S025 W3C WCAG 2.2（2.5.8 Target Size (Minimum), Level AA, 2.2 で追加）
 
@@ -443,7 +443,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 数値（出典あり）: 24×24 CSS px、または間隔の例外。文中のリンク（Inline）等の例外あり。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 数値（出典あり）: 24×24 CSS px、または間隔の例外。文中のリンク（Inline）等の例外あり。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S026 W3C WCAG 2.2（3.2.6 Consistent Help, Level A, 2.2 で追加）
 
@@ -465,7 +465,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 問い合わせ・ヘルプへの導線を置くなら、ページ間で同じ相対位置に。ヘルプを置くこと自体は求めない。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 問い合わせ・ヘルプへの導線を置くなら、ページ間で同じ相対位置に。ヘルプを置くこと自体は求めない。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S027 W3C WCAG 2.2（3.3.1 Error Identification と 3.3.2 Labels or Instructions, Level A）
 
@@ -493,7 +493,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: エラーは項目を特定して文字で説明。入力にはラベルか説明。プレースホルダーだけのラベルの是非は、この文からは直接言えない（Understanding・Techniques で確認）。 3.3.3 の末尾に、安全や目的を損なう場合の例外がある（原文は 2026-11-16 に WCAG 2.2 本体で逐語を確かめた）。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: エラーは項目を特定して文字で説明。入力にはラベルか説明。プレースホルダーだけのラベルの是非は、この文からは直接言えない（Understanding・Techniques で確認）。 3.3.3 の末尾に、安全や目的を損なう場合の例外がある（原文は 2026-11-16 に WCAG 2.2 本体で逐語を確かめた）。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S028 W3C WCAG 2.2（3.3.7 Redundant Entry, Level A, 2.2 で追加）
 
@@ -505,7 +505,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 同じ手続きで既に入力した情報は自動入力か選択肢で。例外は本質的な再入力・セキュリティ・情報が無効になった場合。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 同じ手続きで既に入力した情報は自動入力か選択肢で。例外は本質的な再入力・セキュリティ・情報が無効になった場合。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S029 W3C WCAG 2.2（3.3.8 Accessible Authentication (Minimum), Level AA, 2.2 で追加）
 
@@ -517,7 +517,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: ログインで記憶・パズルを必須にしない。パスワード管理ソフトと貼り付けを妨げない設計（貼り付け禁止の入力欄は要注意）。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: ログインで記憶・パズルを必須にしない。パスワード管理ソフトと貼り付けを妨げない設計（貼り付け禁止の入力欄は要注意）。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S030 W3C WCAG 2.2（4.1.2 Name, Role, Value, Level A）
 
@@ -527,7 +527,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 自作部品（div のボタン等）に名前・役割・状態を。ARIA の話はここに接続する。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 自作部品（div のボタン等）に名前・役割・状態を。ARIA の話はここに接続する。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S031 W3C WCAG 2.2（4.1.3 Status Messages, Level AA）
 
@@ -537,7 +537,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: トースト・保存完了・検索件数の更新は、焦点を動かさずに読み上げられること（role=status 等）。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用 ／ 2.1 で加わったことは WCAG 2.1 の「New Features in WCAG 2.1」の一覧（https://www.w3.org/TR/WCAG21/ 、「4.1.3 Status Messages (AA)」）で確かめた。トースト・保存完了表示などの通知を、焦点を移さずに支援技術へ届ける基準。ライブ領域の既定値の比較（`library-defaults.md`）の根拠。
+- 備考: トースト・保存完了・検索件数の更新は、焦点を動かさずに読み上げられること（role=status 等）。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用 ／ 2.1 で加わったことは WCAG 2.1 の「New Features in WCAG 2.1」の一覧（https://www.w3.org/TR/WCAG21/ 、「4.1.3 Status Messages (AA)」）で確かめた。トースト・保存完了表示などの通知を、焦点を移さずに支援技術へ届ける基準。ライブ領域の既定値の比較（`library-defaults.md`）の根拠。
 
 ### S032 W3C WCAG 2.2（用語集 label の注）
 
@@ -547,7 +547,7 @@
 - URL: https://www.w3.org/TR/WCAG22/ / https://www.w3.org/TR/2024/REC-WCAG22-20241212/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 見えるラベルと、支援技術に渡る名前（accessible name）の区別。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 見えるラベルと、支援技術に渡る名前（accessible name）の区別。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S033 W3C WAI, Understanding Techniques for WCAG Success Criteria
 
@@ -665,7 +665,7 @@
 - URL: https://www.w3.org/TR/wcag-3.0/ / https://www.w3.org/TR/2026/WD-wcag-3.0-20260910/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 時点情報。WCAG 3 は作業草案で規範ではない。要件・数値を設計の根拠にしない。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 時点情報。WCAG 3 は作業草案で規範ではない。要件・数値を設計の根拠にしない。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S043 W3C, WCAG 3.0 Working Draft（WCAG 2 との関係）
 
@@ -675,7 +675,7 @@
 - URL: https://www.w3.org/TR/wcag-3.0/ / https://www.w3.org/TR/2026/WD-wcag-3.0-20260910/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 時点情報。草案の自己説明であり、将来の適合を保証しない。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 時点情報。草案の自己説明であり、将来の適合を保証しない。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S044 W3C WAI, WCAG 3 Introduction
 
@@ -727,7 +727,7 @@
 - URL: https://www.w3.org/TR/wai-aria-1.2/ / https://www.w3.org/TR/2023/REC-wai-aria-1.2-20230606/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: ネイティブの HTML 要素で足りるなら ARIA を使わない、の規範文書側の根拠（Using ARIA の第 1 規則は廃止扱いの草案のため、こちらを優先して引く）。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: ネイティブの HTML 要素で足りるなら ARIA を使わない、の規範文書側の根拠（Using ARIA の第 1 規則は廃止扱いの草案のため、こちらを優先して引く）。 ライセンス: W3C Software and Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
 
 ### S048 W3C WAI-ARIA 1.2（aria-hidden）
 
@@ -737,7 +737,7 @@
 - URL: https://www.w3.org/TR/wai-aria-1.2/ / https://www.w3.org/TR/2023/REC-wai-aria-1.2-20230606/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 見えている内容を隠すのは冗長な内容を除く場合に限り、同等の意味と機能を別に渡す義務がある。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 見えている内容を隠すのは冗長な内容を除く場合に限り、同等の意味と機能を別に渡す義務がある。 ライセンス: W3C Software and Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
 
 ### S049 W3C WAI-ARIA 1.2（Presentational Roles Conflict Resolution）
 
@@ -747,7 +747,7 @@
 - URL: https://www.w3.org/TR/wai-aria-1.2/ / https://www.w3.org/TR/2023/REC-wai-aria-1.2-20230606/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 焦点を受ける要素に role=presentation/none を付けても無視される（ユーザーエージェントの規範）。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 焦点を受ける要素に role=presentation/none を付けても無視される（ユーザーエージェントの規範）。 ライセンス: W3C Software and Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
 
 ### S050 W3C WAI-ARIA 1.2（dialog ロール）
 
@@ -757,7 +757,7 @@
 - URL: https://www.w3.org/TR/wai-aria-1.2/ / https://www.w3.org/TR/2023/REC-wai-aria-1.2-20230606/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: ダイアログの名前は必須、焦点の移動と管理は推奨（SHOULD）。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: ダイアログの名前は必須、焦点の移動と管理は推奨（SHOULD）。 ライセンス: W3C Software and Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
 
 ### S051 W3C WAI-ARIA 1.2（status と alert）
 
@@ -769,7 +769,7 @@
 - URL: https://www.w3.org/TR/wai-aria-1.2/ / https://www.w3.org/TR/2023/REC-wai-aria-1.2-20230606/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: status は控えめな通知、alert は即時の割り込み。トーストに alert を多用しない判断の根拠。実際の読み上げは支援技術ごとに差がある（未検証）。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: status は控えめな通知、alert は即時の割り込み。トーストに alert を多用しない判断の根拠。実際の読み上げは支援技術ごとに差がある（未検証）。 ライセンス: W3C Software and Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
 
 ### S052 W3C WAI, ARIA Authoring Practices Guide（Read Me First: No ARIA is better than Bad ARIA）
 
@@ -876,7 +876,7 @@
 - URL: https://www.w3.org/TR/html-aria/ / https://www.w3.org/TR/2026/REC-html-aria-20260811/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: button に role=button のような重複を付けない。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: button に role=button のような重複を付けない。 ライセンス: W3C Software and Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
 
 ### S061 W3C ARIA in HTML（No role）
 
@@ -886,7 +886,7 @@
 - URL: https://www.w3.org/TR/html-aria/ / https://www.w3.org/TR/2026/REC-html-aria-20260811/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 要素ごとの許可表で「No role」の要素は role を上書きできない。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 要素ごとの許可表で「No role」の要素は role を上書きできない。 ライセンス: W3C Software and Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
 
 ### S062 W3C Using ARIA（First Rule of ARIA Use）
 
@@ -896,7 +896,7 @@
 - URL: https://www.w3.org/TR/using-aria/ / https://www.w3.org/TR/2026/DISC-using-aria-20260224/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 広く流通する「ARIA の第 1 規則」の原文。ただし文書自体は 2026-02-24 に Discontinued Draft（S063）。規範の根拠には ARIA 1.2（S047）と ARIA in HTML（S060・S061）を使う。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 広く流通する「ARIA の第 1 規則」の原文。ただし文書自体は 2026-02-24 に Discontinued Draft（S063）。規範の根拠には ARIA 1.2（S047）と ARIA in HTML（S060・S061）を使う。 ライセンス: W3C Software and Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
 
 ### S063 W3C Using ARIA（文書の位置づけ）
 
@@ -908,7 +908,7 @@
 - URL: https://www.w3.org/TR/using-aria/ / https://www.w3.org/TR/2026/DISC-using-aria-20260224/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 時点情報。原文の小文字 "the four rules" は原文どおり。今後は APG を参照せよと書く。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 時点情報。原文の小文字 "the four rules" は原文どおり。今後は APG を参照せよと書く。 ライセンス: W3C Software and Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
 
 ### S064 W3C AccName 1.2（aria-labelledby の段）
 
@@ -918,7 +918,7 @@
 - URL: https://www.w3.org/TR/accname-1.2/ / https://www.w3.org/TR/2026/WD-accname-1.2-20261104/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 名前の算出は LabelledBy → Embedded Control → AriaLabel → Host Language Label（label・alt など）→ Name From Content → Tooltip（title）の順に段を下りる（段の見出しの並びを raw で確認。要約は本 skill の整理）。作業草案のため時点情報。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 名前の算出は LabelledBy → Embedded Control → AriaLabel → Host Language Label（label・alt など）→ Name From Content → Tooltip（title）の順に段を下りる（段の見出しの並びを raw で確認。要約は本 skill の整理）。作業草案のため時点情報。 ライセンス: W3C Software and Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
 
 ### S065 W3C AccName 1.2（tooltip 属性の段）
 
@@ -928,7 +928,7 @@
 - URL: https://www.w3.org/TR/accname-1.2/ / https://www.w3.org/TR/2026/WD-accname-1.2-20261104/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: title 属性は最後の手段。アイコンボタンの名前を title だけに頼らない根拠。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: title 属性は最後の手段。アイコンボタンの名前を title だけに頼らない根拠。 ライセンス: W3C Software and Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
 
 ### S066 Heydon Pickering（Inclusive Components, Menus & Menu Buttons）
 
@@ -1033,7 +1033,7 @@
 - URL: https://www.w3.org/TR/mediaqueries-5/ / https://www.w3.org/TR/2026/WD-mediaqueries-5-20260219/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 動きを減らす設定の仕様上の意味（前庭障害・注意の障害）。作業草案の時点情報。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 動きを減らす設定の仕様上の意味（前庭障害・注意の障害）。作業草案の時点情報。 ライセンス: W3C Software and Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
 
 ### S075 W3C Media Queries Level 5（forced-colors）
 
@@ -1045,7 +1045,7 @@
 - URL: https://www.w3.org/TR/mediaqueries-5/ / https://www.w3.org/TR/2026/WD-mediaqueries-5-20260219/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 強制色モード（Windows のハイコントラスト等）は高コントラストの希望とは限らない。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 強制色モード（Windows のハイコントラスト等）は高コントラストの希望とは限らない。 ライセンス: W3C Software and Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
 
 ### S076 W3C CSS Values and Units Level 4（reference pixel）
 
@@ -1055,7 +1055,7 @@
 - URL: https://www.w3.org/TR/css-values-4/ / https://www.w3.org/TR/2024/WD-css-values-4-20240312/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: WCAG の「CSS pixel」は物理 px ではなく参照ピクセル。24 CSS px や 320 CSS px を端末の物理画素で測らない根拠。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: WCAG の「CSS pixel」は物理 px ではなく参照ピクセル。24 CSS px や 320 CSS px を端末の物理画素で測らない根拠。 ライセンス: W3C Software and Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
 
 ### S077 Scott O'Hara
 
@@ -2413,7 +2413,7 @@
 - URL: https://www.w3.org/TR/WAI-WEBCONTENT/ / https://www.w3.org/TR/1999/WAI-WEBCONTENT-19990505
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 見出し（H2）の中の改行（br）をはさむ 2 行を空白でつないで引用した。時点情報・年号の根拠。WCAG 1.0 は 1999 年の勧告で、2021 年に置き換え済みの扱い。編者は Trace R&D Center 等（同ページ）。 ライセンス: W3C Document License（TR の仕様。末尾の permissive document license の表記）。短い逐語引用
+- 備考: 見出し（H2）の中の改行（br）をはさむ 2 行を空白でつないで引用した。時点情報・年号の根拠。WCAG 1.0 は 1999 年の勧告で、2021 年に置き換え済みの扱い。編者は Trace R&D Center 等（同ページ）。 ライセンス: W3C Document License（TR の仕様。末尾の document use の表記）。短い逐語引用
 
 ### S202 W3C（WAI 発足の発表。Tim Berners-Lee の談話）
 
@@ -2675,7 +2675,7 @@
 - URL: https://www.w3.org/WAI/GL/wiki/Review:_Guidelines_are_only_half_of_the_story
 - 取得日: 2026-11-16
 - 検証区分: C
-- 備考: S225 への反論側の読み。wiki は作業部会の合意を必ずしも表さないとページ自体が断っている。S225 の数値を引くときはこの反論も併記する
+- 備考: S225 への反論側の読み。wiki は作業部会の合意を必ずしも表さないとページ自体が断っている。S225 の数値を引くときはこの反論も併記する。 ライセンス未確認（2026-11-23 に取得した次のページの HTML にライセンスへの直接のリンクが無い: https://www.w3.org/WAI/GL/wiki/Review:_Guidelines_are_only_half_of_the_story）。
 
 ### S227 Liz Jackson, Alex Haagaard, Rua Williams（Disability Dongle）
 
@@ -2978,7 +2978,7 @@
 - URL（原稿）: https://raw.githubusercontent.com/w3c/aria-practices/f14b2490a6728cda85fd7feafbd148b3c3eaf038/content/patterns/tabs/tabs-pattern.html
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: Tab の順路（タブの列に入る・タブパネルへ出る）、矢印・Home の動き、自動の切り替えの推奨条件、タブパネルの tabindex、tablist・tab・tabpanel の役割と aria-controls・aria-selected・aria-labelledby。Home・End は任意（Optional）と書かれている。APG は規範ではない（S055）。ライセンス: GitHub の判定は NOASSERTION で、W3C 文書一般の前提では W3C Document License（S059 の備考と同じ扱い）。短い逐語引用にとどめる
+- 備考: Tab の順路（タブの列に入る・タブパネルへ出る）、矢印・Home の動き、自動の切り替えの推奨条件、タブパネルの tabindex、tablist・tab・tabpanel の役割と aria-controls・aria-selected・aria-labelledby。Home・End は任意（Optional）と書かれている。APG は規範ではない（S055）。ライセンス: GitHub の判定は NOASSERTION で、ページ末尾は W3C Software and Document License にリンクする（「W3C の文書の権利表示」の節の ※）。短い逐語引用にとどめる
 
 ### S252 APG Menu Button Pattern（キーボード操作と役割・状態）
 
@@ -3001,7 +3001,7 @@
 - URL（原稿）: https://raw.githubusercontent.com/w3c/aria-practices/f14b2490a6728cda85fd7feafbd148b3c3eaf038/content/patterns/menu-button/menu-button-pattern.html
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: メニューボタンの開き方と、button・aria-haspopup・aria-expanded・menu の役割。メニューが開いた後の操作は S253。APG は規範ではない（S055）。ライセンス: GitHub の判定は NOASSERTION で、W3C 文書一般の前提では W3C Document License（S059 の備考と同じ扱い）。短い逐語引用にとどめる
+- 備考: メニューボタンの開き方と、button・aria-haspopup・aria-expanded・menu の役割。メニューが開いた後の操作は S253。APG は規範ではない（S055）。ライセンス: GitHub の判定は NOASSERTION で、ページ末尾は W3C Software and Document License にリンクする（「W3C の文書の権利表示」の節の ※）。短い逐語引用にとどめる
 
 ### S253 APG Menu and Menubar Pattern（キーボード操作と役割・状態）
 
@@ -3022,7 +3022,7 @@
 - URL（原稿）: https://raw.githubusercontent.com/w3c/aria-practices/f14b2490a6728cda85fd7feafbd148b3c3eaf038/content/patterns/menubar/menu-and-menubar-pattern.html
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: メニューが開いたときの焦点、Tab が項目の間を動かないこと、Esc、無効な項目が焦点を受けること。APG の menu は、OS のメニューのように振る舞うウィジェット（サイトのナビゲーションの話ではない）。APG は規範ではない（S055）。ライセンス: GitHub の判定は NOASSERTION で、W3C 文書一般の前提では W3C Document License（S059 の備考と同じ扱い）。短い逐語引用にとどめる
+- 備考: メニューが開いたときの焦点、Tab が項目の間を動かないこと、Esc、無効な項目が焦点を受けること。APG の menu は、OS のメニューのように振る舞うウィジェット（サイトのナビゲーションの話ではない）。APG は規範ではない（S055）。ライセンス: GitHub の判定は NOASSERTION で、ページ末尾は W3C Software and Document License にリンクする（「W3C の文書の権利表示」の節の ※）。短い逐語引用にとどめる
 
 ### S254 APG Combobox Pattern（キーボード操作と役割・状態）
 
@@ -3047,7 +3047,7 @@
 - URL（原稿）: https://raw.githubusercontent.com/w3c/aria-practices/f14b2490a6728cda85fd7feafbd148b3c3eaf038/content/patterns/combobox/combobox-pattern.html
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: コンボボックスの Tab の順路、Esc、Alt + Down Arrow、combobox の役割・aria-controls・aria-expanded・aria-activedescendant、ポップアップの役割。APG は規範ではない（S055）。ライセンス: GitHub の判定は NOASSERTION で、W3C 文書一般の前提では W3C Document License（S059 の備考と同じ扱い）。短い逐語引用にとどめる
+- 備考: コンボボックスの Tab の順路、Esc、Alt + Down Arrow、combobox の役割・aria-controls・aria-expanded・aria-activedescendant、ポップアップの役割。APG は規範ではない（S055）。ライセンス: GitHub の判定は NOASSERTION で、ページ末尾は W3C Software and Document License にリンクする（「W3C の文書の権利表示」の節の ※）。短い逐語引用にとどめる
 
 ### S255 APG Disclosure (Show/Hide) Pattern（キーボード操作と役割・状態）
 
@@ -3066,7 +3066,7 @@
 - URL（原稿）: https://raw.githubusercontent.com/w3c/aria-practices/f14b2490a6728cda85fd7feafbd148b3c3eaf038/content/patterns/disclosure/disclosure-pattern.html
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 開閉のボタンの操作と、button・aria-expanded。APG は規範ではない（S055）。ライセンス: GitHub の判定は NOASSERTION で、W3C 文書一般の前提では W3C Document License（S059 の備考と同じ扱い）。短い逐語引用にとどめる
+- 備考: 開閉のボタンの操作と、button・aria-expanded。APG は規範ではない（S055）。ライセンス: GitHub の判定は NOASSERTION で、ページ末尾は W3C Software and Document License にリンクする（「W3C の文書の権利表示」の節の ※）。短い逐語引用にとどめる
 
 ### S256 APG Tree View Pattern（キーボード操作と役割・状態）
 
@@ -3085,7 +3085,7 @@
 - URL（原稿）: https://raw.githubusercontent.com/w3c/aria-practices/f14b2490a6728cda85fd7feafbd148b3c3eaf038/content/patterns/treeview/treeview-pattern.html
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: ツリーの矢印の操作と、tree・treeitem・aria-expanded の役割・状態。APG は規範ではない（S055）。ライセンス: GitHub の判定は NOASSERTION で、W3C 文書一般の前提では W3C Document License（S059 の備考と同じ扱い）。短い逐語引用にとどめる
+- 備考: ツリーの矢印の操作と、tree・treeitem・aria-expanded の役割・状態。APG は規範ではない（S055）。ライセンス: GitHub の判定は NOASSERTION で、ページ末尾は W3C Software and Document License にリンクする（「W3C の文書の権利表示」の節の ※）。短い逐語引用にとどめる
 
 ## 補足の参照（引用しないもの）
 
@@ -3101,6 +3101,159 @@
 | WebAIM Screen Reader User Survey #10 | 2024 年 1 月の調査。#11（S119）との比較に使う | https://webaim.org/projects/screenreadersurvey10/ |
 | Microsoft Inclusive Design Toolkit | 障害を「人と環境の不一致」として捉える考え方と、恒久的・一時的・状況的の 3 つを並べる Persona Spectrum。CC BY-NC-ND のため、逐語・翻訳・図の転載をしない | https://download.microsoft.com/download/b/0/d/b0d4bf87-09ce-4417-8f28-d60703d672ed/inclusive_toolkit_manual_final.pdf |
 | ETSI EN 301 549・ISO/IEC 40500・JIS X 8341-3 の規格本文 | 本文を引用しない（ETSI は著作権表示が複製を禁じる。ISO は取得時に HTTP 403。JIS は転載不可）。WCAG 2.2 の版との関係は S041 と WAIC の記述で示す | - |
+
+## W3C の文書の権利表示
+
+本台帳が引用する W3C の文書の、URL・著作権表示・STATUS・ページがリンクするライセンスの記録である。2026-11-23 に各ページを取得して表記を写し、ページが指すライセンスの URL を開いて版を確かめた（各項目の取得日とは別）。本節は表記の記録であり、ライセンスの条件を満たすかの判断ではない。
+
+| 番号 | 文書 | 著作権表示 | STATUS | ページがリンクするライセンス |
+|---|---|---|---|---|
+| S001、S002、S003、S004、S005、S006、S007、S008、S009、S010、S011、S012、S013、S014、S015、S016、S017、S018、S019、S020、S021、S022、S023、S024、S025、S026、S027、S028、S029、S030、S031、S032、S045、S046 | [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/) | Copyright © 2020-2024 World Wide Web Consortium. W3C® liability, trademark and document use rules apply. | W3C Recommendation 12 December 2024 | W3C Document License（2023 版） |
+| S001、S002、S003、S004、S005、S006、S007、S008、S009、S010、S011、S012、S013、S014、S015、S016、S017、S018、S019、S020、S021、S022、S023、S024、S025、S026、S027、S028、S029、S030、S031、S032 | [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/2024/REC-WCAG22-20241212/) | Copyright © 2020-2024 World Wide Web Consortium. W3C® liability, trademark and document use rules apply. | W3C Recommendation 12 December 2024 | W3C Document License（2023 版） |
+| S033 | [Understanding Techniques for WCAG 2.2 Success Criteria \| WAI \| W3C](https://www.w3.org/WAI/WCAG22/Understanding/understanding-techniques) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S034 | [Understanding Success Criterion 4.1.1: Parsing (Obsolete and removed) \| WAI \| W3C](https://www.w3.org/WAI/WCAG22/Understanding/parsing) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S035 | [Understanding Success Criterion 2.5.8: Target Size (Minimum) \| WAI \| W3C](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S036 | [Understanding Success Criterion 2.4.11: Focus Not Obscured (Minimum) \| WAI \| W3C](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S037 | [Understanding Success Criterion 1.4.3: Contrast (Minimum) \| WAI \| W3C](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S038 | [What's New in WCAG 2.2 \| Web Accessibility Initiative (WAI) \| W3C](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S039、S040、S041 | [WCAG 2 Overview \| Web Accessibility Initiative (WAI) \| W3C](https://www.w3.org/WAI/standards-guidelines/wcag/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S042、S043 | [W3C Accessibility Guidelines (WCAG) 3.0](https://www.w3.org/TR/wcag-3.0/) | Copyright © 2021-2026 World Wide Web Consortium. W3C® liability, trademark and document use rules apply. | W3C Working Draft 10 September 2026 | W3C Document License（2023 版） |
+| S042、S043 | [W3C Accessibility Guidelines (WCAG) 3.0](https://www.w3.org/TR/2026/WD-wcag-3.0-20260910/) | Copyright © 2021-2026 World Wide Web Consortium. W3C® liability, trademark and document use rules apply. | W3C Working Draft 10 September 2026 | W3C Document License（2023 版） |
+| S044 | [WCAG 3 Introduction \| Web Accessibility Initiative (WAI) \| W3C](https://www.w3.org/WAI/standards-guidelines/wcag/wcag3-intro/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S047、S048、S049、S050、S051 | [Accessible Rich Internet Applications (WAI-ARIA) 1.2](https://www.w3.org/TR/wai-aria-1.2/) | Copyright © 2013-2023 World Wide Web Consortium. W3C® liability, trademark and permissive document license rules apply. | W3C Recommendation 06 June 2023 | W3C Software and Document License（2015 版） |
+| S047、S048、S049、S050、S051 | [Accessible Rich Internet Applications (WAI-ARIA) 1.2](https://www.w3.org/TR/2023/REC-wai-aria-1.2-20230606/) | Copyright © 2013-2023 World Wide Web Consortium. W3C® liability, trademark and permissive document license rules apply. | W3C Recommendation 06 June 2023 | W3C Software and Document License（2015 版） |
+| S052、S053、S054 | [Read Me First \| APG \| WAI \| W3C](https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S055、S056、S057 | [Introduction \| APG \| WAI \| W3C](https://www.w3.org/WAI/ARIA/apg/about/introduction/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S058、S059 | [Dialog (Modal) Pattern \| APG \| WAI \| W3C](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S060、S061 | [ARIA in HTML](https://www.w3.org/TR/html-aria/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive document license rules apply. | W3C Recommendation 11 August 2026 | W3C Software and Document License（2023 版） |
+| S060、S061 | [ARIA in HTML](https://www.w3.org/TR/2026/REC-html-aria-20260811/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive document license rules apply. | W3C Recommendation 11 August 2026 | W3C Software and Document License（2023 版） |
+| S062、S063 | [Using ARIA](https://www.w3.org/TR/using-aria/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive document license rules apply. | W3C Discontinued Draft 24 February 2026 | W3C Software and Document License（2023 版） |
+| S062、S063 | [Using ARIA](https://www.w3.org/TR/2026/DISC-using-aria-20260224/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive document license rules apply. | W3C Discontinued Draft 24 February 2026 | W3C Software and Document License（2023 版） |
+| S064、S065 | [Accessible Name and Description Computation 1.2](https://www.w3.org/TR/accname-1.2/) | Copyright © 2014-2026 World Wide Web Consortium. W3C® liability, trademark and permissive document license rules apply. | W3C Working Draft 04 November 2026 | W3C Software and Document License（2023 版） |
+| S064、S065 | [Accessible Name and Description Computation 1.2](https://www.w3.org/TR/2026/WD-accname-1.2-20261104/) | Copyright © 2014-2026 World Wide Web Consortium. W3C® liability, trademark and permissive document license rules apply. | W3C Working Draft 04 November 2026 | W3C Software and Document License（2023 版） |
+| S071 | [Developing a Keyboard Interface \| APG \| WAI \| W3C](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S074、S075 | [Media Queries Level 5](https://www.w3.org/TR/mediaqueries-5/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive document license rules apply. | W3C Working Draft, 19 February 2026 | W3C Software and Document License（2023 版） |
+| S074、S075 | [Media Queries Level 5](https://www.w3.org/TR/2026/WD-mediaqueries-5-20260219/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive document license rules apply. | W3C Working Draft, 19 February 2026 | W3C Software and Document License（2023 版） |
+| S076 | [CSS Values and Units Module Level 4](https://www.w3.org/TR/css-values-4/) | Copyright © 2024 World Wide Web Consortium. W3C® liability, trademark and permissive document license rules apply. | W3C Working Draft, 12 March 2024 | W3C Software and Document License（2023 版） |
+| S076 | [CSS Values and Units Module Level 4](https://www.w3.org/TR/2024/WD-css-values-4-20240312/) | Copyright © 2024 World Wide Web Consortium. W3C® liability, trademark and permissive document license rules apply. | W3C Working Draft, 12 March 2024 | W3C Software and Document License（2023 版） |
+| S137、S143、S144 | [Selecting Web Accessibility Evaluation Tools \| Web Accessibility Initiative (WAI) \| W3C](https://www.w3.org/WAI/test-evaluate/tools/selecting/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S138 | [\[Draft\] Easy Checks – A First Review of Web Accessibility \| Web Accessibility Initiative (WAI) \| W3C](https://www.w3.org/WAI/test-evaluate/easy-checks/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S139 | [WCAG Evaluation Methodology (WCAG-EM) 2.0](https://www.w3.org/TR/WCAG-EM/) | Copyright © 2022-2026 World Wide Web Consortium. W3C® liability, trademark and document use rules apply. | W3C Group Note 23 July 2026 | W3C Document License（2023 版） |
+| S169 | [Form Instructions \| Web Accessibility Initiative (WAI) \| W3C](https://www.w3.org/WAI/tutorials/forms/instructions/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S170 | [User Notification \| Web Accessibility Initiative (WAI) \| W3C](https://www.w3.org/WAI/tutorials/forms/notifications/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S171 | [Tips and Tricks \| Web Accessibility Initiative (WAI) \| W3C](https://www.w3.org/WAI/tutorials/tables/tips/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S172 | [Complex Images \| Web Accessibility Initiative (WAI) \| W3C](https://www.w3.org/WAI/tutorials/images/complex/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S173 | [Captions/Subtitles \| Web Accessibility Initiative (WAI) \| W3C](https://www.w3.org/WAI/media/av/captions/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S174 | [Description of Visual Information \| Web Accessibility Initiative (WAI) \| W3C](https://www.w3.org/WAI/media/av/description/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S175 | [Designing for Web Accessibility – Tips for Getting Started \| Web Accessibility Initiative (WAI) \| W3C](https://www.w3.org/WAI/tips/designing/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S177、S197 | [Making Content Usable for People with Cognitive and Learning Disabilities](https://www.w3.org/TR/coga-usable/) | Copyright © 2021 W3C® (MIT, ERCIM, Keio, Beihang). W3C liability, trademark and permissive document license rules apply. | W3C Working Group Note 29 April 2021 | W3C Software and Document License（2015 版） |
+| S178、S179 | [Understanding Success Criterion 3.3.8: Accessible Authentication (Minimum) \| WAI \| W3C](https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S180、S181 | [Accessibility Requirements for People with Low Vision](https://www.w3.org/TR/low-vision-needs/) | Copyright © 2016 W3C® (MIT, ERCIM, Keio, Beihang). W3C liability, trademark and document use rules apply. | W3C First Public Working Draft 17 March 2016 | W3C Document License（2023 版） |
+| S182 | [Understanding Success Criterion 1.4.10: Reflow \| WAI \| W3C](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S183 | [Understanding Success Criterion 1.4.12: Text Spacing \| WAI \| W3C](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S184 | [Understanding Success Criterion 1.4.11: Non-text Contrast \| WAI \| W3C](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S185 | [Understanding Success Criterion 1.4.1: Use of Color \| WAI \| W3C](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S186 | [Understanding Success Criterion 2.3.3: Animation from Interactions \| WAI \| W3C](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S191、S192 | [Involving Users in Evaluating Web Accessibility \| Web Accessibility Initiative (WAI) \| W3C](https://www.w3.org/WAI/test-evaluate/involving-users/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S201 | [Web Content Accessibility Guidelines 1.0](https://www.w3.org/TR/WAI-WEBCONTENT/) | Copyright © 1999 W3C (MIT, INRIA, Keio), All Rights Reserved. W3C liability, trademark, document use and software licensing rules apply. | W3C Recommendation 5-May-1999 superseded 18 May 2021 | W3C Document License（2023 版） |
+| S201 | [Web Content Accessibility Guidelines 1.0](https://www.w3.org/TR/1999/WAI-WEBCONTENT-19990505) | Copyright © 1999 W3C (MIT, INRIA, Keio), All Rights Reserved. W3C liability, trademark, document use and software licensing rules apply. | W3C Recommendation 5-May-1999 superseded 18 May 2021 | W3C Document License（2023 版） |
+| S202 | [World Wide Web Consortium (W3C) Launches International Web Accessibility Initiative \| 1997 \| Press releases \| W3C](https://www.w3.org/Press/WAI-Launch.html) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply. | ページに表示なし | W3C Document License（2023 版） |
+| S203 | [Web Content Accessibility Guidelines 1.0](https://www.w3.org/TR/WCAG10/) | Copyright © 1999 W3C (MIT, INRIA, Keio), All Rights Reserved. W3C liability, trademark, document use and software licensing rules apply. | W3C Recommendation 5-May-1999 superseded 18 May 2021 | W3C Document License（2023 版） |
+| S204 | [W3C Web Standard Defines Accessibility for Next Generation Web \| 2008 \| Press releases \| W3C](https://www.w3.org/2008/12/wcag20-pressrelease.html) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply. | ページに表示なし | W3C Document License（2023 版） |
+| S205 | [Accessible Rich Internet Applications (WAI-ARIA) 1.0](https://www.w3.org/TR/wai-aria-1.0/) | Copyright © 2008-2014 W3C® (MIT, ERCIM, Keio, Beihang), All Rights Reserved. W3C liability, trademark and document use rules apply. | W3C Recommendation 20 March 2014 | W3C Document License（2023 版） |
+| S218、S219、S220 | [Accessibility, Usability, and Inclusion \| Web Accessibility Initiative (WAI) \| W3C](https://www.w3.org/WAI/fundamentals/accessibility-usability-inclusion/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S251 | [Tabs Pattern \| APG \| WAI \| W3C](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S252 | [Menu Button Pattern \| APG \| WAI \| W3C](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S253 | [Menu and Menubar Pattern \| APG \| WAI \| W3C](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S254 | [Combobox Pattern \| APG \| WAI \| W3C](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S255 | [Disclosure (Show/Hide) Pattern \| APG \| WAI \| W3C](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S256 | [Tree View Pattern \| APG \| WAI \| W3C](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+
+※ ページの末尾は左のライセンスにリンクするが、[Permission to Use WAI Material](https://www.w3.org/WAI/about/using-wai-material/) は WAI のページに Document License が適用されると書く。どちらが効くかは確かめていないので、両方の全文を下に置く。
+
+### ライセンスの全文
+
+#### W3C Software and Document License（2023 版）
+
+https://www.w3.org/copyright/software-license-2023/
+
+```text
+By obtaining and/or copying this work, you (the licensee) agree that you have read, understood, and will comply with the following terms and conditions.
+
+Permission to copy, modify, and distribute this work, with or without modification, for any purpose and without fee or royalty is hereby granted, provided that you include the following on ALL copies of the work or portions thereof, including modifications:
+
+The full text of this NOTICE in a location viewable to users of the redistributed or derivative work.
+
+Any pre-existing intellectual property disclaimers, notices, or terms and conditions. If none exist, the W3C software and document short notice should be included.
+
+Notice of any changes or modifications, through a copyright statement on the new code or document such as "This software or document includes material copied from or derived from [title and URI of the W3C document]. Copyright © [$year-of-document] World Wide Web Consortium. https://www.w3.org/copyright/software-license-2023/"
+
+Disclaimers
+
+THIS WORK IS PROVIDED "AS IS," AND COPYRIGHT HOLDERS MAKE NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO, WARRANTIES OF MERCHANTABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF THE SOFTWARE OR DOCUMENT WILL NOT INFRINGE ANY THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.
+
+COPYRIGHT HOLDERS WILL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, SPECIAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF ANY USE OF THE SOFTWARE OR DOCUMENT.
+
+The name and trademarks of copyright holders may NOT be used in advertising or publicity pertaining to the work without specific, written prior permission. Title to copyright in this work will at all times remain with copyright holders.
+```
+
+#### W3C Software and Document License（2015 版）
+
+https://www.w3.org/copyright/software-license-2015/
+
+```text
+By obtaining and/or copying this work, you (the licensee) agree that you have read, understood, and will comply with the following terms and conditions.
+
+Permission to copy, modify, and distribute this work, with or without modification, for any purpose and without fee or royalty is hereby granted, provided that you include the following on ALL copies of the work or portions thereof, including modifications:
+
+The full text of this NOTICE in a location viewable to users of the redistributed or derivative work.
+
+Any pre-existing intellectual property disclaimers, notices, or terms and conditions. If none exist, the W3C Software and Document Short Notice should be included.
+
+Notice of any changes or modifications, through a copyright statement on the new code or document such as "This software or document includes material copied from or derived from [title and URI of the W3C document]. Copyright © [YEAR] W3C® (MIT, ERCIM, Keio, Beihang)."
+
+Disclaimers
+
+THIS WORK IS PROVIDED "AS IS," AND COPYRIGHT HOLDERS MAKE NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO, WARRANTIES OF MERCHANTABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF THE SOFTWARE OR DOCUMENT WILL NOT INFRINGE ANY THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.
+
+COPYRIGHT HOLDERS WILL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, SPECIAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF ANY USE OF THE SOFTWARE OR DOCUMENT.
+
+The name and trademarks of copyright holders may NOT be used in advertising or publicity pertaining to the work without specific, written prior permission. Title to copyright in this work will at all times remain with copyright holders.
+```
+
+#### W3C Document License（2023 版）
+
+https://www.w3.org/copyright/document-license-2023/
+
+```text
+By using and/or copying this document, or the W3C document from which this statement is linked, you (the licensee) agree that you have read, understood, and will comply with the following terms and conditions:
+
+Permission to copy, and distribute the contents of this document, or the W3C document from which this statement is linked, in any medium for any purpose and without fee or royalty is hereby granted, provided that you include the following on ALL copies of the document, or portions thereof, that you use:
+
+A link or URL to the original W3C document.
+
+The pre-existing copyright notice of the original author, or if it doesn't exist, a notice (hypertext is preferred, but a textual representation is permitted) of the form: "Copyright © [$date-of-document] World Wide Web Consortium. https://www.w3.org/copyright/document-license-2023/"
+
+If it exists, the STATUS of the W3C document.
+
+When space permits, inclusion of the full text of this NOTICE should be provided. We request that authorship attribution be provided in any software, documents, or other items or products that you create pursuant to the implementation of the contents of this document, or any portion thereof.
+
+No right to create modifications or derivatives of W3C documents is granted pursuant to this license, except as follows: To facilitate implementation of the technical specifications set forth in this document, anyone may prepare and distribute derivative works and portions of this document in software, in supporting materials accompanying software, and in documentation of software, PROVIDED that all such works include the notice below. HOWEVER, the publication of derivative works of this document for use as a technical specification is expressly prohibited.
+
+In addition, "Code Components" —Web IDL in sections clearly marked as Web IDL; and W3C-defined markup (HTML, CSS, etc.) and computer programming language code clearly marked as code examples— are licensed under the W3C Software License.
+
+The notice is:
+
+"Copyright © 2023 W3C®. This software or document includes material copied from or derived from [title and URI of the W3C document]."
+
+Disclaimers
+
+THIS DOCUMENT IS PROVIDED "AS IS," AND COPYRIGHT HOLDERS MAKE NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, OR TITLE; THAT THE CONTENTS OF THE DOCUMENT ARE SUITABLE FOR ANY PURPOSE; NOR THAT THE IMPLEMENTATION OF SUCH CONTENTS WILL NOT INFRINGE ANY THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.
+
+COPYRIGHT HOLDERS WILL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, SPECIAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF ANY USE OF THE DOCUMENT OR THE PERFORMANCE OR IMPLEMENTATION OF THE CONTENTS THEREOF.
+
+The name and trademarks of copyright holders may NOT be used in advertising or publicity pertaining to this document or its contents without specific, written prior permission. Title to copyright in this document will at all times remain with copyright holders.
+```
 
 ## 未検証・伝聞（SKILL.md では事実・引用として使わない）
 
