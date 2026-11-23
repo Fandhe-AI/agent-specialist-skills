@@ -62,7 +62,7 @@
 - ライセンスの扱い
   - 逐語引用してよいもの: GOV.UK（OGL v3.0）、Google developers（CC BY 4.0）、Microsoft Writing Style Guide・Win32 UX Guide（源泉リポジトリが CC BY 4.0。ただし S011 は Learn 版にしか無い文なので短い引用扱い。Win32 は Learn の頁で照合し、リポジトリ側の同文は未照合）、Mozilla L10n（CC BY 4.0）、GitLab Pajamas（MIT）、Carbon（Apache-2.0）、Material Components for Android（Apache-2.0）、ICU・CLDR サイト原稿（Unicode License V3）、Android（CC BY 2.5）
   - 条件付き: Mailchimp は CC BY-NC 4.0（クレジット必須・非営利）。配布 skill の本文には、要旨で使う
-  - 短い引用に限るもの: Apple HIG・Adobe Spectrum・Fluent 2（全権利留保または許諾の明記なし）、W3C の記事（W3C Document License の扱い）。designer-apple の先例に倣い、出典を明示した短い引用だけにする
+  - 短い引用に限るもの: Apple HIG・Adobe Spectrum・Fluent 2（全権利留保または許諾の明記なし）、W3C の記事（ライセンスは未確認）。designer-apple の先例に倣い、出典を明示した短い引用だけにする
   - 逐語引用しないもの: Polaris・Atlassian Design System・UTS #35 MessageFormat 仕様。要旨を「引用ではない参照」に置いた
 - Win32 UX Guide は Windows 7 時代の文書で、ページ自体が更新されていないと明記している（S175）。Carbon・Microsoft Writing Style Guide の源泉リポジトリと Polaris は archived（S176・S177、Polaris は S219 の備考）。いずれも時点情報として扱う
 
@@ -1168,7 +1168,7 @@
 - URL: https://www.w3.org/International/articles/composite-messages/
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: 断片の連結が他言語で一致（性・数）を壊す仕組みを説明。W3C の文書は W3C Document License の扱い（ページ内の表示はフッターが JS 生成で取得できず）。逐語は短く、出典を明記して引く
+- 備考: 断片の連結が他言語で一致（性・数）を壊す仕組みを説明。ページ内のライセンスの表示はフッターが JS 生成で取得できていない。逐語は短く、出典を明記して引く。 ライセンス未確認（2026-11-23 に取得した次のページの HTML にライセンスへの直接のリンクが無い: https://www.w3.org/International/articles/composite-messages/）。
 
 ### S102 W3C Internationalization（Text size in translation）
 
@@ -1178,7 +1178,7 @@
 - URL: https://www.w3.org/International/articles/article-text-size
 - 取得日: 2026-11-16
 - 検証区分: A
-- 備考: IBM の指針から引いた英語→欧州語の平均膨張率の表（10 字以下 200〜300% 等）を載せる。数値は IBM の二次引用で、IBM 原典は未照合。W3C Document License の扱いとして短く引く
+- 備考: IBM の指針から引いた英語→欧州語の平均膨張率の表（10 字以下 200〜300% 等）を載せる。数値は IBM の二次引用で、IBM 原典は未照合。短く引く。 ライセンス未確認（2026-11-23 に取得した次のページの HTML にライセンスへの直接のリンクが無い: https://www.w3.org/International/articles/article-text-size）。
 
 ## 国内の表記と公用文
 
