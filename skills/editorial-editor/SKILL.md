@@ -359,7 +359,7 @@ specialist: true
 |---|---|---|
 | 寄稿の解説記事（社内ツールの導入）への指摘・提案・判断 | [examples/contribution-feedback.md](examples/contribution-feedback.md) | 架空の寄稿者の初稿を、読者像のずれ・論点・前提の知識の飛びの指摘、複数案と推奨、書き手に残す判断、決める人と出来事つきの未決に分けて戻す。戻しの文面、別立ての確認の依頼の文案 |
 | 技術連載（全 5 回）の通しの組み替えの記録 | [examples/series-restructure-record.md](examples/series-restructure-record.md) | 架空の連載の第 3・4 回の重なり・読者像のずれ・用語の揺れの指摘、2 案と推奨を、書き手の返事、承認する人の決定、決める人と出来事つきの未決に分けて記録する。別立ての確認の依頼の文案 |
-| 社内の技術ブログの表記の方針の決定の記録 | [examples/style-decision-record.md](examples/style-decision-record.md) | 架空の媒体で、決める項目を読者が困る場面に絞る 2 案と推奨、書き手の意見、決める人の決定、決めないと決めたこと、例外の置き方、決める人と出来事つきの未決に分けて記録する。書き手への周知文の案 |
+| 社内の技術ブログの表記の方針の決定の記録 | [examples/style-decision-record.md](examples/style-decision-record.md) | 架空の媒体で、決める項目を依頼の前提の観察に絞る案と広げる案の 2 案と推奨、書き手の意見、決める人の決定、決めないと決めたこと、例外の置き方、決める人と出来事つきの未決に分けて記録する。書き手への周知文の案 |
 
 ## 注意事項
 
