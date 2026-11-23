@@ -416,7 +416,7 @@ specialist: true
 | designer-web | 公開サイトの見た目の方向性 | 管理画面の見た目の方向性（マーケの面は web） | 方向性を文章で決める進め方・既定値の点検 |
 | designer-brand | ロゴ・CI | 社内ツールのブランドの扱いは最小限 | なし |
 | designer-industrial・designer-creative-coding | 物理製品・WebGL | 現場の端末の誤操作の接点だけ。ほぼ範囲外 | なし |
-| designer-ux-writing | 文言の書き方・用語集・ボイスとトーン・敬語・状態の文言 | 業務画面の状態（空・エラー・権限なし）の情報設計と、表の中の表記（`references/jp-notation.md`） | なし（名詞止めなどの文体は jp-notation と重なる。業務画面は本 skill、画面全般は ux-writing） |
+| designer-ux-writing | 文言の書き方・用語集・ボイスとトーン・敬語・状態の文言 | 業務画面の状態（空・エラー・権限なし）の情報設計と、表の中の表記（`references/jp-notation.md`） | なし（名詞止めなどの文体は jp-notation と重なる。この文体は、業務画面なら本 skill、画面全般なら ux-writing） |
 | designer-accessibility | 達成基準での監査・支援技術での確認 | 表・並べ替え・フォーカスの a11y の実装の要点 | なし（監査と、表・一括操作の支援技術での確認は accessibility） |
 | engineer-architecture | 一覧の裏の検索や集計の構成・データモデル・認可の置き場所 | 業務画面の情報設計 | なし（データと構成は architecture） |
 | engineer-security | 権限の方針の安全性 | 業務画面の権限と操作の記録の見せ方 | なし（方針の安全性は security） |

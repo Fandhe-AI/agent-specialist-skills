@@ -307,7 +307,7 @@ specialist: true
 |---|---|---|---|
 | designer-accessibility | 達成基準での判定・支援技術での確認・名前の算出 | 代替テキスト・ボタン名・エラー・ラベルの「何を書くか」 | 判定と読み上げでの確認は accessibility |
 | designer-apple | 説明不要の体験・空とエラーの原則・設定画面 | 文言の書き方と用語 | 画面体験の原則は apple |
-| designer-admin | 業務画面の情報設計・表の中の表記（`references/jp-notation.md`） | 文言全般・用語集・敬語 | 表の中の日付・桁区切り・空値の表記は admin。名詞止めなどの文体は、admin の jp-notation（業務画面に特化）と重なる。業務画面は admin、画面全般は本 skill |
+| designer-admin | 業務画面の情報設計・表の中の表記（`references/jp-notation.md`） | 文言全般・用語集・敬語 | 表の中の日付・桁区切り・空値の表記は admin。名詞止めなどの文体は、admin の jp-notation（業務画面に特化）と重なる。この文体は、業務画面なら admin、画面全般なら本 skill |
 | designer-brand | ロゴ・CI の視覚言語 | ボイスとトーンを画面の文言に当てはめるところ | ネーミング・タグラインは持たない |
 | designer-typography | 文字組・約物・行長 | 文の中身。約物のうち、読点・「？」「！」を使うか、全角半角をそろえるか（jp-style）まで | 約物の幅・詰め・組みは typography |
 | designer-ux-research | 検証の計画 | 文言の候補と、確かめる観点 | 理解度テストの計画は ux-research |
