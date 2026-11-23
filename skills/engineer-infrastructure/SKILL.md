@@ -434,7 +434,7 @@ SLO の決定記録の雛形（記法は例。本 skill の整理。値は相談
 | engineer-security | 脅威・認可・秘密情報・攻撃によるインシデント | 運用の判断（攻撃以外の障害の対応・公開の安全） | 攻撃によるインシデントは security。それ以外の障害は infrastructure |
 | product-manager | 信頼性と機能のどちらを優先するかの判断 | error budget の方針の書き方まで | 優先順位の判断は product-manager |
 | editorial-writer | 外向けの障害報告の文章 | 事後検証の内部の記録 | 外向けの文章は editorial-writer |
-| editorial-editor | 他人が書いた事後検証の、読者に向けた組み替えの提案 | 事後検証の型と中身 | 型と中身は infrastructure。読者に向けた組み替えの提案は editor |
+| editorial-editor | 他人が書いた事後検証の、読者に向けた組み替えの提案 | 事後検証の型と中身 | 型と中身は infrastructure。読者に向けた組み替えの提案は editor。確定した事後検証の組み替えは、記録の決定や事実を変えない範囲に限る。決定や事実を変える相談は本 skill の「事後検証の型（責めない振り返り）」で扱う |
 | 同居する手順型スキル（計画作成・コードレビューなど） | 手順の実行 | 運用の判断の相談 | 手順の実行は各スキル。運用の判断の相談は infrastructure |
 
 ### 付属ファイルの索引
