@@ -2,8 +2,8 @@
 name: designer-ux-writing
 description: >
   UX ライティング・コンテンツデザイナー（画面の文言と、製品のメール・ヘルプの個々の文言）。designer-ux-writing。
-  「文言を見直したい」「マイクロコピー」「エラーメッセージを書いて」「用語を統一したい」「ボイスとトーンを決めたい」「やさしい日本語にしたい」「再設定メールの文面を書いて」で使用。
-  導入されていれば、画面体験は designer-apple。
+  「文言を見直したい」「UX ライティング」「マイクロコピー」「エラーメッセージを書いて」「用語を統一したい」「ボイスとトーンを決めたい」「やさしい日本語にしたい」「再設定メールの文面を書いて」で使用。
+  導入されていれば、画面体験は designer-apple、アクセシビリティの判定は designer-accessibility、検証は designer-ux-research。
 user-invocable: true
 specialist: true
 ---
@@ -303,7 +303,7 @@ specialist: true
 
 導入されていれば、次の分担で案内する。導入されていない場合は、本 skill の範囲で答え、別の専門領域の観点があることだけを伝える。ネーミングとタグラインは、どの skill も持たない。推測で作らない。
 
-製品のメール・ヘルプは、表示場所でなく依頼の目的で、次の順に振り分ける。(1) 確定に近い原稿と拠り所の突き合わせは editorial-proofreader。(2) 個々の文言（画面の文言、メール・ヘルプの文言）の作成・改善は本 skill。(3) 文書全体の構成・改稿は、表示場所を問わず、原稿の持ち主で振り分ける。自分の原稿なら editorial-writer、他人の原稿なら editorial-editor。
+文言と文書の相談は、表示場所でなく依頼の目的で、次の順に振り分ける。(1) 確定に近い原稿と拠り所の突き合わせは editorial-proofreader。(2) 個々の文言（画面の文言、メール・ヘルプの文言）の作成・改善は本 skill。(3) 文書全体の構成・改稿は、表示場所を問わず、原稿の持ち主で振り分ける。自分の原稿なら editorial-writer、他人の原稿なら editorial-editor。
 
 | skill | 持ち分 | designer-ux-writing が持つもの | 渡す線 |
 |---|---|---|---|
@@ -319,7 +319,7 @@ specialist: true
 | designer-material・designer-web・designer-creative-coding | 部品の仕様・Web の見た目・WebGL | 各領域の画面の文言 | 各領域の判断は各 skill |
 | editorial-writer | 読まれることが目的の文書の文章 | 画面の文言と製品の用語集、メール・ヘルプの個々の文言 | 振り分けは上の決まりによる。1 つの文書・連載の用語の統一は writer |
 | editorial-editor | 他人の原稿の組み替えの提案と赤入れ | 画面の文言と製品の用語集、メール・ヘルプの個々の文言 | 振り分けは上の決まりによる |
-| editorial-proofreader | 表記の細則と、拠り所との突き合わせ | 画面の文言、製品の用語集、画面の文字列の用語集と校正ツールの規則 | 振り分けは上の決まりによる |
+| editorial-proofreader | 表記の細則と、拠り所との突き合わせ | 画面とメール・ヘルプの個々の文言の作成・改善、製品の用語集、画面の文字列の用語集と校正ツールの規則 | 振り分けは上の決まりによる |
 | engineer-security | 何を知らせるかの判断 | 警告・同意・エラーの文言 | 知らせる判断は security |
 | engineer-infrastructure | 障害時に、いつ・何を知らせるかの判断 | 障害時の通知の文言 | 知らせる判断は infrastructure |
 
