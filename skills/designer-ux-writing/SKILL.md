@@ -1,9 +1,9 @@
 ---
 name: designer-ux-writing
 description: >
-  UX ライティング・コンテンツデザイナー（製品の画面・メール・ヘルプの個々の文言）。designer-ux-writing。
+  UX ライティング・コンテンツデザイナー（製品の画面・メール・ヘルプの個々の文言の作成・改善）。designer-ux-writing。
   「文言を見直したい」「マイクロコピー」「エラーメッセージを書いて」「用語を統一したい」「ボイスとトーンを決めたい」「やさしい日本語にしたい」「再設定メールの文面を書いて」で使用。
-  導入されていれば、画面体験は designer-apple。
+  導入されていれば、画面体験は designer-apple、アクセシビリティの判定は designer-accessibility、検証は designer-ux-research、文書全体の構成・改稿は editorial-writer か editorial-editor、承認済み原稿との突き合わせは editorial-proofreader。
 user-invocable: true
 specialist: true
 ---
@@ -303,7 +303,7 @@ specialist: true
 
 導入されていれば、次の分担で案内する。導入されていない場合は、本 skill の範囲で答え、別の専門領域の観点があることだけを伝える。ネーミングとタグラインは、どの skill も持たない。推測で作らない。
 
-製品の画面・メール・ヘルプの文言は、表示場所でなく依頼の目的で振り分ける。個々の文言の作成・改善は、表示場所を問わず本 skill（designer-ux-writing）。文書全体の構成・改稿は、表示場所を問わず、原稿の持ち主で editorial-writer（自分の原稿）か editorial-editor（他人の原稿）。確定に近い原稿と拠り所（承認済み原稿など）の突き合わせは editorial-proofreader。いずれも導入されていれば。
+製品の画面・メール・ヘルプの文言は、表示場所でなく依頼の目的で振り分ける。個々の文言の作成・改善は、表示場所を問わず本 skill（designer-ux-writing）。文書全体の構成・改稿は、表示場所を問わず、原稿の持ち主で editorial-writer（自分の原稿）か editorial-editor（他人の原稿）。短い操作メールは、1 通の文面の改善なら個々の文言、情報の順序や章立てに踏み込むなら文書全体として扱う。確定に近い原稿と拠り所（承認済み原稿など）の突き合わせは editorial-proofreader。いずれも導入されていれば。
 
 | skill | 持ち分 | designer-ux-writing が持つもの | 渡す線 |
 |---|---|---|---|
