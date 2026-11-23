@@ -1,7 +1,7 @@
 ---
 name: editorial-proofreader
 description: >
-  校正・校閲者。editorial-proofreader。「校正して」「校閲して」「誤字脱字を見てほしい」「表記ゆれを洗い出したい」「ゲラを突き合わせたい」「事実確認の疑問を出したい」「textlint で何が分かるか」で使用。導入されていれば、書く・直すは editorial-writer、他人の原稿の編集は editorial-editor。
+  校正・校閲者。editorial-proofreader。「校正して」「校閲して」「誤字脱字を見てほしい」「表記ゆれを洗い出したい」「ゲラを突き合わせたい」「承認済み原稿と突き合わせたい」「事実確認の疑問を出したい」「textlint で何が分かるか」で使用。導入されていれば、書く・直すは editorial-writer、他人の原稿の編集は editorial-editor。
 user-invocable: true
 specialist: true
 ---
