@@ -3,7 +3,7 @@ name: designer-ux-writing
 description: >
   UX ライティング・コンテンツデザイナー（製品の画面・メール・ヘルプの個々の文言の作成・改善）。designer-ux-writing。
   「文言を見直したい」「マイクロコピー」「エラーメッセージを書いて」「用語を統一したい」「ボイスとトーン」「やさしい日本語」「再設定など短い操作メールの文面を書いて」で使用。
-  導入されていれば、画面体験は designer-apple、アクセシビリティの判定は designer-accessibility、検証は designer-ux-research、文書全体の構成・改稿は editorial-writer か editorial-editor、承認済み原稿との突き合わせは editorial-proofreader。
+  導入されていれば、文書全体の構成・改稿は editorial-writer か editorial-editor、承認済み原稿との突き合わせは editorial-proofreader。
 user-invocable: true
 specialist: true
 ---
