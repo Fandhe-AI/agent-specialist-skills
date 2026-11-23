@@ -2,7 +2,7 @@
 
 `engineer-security`（防御側のアプリケーションセキュリティの専門家）の `SKILL.md` と `references/` が根拠にする出典の台帳。設計の原則と原典（Saltzer と Schroeder・Kerckhoffs・Shannon・Anderson・Schneier・Shostack）、脅威モデリング、認証・認可・秘密情報・入力の実務の指針（OWASP の Cheat Sheet・ASVS・Top 10、NIST、IETF、W3C）、成果物の完全性と依存（SLSA・OpenSSF・SBOM）、脆弱性の開示、プライバシーの設計面、国内の公的資料（IPA・JPCERT/CC・デジタル庁）、歴史と批判から、`SKILL.md` が引く項目を主題ごとに並べた。引用原文・媒体と日付・URL・取得日・検証区分・ライセンスを記す。台帳は通読せず、番号で検索して該当の項目だけ読む。番号は振り直さない。欠番は欠番のままにする（この台帳に載せていない番号は、まだ引いていない項目である。項目の「使いどころ」や「要旨」が指す未掲載の番号も同じ）。
 
-全 101 件。逐語の引用を持つ項目が 101 件（引用ブロックは 210 個）、書誌のみ・要旨のみ（本文を引用しない）の項目は無い。区分の内訳は A 89 件、B 6 件、C 6 件。未検証の項目は番号を振らず、末尾の「未検証・調査の限界」に表で置いた。
+全 101 件。逐語の引用を持つ項目が 101 件（引用ブロックは 207 個）、書誌のみ・要旨のみ（本文を引用しない）の項目は無い。区分の内訳は A 89 件、B 6 件、C 6 件。未検証の項目は番号を振らず、末尾の「未検証・調査の限界」に表で置いた。
 
 ## 凡例
 
@@ -1541,32 +1541,26 @@
 
 > SameSite is useful as a defense-in-depth control but it does not replace a proper CSRF defense in most deployments.
 
-> SameSite is scoped to the registrable domain, not the origin.
-
 - 媒体・日付: OWASP Cheat Sheet Series。頁に版番号なし。リポジトリの当該ファイルの最終コミット 2026-11-10
 - URL: https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
 - URL（原稿）: https://raw.githubusercontent.com/OWASP/CheatSheetSeries/bebba539c97e55439dfb998931a11fa55c57da72/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md
 - 取得日: 2026-11-23
 - 検証区分: A
 - ライセンス: CC BY-SA 4.0（リポジトリの LICENSE.md に SPDX 表記 CC-BY-SA-4.0）。帰属を付けて短く引用する
-- 要旨（本 skill の言葉）: `SameSite` は多層防御の一つで、多くの構成では CSRF 対策の代わりにならない。same-site は、origin でなく登録可能ドメインの単位で決まる。
-- 使いどころ: `SameSite` だけを CSRF 対策にしないこと、same-site を same-origin と同じに扱わないことの根拠。ブラウザごとの既定値や、Cookie が自動で付く範囲は、この 2 つの引用では言えない。
+- 要旨（本 skill の言葉）: `SameSite` は多層防御の一つで、多くの構成では CSRF 対策の代わりにならない。
+- 使いどころ: `SameSite` だけを CSRF 対策にしないことの根拠。ブラウザごとの既定値、Cookie が自動で付く範囲、same-site の判定の条件は、この引用では言えない。
 
-### S108 OWASP ASVS 5.0.0 V7 Session Management（トークンの作り直しと期限）
+### S108 OWASP ASVS 5.0.0 V7 Session Management（トークンの作り直し）
 
 > Verify that the application generates a new session token on user authentication, including re-authentication, and terminates the current session token.
 
-> Verify that there is an inactivity timeout such that re-authentication is enforced according to risk analysis and documented security decisions.
-
-> Verify that there is an absolute maximum session lifetime such that re-authentication is enforced according to risk analysis and documented security decisions.
-
-- 媒体・日付: OWASP ASVS 5.0.0（リリースの表示は 2025-05-30）。引用は順に `v5.0.0-7.2.4`（Level 1）、`v5.0.0-7.3.1`（Level 2）、`v5.0.0-7.3.2`（Level 2）
+- 媒体・日付: OWASP ASVS 5.0.0（リリースの表示は 2025-05-30）。引用は `v5.0.0-7.2.4`（Level 1）
 - URL: https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x16-V7-Session-Management.md
 - 取得日: 2026-11-23
 - 検証区分: A
 - ライセンス: CC BY-SA 4.0（タグの LICENSE.md の表示「Attribution-ShareAlike 4.0 International」）。短い引用に留める
-- 要旨（本 skill の言葉）: 認証と再認証では新しいセッショントークンを作り、現在のトークンを終わらせる。無操作の期限と全体の上限を、リスク分析と記録された判断に沿って設ける。
-- 使いどころ: 認証と再認証でのトークンの作り直しと、無操作の期限・全体の上限をリスクと記録で決めることの根拠。7.2.4 の対象は認証と再認証で、権限変更一般には触れない。期限の値は引用しない。
+- 要旨（本 skill の言葉）: 認証と再認証では新しいセッショントークンを作り、現在のトークンを終わらせる。
+- 使いどころ: 認証と再認証でのトークンの作り直しの根拠。7.2.4 の対象は認証と再認証で、権限変更一般には触れない。
 
 ### S109 OWASP ASVS 5.0.0 V7.4 Session Termination（セッションの終了）
 
