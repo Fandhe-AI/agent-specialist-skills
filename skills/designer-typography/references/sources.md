@@ -21,7 +21,7 @@
 
 ## 帰属上の注意
 
-- JLREQ（W3C「日本語組版処理の要件」）は日本語・英語併記の 1 つの文書で、どちらの URL でも同じ本文が返る。W3C 文書のライセンスは引用を妨げないが、JIS X 4051 本体は有料の規格（JSA 規格ページで冊子 8,800 円・税込。S62）で、本文を引用・転載しない。JLREQ が同規格を参照して書かれていることだけを使う
+- JLREQ（W3C「日本語組版処理の要件」）は日本語・英語併記の 1 つの文書で、どちらの URL でも同じ本文が返る。JIS X 4051 本体は有料の規格（JSA 規格ページで冊子 8,800 円・税込。S62）で、本文を引用・転載しない。JLREQ が同規格を参照して書かれていることだけを使う
 - 数値は出典の別を必ず付ける。同じ「行長」でも、JLREQ の 40 字は書籍の基本版面の上限の目安（S02）、WCAG の 80／40 字は Web の達成基準（Level AAA）の上限で「利用者が選べること」の要求（S23・S24）、Butterick の 45〜90 字は欧文の実務家の推奨（S46）、Ruder の 60 字は実務家の主張で転載（S38）、小林らの 20〜29 字（原論文未取得）は日本語の電子リーダーでの読む速さの実験の紹介記事（S66）。根拠・媒体・目的が別なので、1 つの「最適値」にまとめない
 - WCAG 1.4.12 の 1.5／2／0.12／0.16 は「利用者が上書きしても失われない」ことの試験値で、制作側が既定にする値ではない（S25 の Note）。和文のベタ組（字間 0。S01）に letter-spacing 0.12em を既定にする根拠にしない
 - WCAG の Understanding（S24・S26）は規範ではなく解説文書。「CJK は非 CJK の約 2 倍幅だから 40 字」という説明の元の研究は、本文に示されていない
@@ -1158,6 +1158,106 @@
 |---|---|---|---|---|
 | `grid-template-columns: subgrid` | 117 | 71 | 16 | 項目の status は `standard_track: true`・`experimental: false`（機能ごとのフラグで、ブラウザごとの値ではない） |
 | `grid-template-rows: subgrid` | 117 | 71 | 16 | 同上。Edge は列・行とも `mirror` |
+
+## W3C の文書の権利表示
+
+本台帳が引用する W3C の文書の、URL・著作権表示・STATUS・ページがリンクするライセンスの記録である。2026-11-23 に各ページを取得して表記を写し、ページが指すライセンスの URL を開いて版を確かめた（各項目の取得日とは別）。本節は表記の記録であり、ライセンスの条件を満たすかの判断ではない。
+
+| 番号 | 文書 | 著作権表示 | STATUS | ページがリンクするライセンス |
+|---|---|---|---|---|
+| S01、S02、S03、S04、S05、S06、S07、S08、S09、S10、S11 | [Requirements for Japanese Text Layout 日本語組版処理の要件（日本語版）](https://www.w3.org/TR/2020/NOTE-jlreq-20200811/) | Copyright © 2020 W3C® (MIT, ERCIM, Keio, Beihang). W3C liability, trademark and permissive document license rules apply. | W3C Working Group Note 11 August 2020 | W3C Software and Document License（2015 版） |
+| S12、S13、S14、S15、S16 | [CSS Text Module Level 4](https://www.w3.org/TR/2026/WD-css-text-4-20260814/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive document license rules apply. | W3C Working Draft, 14 August 2026 | W3C Software and Document License（2023 版） |
+| S17 | [CSS Text Module Level 3](https://www.w3.org/TR/2026/CRD-css-text-3-20260814/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive document license rules apply. | W3C Candidate Recommendation Draft, 14 August 2026 | W3C Software and Document License（2023 版） |
+| S23、S25 | [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/) | Copyright © 2020-2024 World Wide Web Consortium. W3C® liability, trademark and document use rules apply. | W3C Recommendation 12 December 2024 | W3C Document License（2023 版） |
+| S24 | [Understanding Success Criterion 1.4.8: Visual Presentation \| WAI \| W3C](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S26 | [Understanding Success Criterion 1.4.4: Resize Text \| WAI \| W3C](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S67 | [Understanding Success Criterion 1.4.3: Contrast (Minimum) \| WAI \| W3C](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+
+※ ページの末尾は左のライセンスにリンクするが、[Permission to Use WAI Material](https://www.w3.org/WAI/about/using-wai-material/) は WAI のページに Document License が適用されると書く。どちらが効くかは確かめていないので、両方の全文を下に置く。
+
+### ライセンスの全文
+
+#### W3C Software and Document License（2023 版）
+
+https://www.w3.org/copyright/software-license-2023/
+
+```text
+By obtaining and/or copying this work, you (the licensee) agree that you have read, understood, and will comply with the following terms and conditions.
+
+Permission to copy, modify, and distribute this work, with or without modification, for any purpose and without fee or royalty is hereby granted, provided that you include the following on ALL copies of the work or portions thereof, including modifications:
+
+The full text of this NOTICE in a location viewable to users of the redistributed or derivative work.
+
+Any pre-existing intellectual property disclaimers, notices, or terms and conditions. If none exist, the W3C software and document short notice should be included.
+
+Notice of any changes or modifications, through a copyright statement on the new code or document such as "This software or document includes material copied from or derived from [title and URI of the W3C document]. Copyright © [$year-of-document] World Wide Web Consortium. https://www.w3.org/copyright/software-license-2023/"
+
+Disclaimers
+
+THIS WORK IS PROVIDED "AS IS," AND COPYRIGHT HOLDERS MAKE NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO, WARRANTIES OF MERCHANTABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF THE SOFTWARE OR DOCUMENT WILL NOT INFRINGE ANY THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.
+
+COPYRIGHT HOLDERS WILL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, SPECIAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF ANY USE OF THE SOFTWARE OR DOCUMENT.
+
+The name and trademarks of copyright holders may NOT be used in advertising or publicity pertaining to the work without specific, written prior permission. Title to copyright in this work will at all times remain with copyright holders.
+```
+
+#### W3C Software and Document License（2015 版）
+
+https://www.w3.org/copyright/software-license-2015/
+
+```text
+By obtaining and/or copying this work, you (the licensee) agree that you have read, understood, and will comply with the following terms and conditions.
+
+Permission to copy, modify, and distribute this work, with or without modification, for any purpose and without fee or royalty is hereby granted, provided that you include the following on ALL copies of the work or portions thereof, including modifications:
+
+The full text of this NOTICE in a location viewable to users of the redistributed or derivative work.
+
+Any pre-existing intellectual property disclaimers, notices, or terms and conditions. If none exist, the W3C Software and Document Short Notice should be included.
+
+Notice of any changes or modifications, through a copyright statement on the new code or document such as "This software or document includes material copied from or derived from [title and URI of the W3C document]. Copyright © [YEAR] W3C® (MIT, ERCIM, Keio, Beihang)."
+
+Disclaimers
+
+THIS WORK IS PROVIDED "AS IS," AND COPYRIGHT HOLDERS MAKE NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO, WARRANTIES OF MERCHANTABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF THE SOFTWARE OR DOCUMENT WILL NOT INFRINGE ANY THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.
+
+COPYRIGHT HOLDERS WILL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, SPECIAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF ANY USE OF THE SOFTWARE OR DOCUMENT.
+
+The name and trademarks of copyright holders may NOT be used in advertising or publicity pertaining to the work without specific, written prior permission. Title to copyright in this work will at all times remain with copyright holders.
+```
+
+#### W3C Document License（2023 版）
+
+https://www.w3.org/copyright/document-license-2023/
+
+```text
+By using and/or copying this document, or the W3C document from which this statement is linked, you (the licensee) agree that you have read, understood, and will comply with the following terms and conditions:
+
+Permission to copy, and distribute the contents of this document, or the W3C document from which this statement is linked, in any medium for any purpose and without fee or royalty is hereby granted, provided that you include the following on ALL copies of the document, or portions thereof, that you use:
+
+A link or URL to the original W3C document.
+
+The pre-existing copyright notice of the original author, or if it doesn't exist, a notice (hypertext is preferred, but a textual representation is permitted) of the form: "Copyright © [$date-of-document] World Wide Web Consortium. https://www.w3.org/copyright/document-license-2023/"
+
+If it exists, the STATUS of the W3C document.
+
+When space permits, inclusion of the full text of this NOTICE should be provided. We request that authorship attribution be provided in any software, documents, or other items or products that you create pursuant to the implementation of the contents of this document, or any portion thereof.
+
+No right to create modifications or derivatives of W3C documents is granted pursuant to this license, except as follows: To facilitate implementation of the technical specifications set forth in this document, anyone may prepare and distribute derivative works and portions of this document in software, in supporting materials accompanying software, and in documentation of software, PROVIDED that all such works include the notice below. HOWEVER, the publication of derivative works of this document for use as a technical specification is expressly prohibited.
+
+In addition, "Code Components" —Web IDL in sections clearly marked as Web IDL; and W3C-defined markup (HTML, CSS, etc.) and computer programming language code clearly marked as code examples— are licensed under the W3C Software License.
+
+The notice is:
+
+"Copyright © 2023 W3C®. This software or document includes material copied from or derived from [title and URI of the W3C document]."
+
+Disclaimers
+
+THIS DOCUMENT IS PROVIDED "AS IS," AND COPYRIGHT HOLDERS MAKE NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, OR TITLE; THAT THE CONTENTS OF THE DOCUMENT ARE SUITABLE FOR ANY PURPOSE; NOR THAT THE IMPLEMENTATION OF SUCH CONTENTS WILL NOT INFRINGE ANY THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.
+
+COPYRIGHT HOLDERS WILL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, SPECIAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF ANY USE OF THE DOCUMENT OR THE PERFORMANCE OR IMPLEMENTATION OF THE CONTENTS THEREOF.
+
+The name and trademarks of copyright holders may NOT be used in advertising or publicity pertaining to this document or its contents without specific, written prior permission. Title to copyright in this document will at all times remain with copyright holders.
+```
 
 ## 未検証・伝聞（SKILL.md では事実・引用として使わない）
 
