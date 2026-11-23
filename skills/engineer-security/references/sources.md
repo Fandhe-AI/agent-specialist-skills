@@ -2,7 +2,7 @@
 
 `engineer-security`（防御側のアプリケーションセキュリティの専門家）の `SKILL.md` と `references/` が根拠にする出典の台帳。設計の原則と原典（Saltzer と Schroeder・Kerckhoffs・Shannon・Anderson・Schneier・Shostack）、脅威モデリング、認証・認可・秘密情報・入力の実務の指針（OWASP の Cheat Sheet・ASVS・Top 10、NIST、IETF、W3C）、成果物の完全性と依存（SLSA・OpenSSF・SBOM）、脆弱性の開示、プライバシーの設計面、国内の公的資料（IPA・JPCERT/CC・デジタル庁）、歴史と批判から、`SKILL.md` が引く項目を主題ごとに並べた。引用原文・媒体と日付・URL・取得日・検証区分・ライセンスを記す。台帳は通読せず、番号で検索して該当の項目だけ読む。番号は振り直さない。欠番は欠番のままにする（この台帳に載せていない番号は、まだ引いていない項目である。項目の「使いどころ」や「要旨」が指す未掲載の番号も同じ）。
 
-全 101 件。逐語の引用を持つ項目が 101 件（引用ブロックは 208 個）、書誌のみ・要旨のみ（本文を引用しない）の項目は無い。区分の内訳は A 89 件、B 6 件、C 6 件。未検証の項目は番号を振らず、末尾の「未検証・調査の限界」に表で置いた。
+全 101 件。逐語の引用を持つ項目が 101 件（引用ブロックは 207 個）、書誌のみ・要旨のみ（本文を引用しない）の項目は無い。区分の内訳は A 89 件、B 6 件、C 6 件。未検証の項目は番号を振らず、末尾の「未検証・調査の限界」に表で置いた。
 
 ## 凡例
 
@@ -1581,15 +1581,13 @@
 
 > For confidential clients, the use of PKCE [RFC7636] is RECOMMENDED, as it provides strong protection against misuse and injection of authorization codes as described in Section 4.5.3.1.
 
-> With additional precautions, described in Section 4.5.3.2, confidential OpenID Connect [OpenID.Core] clients MAY use the nonce parameter and the respective Claim in the ID Token instead.
-
 - 媒体・日付: RFC 9700（BCP 240）、January 2025
 - URL: https://www.rfc-editor.org/rfc/rfc9700.txt
 - 取得日: 2026-11-23
 - 検証区分: A
 - ライセンス: IETF Trust（BCP 78、Trust Legal Provisions 5.0）。改変せず、IETF と文書名を示して短く引用する
-- 要旨（本 skill の言葉）: public client は PKCE を使う MUST、confidential client は RECOMMENDED。confidential な OpenID Connect クライアントは、追加の注意のもとで nonce を代わりに使って MAY。
-- 使いどころ: クライアントの種類ごとの PKCE の規範レベルと、nonce の例外の根拠。すべてのクライアントに MUST とは言えない。認可サーバーが PKCE の無い要求を必ず拒否するとも言えない。
+- 要旨（本 skill の言葉）: public client は PKCE を使う MUST、confidential client は RECOMMENDED。
+- 使いどころ: クライアントの種類ごとの PKCE の規範レベルの根拠。すべてのクライアントに MUST とは言えない。認可サーバーが PKCE の無い要求を必ず拒否するとも言えない。
 
 ## 未検証・調査の限界
 
