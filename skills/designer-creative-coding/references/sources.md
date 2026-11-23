@@ -10,6 +10,7 @@
   - C: 批判・論評・意見の側の主張。引用が逐語であることのみを確認し、主張の因果は確認していない。本人の発言として英語逐語では示さず、区分を明記した要旨にする
   - R: 記者・歴史家・機関・Wikipedia の地の文。発言者本人の発言ではない（本人発言として引用しない）。年号・日付の根拠にだけ使う
   - U: 未検証（末尾の一覧）。事実・引用として使わない
+- 要旨のみの項目: S161・S162・S163。w3c-wai-ig の個人の投稿で、ページにライセンスへの直接のリンクが無く利用条件が未確認のため、引用原文を置かず、本 skill 側の言葉の要旨を置いた。本人の発言ではない
 - 「自称」: 組織・企業・個人が自分たちの進め方を自分で述べたもの。「X を重視すると言っている」の根拠にはなるが、「X が有効だ」の根拠にはならない。備考に「自称」と書いた。S168 以降の大半がこれに当たる
 - 「使用箇所」は、その出典の値・引用を使った `SKILL.md`・`examples/`・`references/design-history.md` のファイルである。ファイル内の S 番号の記載から機械的に集計した。使用箇所が無い項目は、台帳に残した背景の出典である
 - 照合の方法（区分 A）: 通常のブラウザの User-Agent で取得し、script・style・コメント・タグを除去、HTML の実体参照を復号、空白を 1 つに正規化したテキストに対して、引用文の部分文字列を固定文字列で探した。取得後に全件を新規に取得し直して再照合した（結果は末尾の「調査の限界」）。公式ページの取得が拒否された出典（Medium・Codrops・apple.com の現行ページなど）は、Wayback Machine の保存コピーの本文を照合した。URL に保存時点（`web/` の後の数字）を含めた
@@ -1811,36 +1812,36 @@
 
 ### S161 Jonathan Avila（W3C WAI-IG メーリングリストへの返信、2021-07-27）
 
-> Generally folks take an approach where you have invisible HTML components overlay the controls or you use an ARIA live region and keyboard handler to accept input and feed content of the focused elements to screen readers.
-
+- 要旨のみ: 投稿ページにライセンスへの直接のリンクが無く、利用条件が未確認のため、逐語の引用を置かない
+- 要旨: 実務者の方法として、操作部の上に見えない HTML を重ねる方法と、ARIA のライブリージョンとキーボードハンドラーを使う方法が挙がる。本 skill 側の言葉であり、発言者の発言ではない
 - 媒体・日付: w3.org の w3c-wai-ig アーカイブ「RE: WebGL experiences & accessibility」
 - URL: https://lists.w3.org/Archives/Public/w3c-wai-ig/2021JulSep/0092.html
 - 取得日: 2026-11-15
 - 検証区分: C
 - 使用箇所: SKILL.md / examples/scroll-procedural-3d.md
-- 備考: WebGL 体験の支援技術対応の実務の方法（操作部の上に見えない HTML を重ねる、または ARIA ライブリージョンとキーボードハンドラー）。メーリングリスト上の実務者の意見で、規格の定めではない
+- 備考: WebGL 体験の支援技術対応の実務の方法（操作部の上に見えない HTML を重ねる、または ARIA ライブリージョンとキーボードハンドラー）。メーリングリスト上の実務者の意見で、規格の定めではない。 ライセンス未確認（2026-11-23 に取得した次のページの HTML にライセンスへの直接のリンクが無い: https://lists.w3.org/Archives/Public/w3c-wai-ig/2021JulSep/0092.html）。
 
 ### S162 Jonathan Avila
 
-> An ARIA live region approach has a number of drawbacks for assistive technology such as speech recognition and braille displays.
-
+- 要旨のみ: 投稿ページにライセンスへの直接のリンクが無く、利用条件が未確認のため、逐語の引用を置かない
+- 要旨: ARIA のライブリージョンを使う方法には、音声認識や点字ディスプレイなどの支援技術にとって欠点がある、という指摘。本 skill 側の言葉であり、発言者の発言ではない
 - 媒体・日付: w3.org の w3c-wai-ig アーカイブ「RE: WebGL experiences & accessibility」
 - URL: https://lists.w3.org/Archives/Public/w3c-wai-ig/2021JulSep/0092.html
 - 取得日: 2026-11-15
 - 検証区分: C
 - 使用箇所: SKILL.md / examples/scroll-procedural-3d.md
-- 備考: ARIA ライブリージョン方式は、音声認識や点字ディスプレイにとって欠点がある、という同氏の指摘（意見）
+- 備考: ARIA ライブリージョン方式は、音声認識や点字ディスプレイにとって欠点がある、という同氏の指摘（意見）。 ライセンス未確認（2026-11-23 に取得した次のページの HTML にライセンスへの直接のリンクが無い: https://lists.w3.org/Archives/Public/w3c-wai-ig/2021JulSep/0092.html）。
 
 ### S163 Iulia Brehuescu（同メーリングリストへの質問、2021-07-26）
 
-> Provide a separate more linear/simpler experience while maintaining the main user flows?
-
+- 要旨のみ: 投稿ページにライセンスへの直接のリンクが無く、利用条件が未確認のため、逐語の引用を置かない
+- 要旨: 質問者が挙げた案の 1 つとして、別の単純な体験を用意する案がある。本 skill 側の言葉であり、発言者の発言ではない
 - 媒体・日付: w3.org の w3c-wai-ig アーカイブ「RE: WebGL experiences & accessibility」
 - URL: https://lists.w3.org/Archives/Public/w3c-wai-ig/2021JulSep/0092.html
 - 取得日: 2026-11-15
 - 検証区分: C
 - 使用箇所: SKILL.md / examples/scroll-procedural-3d.md
-- 備考: 質問者が挙げた 2 案（別の単純な体験を提供する／設定画面で動きやフォントを切り替える）。回答の合意ではなく、実務者の問いの例
+- 備考: 質問者が挙げた 2 案（別の単純な体験を提供する／設定画面で動きやフォントを切り替える）。回答の合意ではなく、実務者の問いの例。 ライセンス未確認（2026-11-23 に取得した次のページの HTML にライセンスへの直接のリンクが無い: https://lists.w3.org/Archives/Public/w3c-wai-ig/2021JulSep/0092.html）。
 
 ### S164 abeto
 
@@ -2283,6 +2284,80 @@
 - N07 Lusion の Oryzo の裏側シリーズ。取得時点で公開されていたのは Part 1・2・3 の 3 本（ブログの一覧に「3 posts」）。シリーズは全 7 回の予定で、Part 4 以降は未公開か未取得（S109、S104、S111 の記事）
 - N08 W3C WAI-IG のメーリングリストの 2021 年のスレッド（WebGL 体験とアクセシビリティ）。1 通だけ取得した（S161）。同スレッドの Taliesin Smith の返信は未取得
 - N09 Awwwards の Developer Award の採点は、Lacoste の 1 件（S136）だけを区分 A とした。ほかの受賞作の採点の集計はしていない（「受賞作の評価は軒並み Accessibility が低い」と一般化しない）
+
+## W3C の文書の権利表示
+
+本台帳が引用する W3C の文書の、URL・著作権表示・STATUS・ページがリンクするライセンスの記録である。2026-11-23 に各ページを取得して表記を写し、ページが指すライセンスの URL を開いて版を確かめた（各項目の取得日とは別）。本節は表記の記録であり、ライセンスの条件を満たすかの判断ではない。
+
+| 番号 | 文書 | 著作権表示 | STATUS | ページがリンクするライセンス |
+|---|---|---|---|---|
+| S118 | [Understanding Success Criterion 2.3.1: Three Flashes or Below Threshold \| WAI \| W3C](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S119、S120 | [Understanding Success Criterion 2.3.3: Animation from Interactions \| WAI \| W3C](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+| S121 | [Understanding Success Criterion 2.2.2: Pause, Stop, Hide \| WAI \| W3C](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
+
+S37（WebGPU）は、引用した版（2026-09-15）の権利表示を取得していないので、この表に載せていない。
+
+※ ページの末尾は左のライセンスにリンクするが、[Permission to Use WAI Material](https://www.w3.org/WAI/about/using-wai-material/) は WAI のページに Document License が適用されると書く。どちらが効くかは確かめていないので、両方の全文を下に置く。
+
+### ライセンスの全文
+
+#### W3C Software and Document License（2023 版）
+
+https://www.w3.org/copyright/software-license-2023/
+
+```text
+By obtaining and/or copying this work, you (the licensee) agree that you have read, understood, and will comply with the following terms and conditions.
+
+Permission to copy, modify, and distribute this work, with or without modification, for any purpose and without fee or royalty is hereby granted, provided that you include the following on ALL copies of the work or portions thereof, including modifications:
+
+The full text of this NOTICE in a location viewable to users of the redistributed or derivative work.
+
+Any pre-existing intellectual property disclaimers, notices, or terms and conditions. If none exist, the W3C software and document short notice should be included.
+
+Notice of any changes or modifications, through a copyright statement on the new code or document such as "This software or document includes material copied from or derived from [title and URI of the W3C document]. Copyright © [$year-of-document] World Wide Web Consortium. https://www.w3.org/copyright/software-license-2023/"
+
+Disclaimers
+
+THIS WORK IS PROVIDED "AS IS," AND COPYRIGHT HOLDERS MAKE NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO, WARRANTIES OF MERCHANTABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF THE SOFTWARE OR DOCUMENT WILL NOT INFRINGE ANY THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.
+
+COPYRIGHT HOLDERS WILL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, SPECIAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF ANY USE OF THE SOFTWARE OR DOCUMENT.
+
+The name and trademarks of copyright holders may NOT be used in advertising or publicity pertaining to the work without specific, written prior permission. Title to copyright in this work will at all times remain with copyright holders.
+```
+
+#### W3C Document License（2023 版）
+
+https://www.w3.org/copyright/document-license-2023/
+
+```text
+By using and/or copying this document, or the W3C document from which this statement is linked, you (the licensee) agree that you have read, understood, and will comply with the following terms and conditions:
+
+Permission to copy, and distribute the contents of this document, or the W3C document from which this statement is linked, in any medium for any purpose and without fee or royalty is hereby granted, provided that you include the following on ALL copies of the document, or portions thereof, that you use:
+
+A link or URL to the original W3C document.
+
+The pre-existing copyright notice of the original author, or if it doesn't exist, a notice (hypertext is preferred, but a textual representation is permitted) of the form: "Copyright © [$date-of-document] World Wide Web Consortium. https://www.w3.org/copyright/document-license-2023/"
+
+If it exists, the STATUS of the W3C document.
+
+When space permits, inclusion of the full text of this NOTICE should be provided. We request that authorship attribution be provided in any software, documents, or other items or products that you create pursuant to the implementation of the contents of this document, or any portion thereof.
+
+No right to create modifications or derivatives of W3C documents is granted pursuant to this license, except as follows: To facilitate implementation of the technical specifications set forth in this document, anyone may prepare and distribute derivative works and portions of this document in software, in supporting materials accompanying software, and in documentation of software, PROVIDED that all such works include the notice below. HOWEVER, the publication of derivative works of this document for use as a technical specification is expressly prohibited.
+
+In addition, "Code Components" —Web IDL in sections clearly marked as Web IDL; and W3C-defined markup (HTML, CSS, etc.) and computer programming language code clearly marked as code examples— are licensed under the W3C Software License.
+
+The notice is:
+
+"Copyright © 2023 W3C®. This software or document includes material copied from or derived from [title and URI of the W3C document]."
+
+Disclaimers
+
+THIS DOCUMENT IS PROVIDED "AS IS," AND COPYRIGHT HOLDERS MAKE NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, OR TITLE; THAT THE CONTENTS OF THE DOCUMENT ARE SUITABLE FOR ANY PURPOSE; NOR THAT THE IMPLEMENTATION OF SUCH CONTENTS WILL NOT INFRINGE ANY THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.
+
+COPYRIGHT HOLDERS WILL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, SPECIAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF ANY USE OF THE DOCUMENT OR THE PERFORMANCE OR IMPLEMENTATION OF THE CONTENTS THEREOF.
+
+The name and trademarks of copyright holders may NOT be used in advertising or publicity pertaining to this document or its contents without specific, written prior permission. Title to copyright in this document will at all times remain with copyright holders.
+```
 
 ## 未検証・伝聞
 
