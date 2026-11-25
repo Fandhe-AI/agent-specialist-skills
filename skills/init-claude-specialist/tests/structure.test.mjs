@@ -147,6 +147,19 @@ test("specialist-agent-template.md に agent frontmatter の必須フィール�
   }
 });
 
+test("specialist-agent-template.md の本文が Read でパスを読み込む手順になっている", () => {
+  const tpl = readFileSync(path.join(skillDir, "sample/specialist-agent-template.md"), "utf8");
+  const fences = extractAllMarkdownFences(tpl);
+  // Skill ツールを呼ぶ旧手順への退行と、読み込み先プレースホルダの欠落を検出する
+  for (const [index, fence] of fences.entries()) {
+    assert.doesNotMatch(fence, /Skill ツール/, `ブロック ${index} が Skill ツールを呼ぶ手順になっている`);
+  }
+  assert.match(fences[0], /Read ツールで `\{\{skill_path\}\}`/);
+  const bundled = fences.slice(1).join("\n");
+  assert.match(bundled, /Read ツールで `\{\{skill_a_path\}\}`/);
+  assert.match(bundled, /Read ツールで `\{\{skill_b_path\}\}`/);
+});
+
 test("specialist-skill-example.md の見本 frontmatter が specialist 規約に沿っている", () => {
   const example = readFileSync(path.join(skillDir, "sample/specialist-skill-example.md"), "utf8");
   assert.match(example, /^specialist:\s*true\s*$/m);

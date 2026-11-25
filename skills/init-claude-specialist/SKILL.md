@@ -66,8 +66,18 @@ for dir in .claude/skills .agents/skills; do
       echo "${skill_md}"
     fi
   done
-done | sort -u
+done
 ```
+
+生成する agent は skill 名ごとに 1 つで、読み込み先の `SKILL.md` パスも 1 つに固定する。
+検出したパスを次の順で 1 件にまとめる。
+
+1. **同じ実体の別名は統合する**: `.claude/skills/<name>` が `.agents/skills/<name>` への
+   symlink の場合のように、同名でも `realpath` の解決先が同じなら 1 件とみなす
+2. **同名で実体が異なる場合は `.claude/skills/` を優先する**: 両方に異なる版があるときは
+   `.claude/skills/<name>/SKILL.md` を読み込み先にする。採用しなかった `.agents/skills/` 側の
+   パスと「同名で実体が異なる」旨を報告し、ユーザーが別の側を選んだ場合はそのパスで置き換える
+3. 手順 2 の報告は競合した名前ごとに行う。報告なしに片方を黙って選ばない
 
 検出結果が 0 件の場合は「導入済みスペシャリスト skill が無い。`npx skills add
 Fandhe-AI/agent-specialist-skills` でスペシャリスト skill を導入してから再実行する」と報告して
