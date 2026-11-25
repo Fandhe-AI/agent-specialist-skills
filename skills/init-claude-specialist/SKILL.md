@@ -86,14 +86,15 @@ frontmatter の決定方法:
 | `description` | skill の `description` をベースに「〜について相談したい・質問したい時に起動」を明記 |
 | `model` | skill frontmatter の `specialist-model` があればその値、無ければ既定 `sonnet` |
 | `effort` | skill frontmatter の `specialist-effort` があればその値、無ければ既定 `low` |
-| `tools` | `Read, Glob, Grep, WebFetch, WebSearch, Skill`（編集系ツールは付与しない。`Skill` は対応 skill の本文を読み込むためだけに使い、ファイル変更などの副作用を持たない） |
+| `tools` | `Read, Glob, Grep, WebFetch, WebSearch`（読み取り専用。相談用途のため編集系ツールと `Skill` は付与しない。Skill の読み込みは副作用のある経路になり得るため、本文は `Read` で静的に読む） |
 
 model/effort の既定値は**トークン消費抑制**を優先して低めに倒す。機械的・定型知識の Q&A が
 中心のスペシャリスト skill は `specialist-model: haiku` を宣言してよい。経営・戦略判断が本質の
 スペシャリスト skill のみ `specialist-model: opus` や `specialist-effort: medium`
 以上を宣言する（判断基準の詳細は `.claude/rules/specialist-authoring.md`）。
 
-本文には「起動されたらまず Skill ツールで `<name>` skill を読み込み、そのペルソナ・知識体系に
+本文には「起動されたらまず `Read` ツールで対応 skill の `SKILL.md`（生成時に Step 2 で検出した実パス
+を埋め込む。例: `.claude/skills/<name>/SKILL.md`）を読み込み、そのペルソナ・知識体系に
 従って回答する。回答は日本語・常体。skill に無い事実は推測と明示する」という骨子を記載する。
 
 #### 例外: 複数 skill を束ねる 1 agent
@@ -175,7 +176,8 @@ grep -n '^## Specialist Agents$' CLAUDE.md; echo "exit=$?"
   行い、完了後に `mv` で最終配置する（`rm -rf _/dotclaude` は禁止。空になった場合のみ
   `rmdir` で削除する）
 - 再実行は冪等に保つ: 既存 agent は対応 skill の `description`/`specialist-model`/
-  `specialist-effort` が更新されていれば再生成する。手動カスタマイズ済み（例外束ね等）と
+  `specialist-effort` が更新されている場合、または生成済みの `tools` や skill の読み込み手順が
+  最新の雛形と異なる場合に再生成する。手動カスタマイズ済み（例外束ね等）と
   判断される agent は上書き前に必ずユーザーへ確認する
 - 生成した agent には編集系ツール（`Edit`・`Write`・`Bash`）を付与しない。相談用途であり
   副作用のある操作を行わせないため

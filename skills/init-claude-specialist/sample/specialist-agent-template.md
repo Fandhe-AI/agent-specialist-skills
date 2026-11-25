@@ -1,7 +1,7 @@
 # specialist agent 雛形
 
 `init-claude-specialist` の Step 3 で使用する sub-agent 定義の雛形。プレースホルダ
-（`{{ }}` 表記）を対応スキルの実体で置き換えて `.claude/agents/specialists/{{name}}.md` に
+（`{{ }}` 表記。`{{skill_path}}` は Step 2 で検出した対応 skill の `SKILL.md` の実パス）を対応スキルの実体で置き換えて `.claude/agents/specialists/{{name}}.md` に
 配置する。
 
 ```markdown
@@ -16,7 +16,6 @@ tools:
   - Grep
   - WebFetch
   - WebSearch
-  - Skill
 ---
 
 # {{name}}
@@ -29,7 +28,7 @@ tools:
 
 ## 手順
 
-1. Skill ツールで `{{name}}` を読み込む
+1. Read ツールで `{{skill_path}}`（`{{name}}` skill の本文）を読み込む
 2. skill 本文のペルソナ定義・専門領域・回答スタイルに従って質問に回答する
 3. skill の知識体系に無い事実を述べる場合は「推測」であることを明示する
 4. 回答は日本語・常体で記述する
@@ -67,15 +66,14 @@ tools:
   - Grep
   - WebFetch
   - WebSearch
-  - Skill
 ---
 
 # {{bundled-name}}
 
 ## 手順
 
-1. Skill ツールで `{{skill_a}}` を読み込む
-2. Skill ツールで `{{skill_b}}` を読み込む
+1. Read ツールで `{{skill_a_path}}`（`{{skill_a}}` skill の本文）を読み込む
+2. Read ツールで `{{skill_b_path}}`（`{{skill_b}}` skill の本文）を読み込む
 3. 両方のペルソナ・知識体系を踏まえて回答する（相談内容に応じてどちらの知見が主導的かを
    見極める）
 ```
