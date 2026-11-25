@@ -1,7 +1,8 @@
 # specialist agent 雛形
 
 `init-claude-specialist` の Step 3 で使用する sub-agent 定義の雛形。プレースホルダ
-（`{{ }}` 表記。`{{skill_path}}` は Step 2 で検出した対応 skill の `SKILL.md` の実パス）を対応スキルの実体で置き換えて `.claude/agents/specialists/{{name}}.md` に
+（`{{ }}` 表記。`{{skill_path}}` は Step 2 で採用した対応 skill の `SKILL.md` のパス、
+`{{skill_dir}}` は Step 2 で解決した `SKILL.md` の物理ディレクトリ）を対応スキルの実体で置き換えて `.claude/agents/specialists/{{name}}.md` に
 配置する。
 
 ```markdown
@@ -30,9 +31,9 @@ tools:
 
 1. Read ツールで `{{skill_path}}`（`{{name}}` skill の本文）を読み込む。パスはプロジェクトルートからの
    相対パスなので、起動時にプロジェクトルートを基準に絶対パスへ解決してから渡す（Read の
-   `file_path` は絶対パスが必要）。skill 本文中の相対リンク（`references/` 等）は、その `SKILL.md` の
-   あるディレクトリを基準に解決する（`SKILL.md` が別ディレクトリへのファイル単位の symlink の場合は、
-   その解決先ディレクトリを基準にする）
+   `file_path` は絶対パスが必要）。skill 本文中の相対リンク（`references/` 等）は、
+   生成時に解決済みの物理ディレクトリ `{{skill_dir}}` を基準に解決する（`readlink` 等は実行しない。
+   パスはプロジェクトルートからの相対パスで、`file_path` にするときは同様に絶対パスへ解決する）
 2. skill 本文のペルソナ定義・専門領域・回答スタイルに従って質問に回答する
 3. skill の知識体系に無い事実を述べる場合は「推測」であることを明示する
 4. 回答は日本語・常体で記述する
@@ -80,8 +81,8 @@ tools:
    相対パスなので、起動時にプロジェクトルートを基準に絶対パスへ解決してから渡す（Read の
    `file_path` は絶対パスが必要）
 2. Read ツールで `{{skill_b_path}}`（`{{skill_b}}` skill の本文）を読み込む（パスの解決は 1 と同じ）
-3. 各 skill 本文中の相対リンク（`references/` 等）は、その `SKILL.md` のあるディレクトリを基準に解決する
-   （`SKILL.md` が別ディレクトリへのファイル単位の symlink の場合は、その解決先ディレクトリを基準にする）
+3. 各 skill 本文中の相対リンク（`references/` 等）は、生成時に解決済みの物理ディレクトリ
+   （`{{skill_a_dir}}`・`{{skill_b_dir}}`。プロジェクトルートからの相対パス）を基準に解決する
 4. 両方のペルソナ・知識体系を踏まえて回答する（相談内容に応じてどちらの知見が主導的かを
    見極める）
 ```

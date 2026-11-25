@@ -158,6 +158,10 @@ test("specialist-agent-template.md の本文が Read でパスを読み込む手
   const bundled = fences.slice(1).join("\n");
   assert.match(bundled, /Read ツールで `\{\{skill_a_path\}\}`/);
   assert.match(bundled, /Read ツールで `\{\{skill_b_path\}\}`/);
+  // readlink を実行できない agent に解決先を渡すため、物理ディレクトリの埋め込みが必要
+  assert.match(fences[0], /\{\{skill_dir\}\}/);
+  assert.match(bundled, /\{\{skill_a_dir\}\}/);
+  assert.match(bundled, /\{\{skill_b_dir\}\}/);
 });
 
 test("specialist-skill-example.md の見本 frontmatter が specialist 規約に沿っている", () => {
