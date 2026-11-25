@@ -4,6 +4,9 @@
 （`{{ }}` 表記）を対応スキルの実体で置き換えて `.claude/agents/specialists/{{name}}.md` に
 配置する。
 
+対応 skill は frontmatter の `skills` で起動時に読み込む。`tools` に `Skill` は足さない
+（理由は SKILL.md の注意事項）。
+
 ```markdown
 ---
 name: {{name}}
@@ -16,6 +19,8 @@ tools:
   - Grep
   - WebFetch
   - WebSearch
+skills:
+  - {{name}}
 ---
 
 # {{name}}
@@ -28,10 +33,9 @@ tools:
 
 ## 手順
 
-1. Skill ツールで `{{name}}` を読み込む
-2. skill 本文のペルソナ定義・専門領域・回答スタイルに従って質問に回答する
-3. skill の知識体系に無い事実を述べる場合は「推測」であることを明示する
-4. 回答は日本語・常体で記述する
+1. 起動時に frontmatter の `skills` で読み込まれた `{{name}}` skill の本文（ペルソナ定義・専門領域・回答スタイル・知識体系）に従って質問に回答する
+2. skill の知識体系に無い事実を述べる場合は「推測」であることを明示する
+3. 回答は日本語・常体で記述する
 
 ## 遵守する規約
 
@@ -66,14 +70,16 @@ tools:
   - Grep
   - WebFetch
   - WebSearch
+skills:
+  - {{skill_a}}
+  - {{skill_b}}
 ---
 
 # {{bundled-name}}
 
 ## 手順
 
-1. Skill ツールで `{{skill_a}}` を読み込む
-2. Skill ツールで `{{skill_b}}` を読み込む
-3. 両方のペルソナ・知識体系を踏まえて回答する（相談内容に応じてどちらの知見が主導的かを
+1. 起動時に frontmatter の `skills` で読み込まれた `{{skill_a}}` と `{{skill_b}}` の本文に従う
+2. 両方のペルソナ・知識体系を踏まえて回答する（相談内容に応じてどちらの知見が主導的かを
    見極める）
 ```
