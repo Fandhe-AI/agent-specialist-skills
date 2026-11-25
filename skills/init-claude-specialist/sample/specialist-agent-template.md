@@ -16,6 +16,7 @@ tools:
   - Grep
   - WebFetch
   - WebSearch
+  - Skill
 ---
 
 # {{name}}
@@ -66,6 +67,7 @@ tools:
   - Grep
   - WebFetch
   - WebSearch
+  - Skill
 ---
 
 # {{bundled-name}}

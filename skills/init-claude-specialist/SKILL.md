@@ -86,7 +86,7 @@ frontmatter の決定方法:
 | `description` | skill の `description` をベースに「〜について相談したい・質問したい時に起動」を明記 |
 | `model` | skill frontmatter の `specialist-model` があればその値、無ければ既定 `sonnet` |
 | `effort` | skill frontmatter の `specialist-effort` があればその値、無ければ既定 `low` |
-| `tools` | `Read, Glob, Grep, WebFetch, WebSearch`（読み取り専用。相談用途のため編集ツールは付与しない） |
+| `tools` | `Read, Glob, Grep, WebFetch, WebSearch, Skill`（編集系ツールは付与しない。`Skill` は対応 skill の本文を読み込むためだけに使い、ファイル変更などの副作用を持たない） |
 
 model/effort の既定値は**トークン消費抑制**を優先して低めに倒す。機械的・定型知識の Q&A が
 中心のスペシャリスト skill は `specialist-model: haiku` を宣言してよい。経営・戦略判断が本質の

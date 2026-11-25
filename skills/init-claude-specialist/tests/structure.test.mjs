@@ -118,7 +118,8 @@ test("specialist-agent-template.md に agent frontmatter の必須フィール�
   assert.match(fm, /^model:\s*\{\{specialist_model_or_default_sonnet\}\}\s*$/m);
   assert.match(fm, /^effort:\s*\{\{specialist_effort_or_default_low\}\}\s*$/m);
 
-  // 相談用途の読み取り専用 agent を作る設計のため、tools は許可リストの完全一致のみ許容する
+  // 相談用途で編集系ツール（Edit / Write / Bash）を持たない agent を作る設計のため（Skill は
+  // 対応 skill 本文の読み込み専用）、tools は許可リストの完全一致のみ許容する
   // （init-claude-specialist SKILL.md「注意事項」節・agent-authoring.md の最小権限方針）。
   // ブロック形式の `- Bash` 単独行グレップでは `tools: [Read, Bash]` のようなフロー形式や
   // 許可ツールへの誤字混入（例: `Read2`）を見落とすため、フィールド値全体を集合として
@@ -128,7 +129,7 @@ test("specialist-agent-template.md に agent frontmatter の必須フィール�
   // （Edit / Write / Bash 含む）を既定付与するため検査が素通りになる。雛形内の
   // markdown フェンスは全て agent 定義なので、tools の存在自体も必須として検証する
   // （欠落は parseToolsSet 内の assert が検出する）。
-  const allowedTools = new Set(["Read", "Glob", "Grep", "WebFetch", "WebSearch"]);
+  const allowedTools = new Set(["Read", "Glob", "Grep", "WebFetch", "WebSearch", "Skill"]);
   for (const [index, fence] of fences.entries()) {
     const blockFm = extractFrontmatter(fence);
     const actualTools = parseToolsSet(blockFm);
