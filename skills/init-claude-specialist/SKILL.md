@@ -79,10 +79,17 @@ done
    解決しないため、`SKILL.md` 自体が symlink の場合は `readlink` で末端まで辿ってから親を
    解決する（ファイル自身の symlink を残すと、同じ実体を別実体と誤認する）。末端まで解決して
    同一かを確認できなければ、対象パスを報告してその名前の生成を保留する（同じ実体かを
-   確かめずに別々に生成も統合もしない）
-2. **同名で実体が異なる場合は `.claude/skills/` を優先する**: 両方に異なる版があるときは
-   `.claude/skills/<name>/SKILL.md` を読み込み先にする。採用しなかった `.agents/skills/` 側の
-   パスと「同名で実体が異なる」旨を報告し、ユーザーが別の側を選んだ場合はそのパスで置き換える
+   確かめずに別々に生成も統合もしない）。統合後に `{{skill_path}}` に残すパスは固定の優先順で
+   決める（`.claude/skills/<name>/SKILL.md` を先、無ければ `.agents/skills/<name>/SKILL.md`。
+   実行のたびに結果が変わらないようにする）
+2. **同名で実体が異なる場合は、既存 agent の選択を保持し、無ければ `.claude/skills/` を優先する**:
+   既存の `.claude/agents/specialists/<name>.md` が埋め込む読み込み先が、今回の候補（実体が
+   異なる各パス）のいずれかと一致し、その候補が今も有効（`SKILL.md` が存在する）なら、その
+   選択を引き継ぐ（再実行のたびに `.claude/skills/` 側へ戻さない）。引き継げる選択が無い
+   ときだけ `.claude/skills/<name>/SKILL.md` を読み込み先にする。採用しなかった側のパスと
+   「同名で実体が異なる」旨を報告し、ユーザーが別の側を選んだ場合はそのパスで置き換える。
+   別の版へ切り替えるのは、ユーザーが選んだとき、または引き継いだ候補が無効になったときだけとし、
+   切り替えるときは確認する
 3. 手順 2 の報告は競合した名前ごとに行う。報告なしに片方を黙って選ばない
 
 検出結果が 0 件の場合は「導入済みスペシャリスト skill が無い。`npx skills add
@@ -128,6 +135,11 @@ agent の本文には、起動時に対象プロジェクトのルートを基�
 
 `{{skill_dir}}` も `{{skill_path}}` と同じくプロジェクトルートからの相対パスで埋め込む。
 複数 skill を束ねる場合は skill ごとに `{{skill_a_dir}}` のように値を持つ。
+
+`{{skill_dir}}` は生成時のリンク先に固定される（`{{skill_path}}` は起動時に symlink をたどる）。
+再導入で symlink のリンク先が変わると、本文は新しい版・`references/` は旧版を指すずれが生じる。
+そのため、再実行時は `SKILL.md` を末端まで解決した物理ディレクトリを毎回求め直し、埋め込み済みの
+`{{skill_dir}}` と異なれば Step 6 の再生成の対象にする（本文と資料が同じ版を指すようにする）。
 
 #### 例外: 複数 skill を束ねる 1 agent
 
@@ -189,11 +201,17 @@ diff -u .claude/agents/specialists/<name>.md <生成予定の新内容> || true
 `.claude/rules/verification.md` の5段階ゲートに従い、以下で完了を確認する。
 
 ```bash
-# Step 2 の統合後に採用した skill 名と、Step 3 で生成した agent を照合する
+# Step 2 の統合後に採用した skill 名と、Step 3 で生成した agent を名前ごとに照合する
 # （検出件数との一致は求めない。同名候補の統合で件数は減り、解決失敗で生成を保留した名前は
 #  生成されない。例外で複数 skill を 1 agent に束ねた場合も agent 件数 < skill 件数になり得る。
-#  採用した名前の生成漏れが無いこと、保留した名前とその理由を別途報告することを確かめる）
-find .claude/agents/specialists -name '*.md' | wc -l
+#  採用した名前ごとに存在を確かめ、束ねた名前と保留した名前（理由つき）は別途報告して照合する）
+for name in <採用した名前を空白区切りで列挙>; do
+  if [ -f ".claude/agents/specialists/${name}.md" ]; then
+    echo "ok: ${name}"
+  else
+    echo "missing: ${name}（束ねた・生成保留のどちらかに当たるか報告と照合する）"
+  fi
+done
 
 # 生成した各 agent の frontmatter に name / description / model / effort / tools が揃っていること
 for f in .claude/agents/specialists/*.md; do
