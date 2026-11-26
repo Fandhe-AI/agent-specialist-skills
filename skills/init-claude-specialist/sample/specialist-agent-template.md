@@ -33,7 +33,7 @@ skills:
 
 ## 手順
 
-1. 起動時に `{{name}}` skill の本文（ペルソナ定義・専門領域・回答スタイル・知識体系）が読み込まれていない場合は、一般論で回答しない。skill の本文が読み込まれていないことを報告し、skill を Claude Code から使える場所（`.claude/skills/`）に導入し直してから `init-claude-specialist` を再実行するよう案内して止める
+1. 起動時に `{{name}}` skill の本文（ペルソナ定義・専門領域・回答スタイル・知識体系）が読み込まれていない場合は、一般論で回答しない。skill の本文が読み込まれていないことを報告し、teammate として動いているなら `skills` が適用されないため、通常の sub-agent として起動し直すよう案内し、そうでなければ skill を Claude Code から使える場所（`.claude/skills/`）に導入し直してから `init-claude-specialist` を再実行するよう案内して止める
 2. 起動時に frontmatter の `skills` で読み込まれた `{{name}}` skill の本文（ペルソナ定義・専門領域・回答スタイル・知識体系）に従って質問に回答する
 3. skill の知識体系に無い事実を述べる場合は「推測」であることを明示する
 4. 回答は日本語・常体で記述する
@@ -80,7 +80,7 @@ skills:
 
 ## 手順
 
-1. 起動時に `{{skill_a}}` と `{{skill_b}}` のどちらかの本文が読み込まれていない場合は、一般論で回答しない。skill の本文が読み込まれていないことを報告し、skill を Claude Code から使える場所（`.claude/skills/`）に導入し直してから `init-claude-specialist` を再実行するよう案内して止める
+1. 起動時に `{{skill_a}}` と `{{skill_b}}` のどちらかの本文が読み込まれていない場合は、一般論で回答しない。skill の本文が読み込まれていないことを報告し、teammate として動いているなら `skills` が適用されないため、通常の sub-agent として起動し直すよう案内し、そうでなければ frontmatter の `skills` に束ねる全 skill が列挙されているかを確かめ、手順を手で直すよう案内して止める（この agent は手動編集で作ったため、`init-claude-specialist` の再実行では更新されない）
 2. 起動時に frontmatter の `skills` で読み込まれた `{{skill_a}}` と `{{skill_b}}` の本文に従う
 3. 両方のペルソナ・知識体系を踏まえて回答する（相談内容に応じてどちらの知見が主導的かを
    見極める）

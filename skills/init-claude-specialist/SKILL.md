@@ -96,6 +96,7 @@ model/effort の既定値は**トークン消費抑制**を優先して低めに
 
 本文には「起動時に frontmatter の `skills` で読み込まれた `<name>` skill の本文に従い、その
 ペルソナ・知識体系で回答する。回答は日本語・常体。skill に無い事実は推測と明示する」という骨子を記載する。
+起動時に skill の本文が読み込まれていなければ、一般論で答えず、読み込まれていないことを報告して止める。案内は 2 通りとし、teammate として動いているなら `skills` が適用されないため通常の sub-agent として起動し直すよう、そうでなければ skill を `.claude/skills/` に導入し直して `init-claude-specialist` を再実行するよう伝える。
 
 #### 例外: 複数 skill を束ねる 1 agent
 

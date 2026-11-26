@@ -74,11 +74,11 @@ function parseListField(fm, field) {
 
   const cleaned = rawItems.map(stripInlineCommentAndQuotes).filter((s) => s.length > 0);
   assert.ok(cleaned.length > 0, `${field} フィールドから値を抽出できなかった`);
-  return new Set(cleaned);
+  return cleaned;
 }
 
 function parseToolsSet(fm) {
-  return parseListField(fm, "tools");
+  return new Set(parseListField(fm, "tools"));
 }
 
 test("SKILL.md の frontmatter に name / description / user-invocable が揃っている", () => {
@@ -176,7 +176,7 @@ test("specialist-agent-template.md の各ブロックの skills が対応する�
   assert.equal(fences.length, expected.length, "雛形のブロック数が想定と異なる");
   for (const [index, fence] of fences.entries()) {
     const actual = parseListField(extractFrontmatter(fence), "skills");
-    assert.deepEqual([...actual].sort(), [...expected[index]].sort(), `ブロック ${index} の skills が不一致`);
+    assert.deepStrictEqual([...actual].sort(), [...expected[index]].sort(), `ブロック ${index} の skills が不一致（重複を含む）`);
     // skills の項目が tools に混ざらないこと（字下げ判定の回帰）
     assert.ok(!parseToolsSet(extractFrontmatter(fence)).has(expected[index][0]));
   }
@@ -204,7 +204,12 @@ test("雛形の両ブロックの手順に skill 本文が未読み込みのと�
     const lines = fence.split("\n");
     const body = lines.slice(lines.indexOf("---", 1) + 1).join("\n");
     assert.match(body, /読み込まれていない場合は、一般論で回答しない/, `ブロック ${index} に止める項目が無い`);
-    assert.match(body, /init-claude-specialist.*再実行/, `ブロック ${index} に再実行の案内が無い`);
+    assert.match(body, /teammate.*sub-agent として起動し直す/, `ブロック ${index} に teammate の案内が無い`);
+    if (index === 0) {
+      assert.match(body, /init-claude-specialist.*再実行/, `ブロック ${index} に再実行の案内が無い`);
+    } else {
+      assert.match(body, /`skills` に束ねる全 skill が列挙されているか.*手で直す/, `ブロック ${index} に skills 列挙の確認と手で直す案内が無い`);
+    }
   }
 });
 

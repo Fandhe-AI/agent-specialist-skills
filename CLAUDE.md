@@ -450,7 +450,7 @@ description: <one-line description>
 
 1. `/update-skill <name> check` で差分レポートを出す（既定の mode。ファイルは変更しない）
 2. `/update-skill <name> apply` で承認済みの改訂を適用する（改訂内容を続けて渡すこともできる）
-3. downstream への反映: 本文のみの改訂は、downstream で `npx skills add Fandhe-AI/agent-specialist-skills` を再実行すれば反映される。スキルのディレクトリ名（= `name`）・`specialist`・`specialist-model`・`specialist-effort`・`description` を変えた場合は、再導入に加えて `init-claude-specialist` を再実行する（生成済み agent の model・effort・description が古いままになるため）。生成済み agent の frontmatter に `skills` が無い（この変更より前に生成した）場合も `init-claude-specialist` を再実行して agent を再生成する（古い agent には Skill ツールを呼ぶ手順が残っているため）。ディレクトリ名の変更や `specialist: true` の削除では downstream の旧 agent・委譲 rule の行が残るため、手動で削除する
+3. downstream への反映: 本文のみの改訂は、downstream で `npx skills add Fandhe-AI/agent-specialist-skills` を再実行すれば反映される。スキルのディレクトリ名（= `name`）・`specialist`・`specialist-model`・`specialist-effort`・`description` を変えた場合は、再導入に加えて `init-claude-specialist` を再実行する（生成済み agent の model・effort・description が古いままになるため）。生成済み agent の frontmatter に `skills` が無い（この変更より前に生成した）場合も `init-claude-specialist` を再実行して agent を再生成する（古い agent には Skill ツールを呼ぶ手順が残っているため）。複数 skill を手動で束ねた agent は再実行では更新されないため、`skills` に束ねる全 skill を列挙し、Skill ツールで読み込む旧手順を手で直す。ディレクトリ名の変更や `specialist: true` の削除では downstream の旧 agent・委譲 rule の行が残るため、手動で削除する
 
 ## Adding a New Agent
 
