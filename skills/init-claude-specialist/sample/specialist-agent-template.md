@@ -53,35 +53,3 @@ skill のペルソナ・知識体系に沿った回答を日本語・常体で�
 自由形式の回答文（箇条書き・表を適宜使用）。skill に無い事実への言及がある場合は
 末尾に「以下は skill の知識体系に無いための推測」等の注記を添える。
 ```
-
-## 例外: 複数 skill を束ねる場合の frontmatter/本文の書き方
-
-`init-claude-specialist` SKILL.md の Step 3「例外」節の基準を満たす場合のみ、
-以下のように複数 skill を 1 agent にまとめてよい（自動生成では行わず、手動編集で適用する）。
-
-```markdown
----
-name: {{bundled-name}}
-description: "{{domain_summary}}について相談したい時に起動。{{skill_a}} と {{skill_b}} の両知識を横断する相談に対応。"
-model: {{model}}
-effort: {{effort}}
-tools:
-  - Read
-  - Glob
-  - Grep
-  - WebFetch
-  - WebSearch
-skills:
-  - {{skill_a}}
-  - {{skill_b}}
----
-
-# {{bundled-name}}
-
-## 手順
-
-1. 起動時に `{{skill_a}}` と `{{skill_b}}` のどちらかの本文が読み込まれていない場合は、一般論で回答しない。skill の本文が読み込まれていないことを報告し、teammate として動いているなら `skills` が適用されないため、通常の sub-agent として起動し直すよう案内し、そうでなければ frontmatter の `skills` に束ねる全 skill が列挙されているかを確かめ、手順を手で直すよう案内して止める（この agent は手動編集で作ったため、`init-claude-specialist` の再実行では更新されない）
-2. 起動時に frontmatter の `skills` で読み込まれた `{{skill_a}}` と `{{skill_b}}` の本文に従う
-3. 両方のペルソナ・知識体系を踏まえて回答する（相談内容に応じてどちらの知見が主導的かを
-   見極める）
-```

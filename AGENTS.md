@@ -106,10 +106,8 @@ Fandhe-AI/actions の reusable workflow を `@latest` で呼び出す wrapper）
   沿わない `opus`/`high` 以上への引き上げは、経営・戦略判断が本質のスキルであるという
   根拠が本文に無い限り指摘する。逆に判断が本質のスキルを `haiku`/`low` に据え置く
   過度な倹約も品質低下として指摘する
-- **1 agent 1 skill 原則からの逸脱（P1）**: `init-claude-specialist` SKILL.md の「例外」節が
-  定める 2 条件（同一ドメイン・相談が実務上ほぼ常に両方の知識を横断する）を満たさずに
-  複数 skill を 1 agent へ束ねる変更、または自動生成フロー側で例外判定を自動化しようとする
-  変更（例外適用は手動編集限定という設計方針への違反）は指摘する
+- **1 agent 1 skill 原則からの逸脱（P1）**: 複数 skill を 1 agent へ束ねる変更
+  （雛形・手順・自動生成のいずれでも）は指摘する
 - **skill-tests ジョブの空回帰化（P0）**: `skills/*/tests/**/*.test.mjs` を全削除・空にする
   変更は CI の `shopt -s globstar failglob` により skill-tests ジョブ自体がエラー終了する
   （0 件成功への fail-open ではなく確実に落ちる設計だが、いずれにせよ回帰テストというゲートを

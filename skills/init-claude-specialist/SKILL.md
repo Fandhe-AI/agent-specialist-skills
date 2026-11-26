@@ -100,19 +100,6 @@ model/effort の既定値は**トークン消費抑制**を優先して低めに
 ペルソナ・知識体系で回答する。回答は日本語・常体。skill に無い事実は推測と明示する」という骨子を記載する。
 起動時に skill の本文が読み込まれていなければ、一般論で答えず、読み込まれていないことを報告して止める。案内は 2 通りとし、teammate として動いているなら `skills` が適用されないため通常の sub-agent として起動し直すよう、そうでなければ skill を `.claude/skills/` に導入し直して `init-claude-specialist` を再実行するよう伝える。
 
-#### 例外: 複数 skill を束ねる 1 agent
-
-基本は 1 agent 1 skill だが、次の**両方**を満たす場合に限り、密接に関連する複数 skill を
-1 agent にまとめてよい。
-
-- 同一ドメインのスペシャリスト skill 同士である（例: `game-producer` と
-  `game-monetization-analyst` はいずれもゲーム事業領域）
-- ユーザーの相談が実務上ほぼ常に両方の知識を横断する（片方だけで完結する相談が稀）
-
-この例外を適用する場合は、生成後に agent frontmatter・本文を**手動編集**し、frontmatter の `skills` に束ねる全
-skill を列挙する。自動生成では 1 agent 1 skill を崩さない（判断が要る例外は
-自動化しない）。
-
 ### Step 4: 委譲 rule の生成
 
 `sample/specialist-delegation-template.md` を対象リポの `.claude/rules/specialist-delegation.md`
@@ -146,7 +133,7 @@ find .claude/agents/specialists -name '*.md' | wc -l
 ```
 
 既存の agent ファイルを再生成で上書きする場合は、上書き前に `diff` で差分を提示し、
-手動カスタマイズ済み（Step 3 の例外適用等）と判断される場合はユーザーに確認してから進める（再生成の条件は注意事項の冪等性の項を参照）。
+手動カスタマイズ済みと判断される場合はユーザーに確認してから進める（再生成の条件は注意事項の冪等性の項を参照）。
 
 ```bash
 diff -u .claude/agents/specialists/<name>.md <生成予定の新内容> || true
@@ -158,8 +145,6 @@ diff -u .claude/agents/specialists/<name>.md <生成予定の新内容> || true
 
 ```bash
 # Step 2 で検出したスキル件数と Step 3 で生成した agent 件数が一致すること
-# （例外で複数 skill を 1 agent に束ねた場合は agent 件数 < skill 件数になり得るため、
-#  不一致が出た場合はその理由が Step 3 の例外適用によるものか確認する）
 find .claude/agents/specialists -name '*.md' | wc -l
 
 # 生成した各 agent の frontmatter に name / description / model / effort / skills / tools が揃い、
@@ -180,7 +165,7 @@ grep -n '^## Specialist Agents$' CLAUDE.md; echo "exit=$?"
   行い、完了後に `mv` で最終配置する（`rm -rf _/dotclaude` は禁止。空になった場合のみ
   `rmdir` で削除する）
 - 再実行は冪等に保つ: 既存 agent は対応 skill の `description`/`specialist-model`/
-  `specialist-effort` が更新されていれば再生成する。手動カスタマイズ済み（例外束ね等）と
+  `specialist-effort` が更新されていれば再生成する。手動カスタマイズ済みと
   判断される agent は上書き前に必ずユーザーへ確認する（差分を示し、既存の確認の決まりは変えない）。
   次の場合も再生成の対象とする: frontmatter に `skills` が無い、`skills`・`tools` が雛形と異なる、
   手順が雛形と異なる（旧手順が残っている等）

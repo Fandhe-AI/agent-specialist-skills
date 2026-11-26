@@ -28,8 +28,7 @@ function extractFrontmatter(md) {
 // 雛形ファイル（sample/specialist-agent-template.md）は説明文の後に
 // ```markdown フェンスで agent 本体（frontmatter 込み）を埋め込む構成。
 // フェンス内のみを対象にしないと、説明文中の語句が frontmatter 検証に混ざる。
-// ファイルには基本形と「例外: 複数 skill を束ねる場合」用の2ブロックが存在するため、
-// 全ブロックを列挙して返す（1 個目だけを見ると例外ブロックの tools 逸脱を見落とす）。
+// ブロックが増えても tools 逸脱を見落とさないよう、全ブロックを列挙して返す。
 function extractAllMarkdownFences(md) {
   const matches = [...md.matchAll(/```markdown\n([\s\S]*?)\n```/g)].map((m) => m[1]);
   assert.ok(matches.length > 0, "```markdown コードフェンスが見つからない");
@@ -113,7 +112,7 @@ test("specialist-agent-template.md に agent frontmatter の必須フィール�
   const fences = extractAllMarkdownFences(tpl);
 
   // name/description/model/effort のプレースホルダ検証は基本形（1 個目のブロック）のみを
-  // 対象とする。「例外: 複数 skill を束ねる場合」ブロックは name のみ差し替えの構成のため。
+  // 対象とする。
   const fm = extractFrontmatter(fences[0]);
   assert.match(fm, /^name:\s*\{\{name\}\}\s*$/m);
   assert.match(
@@ -128,7 +127,7 @@ test("specialist-agent-template.md に agent frontmatter の必須フィール�
   // ブロック形式の `- Bash` 単独行グレップでは `tools: [Read, Bash]` のようなフロー形式や
   // 許可ツールへの誤字混入（例: `Read2`）を見落とすため、フィールド値全体を集合として
   // 抽出し、許可リストとの集合一致（過不足なし）で検証する。この検証は基本形ブロックに
-  // 限らず、全 agent ブロック（「例外: 複数 skill を束ねる場合」ブロック含む）に適用する。
+  // 限らず、全 agent ブロックに適用する。
   // tools フィールド省略のブロックを skip すると、省略時に Claude Code が全ツール
   // （Edit / Write / Bash 含む）を既定付与するため検査が素通りになる。雛形内の
   // markdown フェンスは全て agent 定義なので、tools の存在自体も必須として検証する
@@ -173,7 +172,7 @@ test("specialist-delegation-template.md が委譲先マッピング表とプレ�
 test("specialist-agent-template.md の各ブロックの skills が対応する置換変数と一致する", () => {
   const tpl = readFileSync(path.join(skillDir, "sample/specialist-agent-template.md"), "utf8");
   const fences = extractAllMarkdownFences(tpl);
-  const expected = [["{{name}}"], ["{{skill_a}}", "{{skill_b}}"]];
+  const expected = [["{{name}}"]];
   assert.equal(fences.length, expected.length, "雛形のブロック数が想定と異なる");
   for (const [index, fence] of fences.entries()) {
     const actual = parseListField(extractFrontmatter(fence), "skills");
@@ -196,21 +195,17 @@ test("雛形の本文と SKILL.md に Skill ツールで読み込む手順が無
 });
 
 // skill の本文が読み込まれていない agent が一般論で答えると、専門家ペルソナの前提が崩れる。
-// 本体・例外の両ブロックの手順に、読み込まれていないときに止める項目があることを固定する。
-test("雛形の両ブロックの手順に skill 本文が未読み込みのとき止める項目がある", () => {
+// 雛形のブロックの手順に、読み込まれていないときに止める項目があることを固定する。
+test("雛形の手順に skill 本文が未読み込みのとき止める項目がある", () => {
   const tpl = readFileSync(path.join(skillDir, "sample/specialist-agent-template.md"), "utf8");
   const fences = extractAllMarkdownFences(tpl);
-  assert.equal(fences.length, 2, "雛形のブロック数が想定と異なる");
+  assert.equal(fences.length, 1, "雛形のブロック数が想定と異なる");
   for (const [index, fence] of fences.entries()) {
     const lines = fence.split("\n");
     const body = lines.slice(lines.indexOf("---", 1) + 1).join("\n");
     assert.match(body, /読み込まれていない場合は、一般論で回答しない/, `ブロック ${index} に止める項目が無い`);
     assert.match(body, /teammate.*sub-agent として起動し直す/, `ブロック ${index} に teammate の案内が無い`);
-    if (index === 0) {
-      assert.match(body, /init-claude-specialist.*再実行/, `ブロック ${index} に再実行の案内が無い`);
-    } else {
-      assert.match(body, /`skills` に束ねる全 skill が列挙されているか.*手で直す/, `ブロック ${index} に skills 列挙の確認と手で直す案内が無い`);
-    }
+    assert.match(body, /init-claude-specialist.*再実行/, `ブロック ${index} に再実行の案内が無い`);
   }
 });
 
