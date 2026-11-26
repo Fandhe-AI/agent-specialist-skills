@@ -91,18 +91,10 @@ skill に限定する。安易に高い値を既定にしない。
 - 個別の非公開データ・契約条件に基づく断定はできない旨
 - 数値基準・業界動向は時点情報であり鵜呑みにしないよう促す旨
 
-## 1 agent 1 skill 原則と例外基準
+## 1 agent 1 skill 原則
 
 downstream リポジトリでは `init-claude-specialist` が各スペシャリスト skill ごとに専用
-sub-agent を 1 件生成する（1 agent 1 skill）。この原則を崩す例外は、次の**両方**を満たす場合に
-限る。
-
-- 同一ドメインのスペシャリスト skill 同士である
-- ユーザーの相談が実務上ほぼ常に複数 skill の知識を横断する（片方だけで完結する相談が稀）
-
-例外の適用は `init-claude-specialist` の自動生成では行わず、生成後の**手動編集**でのみ行う
-（判断を要する例外を自動化しない）。詳細な手順は `skills/init-claude-specialist/SKILL.md` の
-Step 3「例外」節を参照。
+sub-agent を 1 件生成する（1 agent 1 skill）。複数 skill を 1 agent に束ねない。
 
 ## description の発火トリガー語規約
 
