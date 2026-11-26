@@ -89,6 +89,17 @@ frontmatter の決定方法:
 | `skills` | `<name>`（対応 skill 1 件。起動時に本文全体が読み込まれる） |
 | `tools` | `Read, Glob, Grep, WebFetch, WebSearch`（読み取り専用。相談用途のため編集ツールは付与しない） |
 
+`skills` で事前読み込みできるのは、Claude Code が skill として認識している（`.claude/skills/` に
+配置された）skill で、かつ frontmatter に `disable-model-invocation: true` を持たないものだけである
+（無い・無効な skill は読み込まれずに飛ばされる）。Step 2 で検出した skill が次のどちらかに当たる
+場合は、その skill の agent を生成しない。
+
+- `.agents/skills/` にだけあり、`.claude/skills/` に無い
+- frontmatter に `disable-model-invocation: true` がある
+
+生成しなかった skill の名前と理由を報告し、直し方を案内する（Claude Code 向けに `npx skills add` で
+導入し直す／`disable-model-invocation` を外す）。
+
 model/effort の既定値は**トークン消費抑制**を優先して低めに倒す。機械的・定型知識の Q&A が
 中心のスペシャリスト skill は `specialist-model: haiku` を宣言してよい。経営・戦略判断が本質の
 スペシャリスト skill のみ `specialist-model: opus` や `specialist-effort: medium`
