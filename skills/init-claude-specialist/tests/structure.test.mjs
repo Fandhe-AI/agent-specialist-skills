@@ -41,10 +41,10 @@ function extractAllMarkdownFences(md) {
 // 両方に対応して抽出し、Set で返す。行頭の `- ` グレップ単独では
 // フロー形式や tools 以外の箇所（本文の箇条書き等）を見落とす／誤検出するため、
 // 必ず `tools:` 行を起点にどちらの表記かを判定してから走査する。
-function parseToolsSet(fm) {
+function parseListField(fm, field) {
   const lines = fm.split("\n");
-  const toolsIdx = lines.findIndex((line) => /^tools:/.test(line));
-  assert.notEqual(toolsIdx, -1, "frontmatter に 'tools:' が無い");
+  const idx = lines.findIndex((line) => new RegExp(`^${field}:`).test(line));
+  assert.notEqual(idx, -1, `frontmatter に '${field}:' が無い`);
 
   const stripInlineCommentAndQuotes = (s) =>
     s
@@ -52,29 +52,34 @@ function parseToolsSet(fm) {
       .trim()
       .replace(/^["']|["']$/g, ""); // 前後の引用符を除去
 
-  const toolsIndent = lines[toolsIdx].match(/^(\s*)/)[1].length;
-  const inlineValue = lines[toolsIdx].replace(/^tools:\s*/, "").trim();
+  const indent = lines[idx].match(/^(\s*)/)[1].length;
+  const inlineValue = lines[idx].replace(new RegExp(`^${field}:\\s*`), "").trim();
   let rawItems;
   if (inlineValue.startsWith("[")) {
-    // フロー形式: `tools: [Read, Glob, ...]`
+    // フロー形式: `field: [A, B, ...]`
     const flowMatch = inlineValue.match(/^\[([\s\S]*?)\]/);
-    assert.ok(flowMatch, `tools のフロー形式が閉じていない: ${inlineValue}`);
+    assert.ok(flowMatch, `${field} のフロー形式が閉じていない: ${inlineValue}`);
     rawItems = flowMatch[1].split(",");
   } else {
-    // ブロック形式: 次行以降の `- ` 始まり行を収集する。ただし `tools:` 行より
-    // 深い字下げの項目のみを受理する（同列以下の字下げは tools 配下ではない
+    // ブロック形式: 次行以降の `- ` 始まり行を収集する。ただし起点の行より
+    // 深い字下げの項目のみを受理する（同列以下の字下げは配下ではない
     // 無効 YAML であり、誤って有効な項目として素通りさせない）。
     rawItems = [];
-    for (let i = toolsIdx + 1; i < lines.length; i += 1) {
-      const itemMatch = lines[i].match(/^(\s*)-\s*(.+)$/);
-      if (!itemMatch || itemMatch[1].length <= toolsIndent) break;
+    for (let i = idx + 1; i < lines.length; i += 1) {
+      if (/^\s*(#.*)?$/.test(lines[i])) continue;
+      const itemMatch = lines[i].match(/^(\s*)-\s+(.+)$/);
+      if (!itemMatch || itemMatch[1].length <= indent) break;
       rawItems.push(itemMatch[2]);
     }
   }
 
   const cleaned = rawItems.map(stripInlineCommentAndQuotes).filter((s) => s.length > 0);
-  assert.ok(cleaned.length > 0, "tools フィールドから値を抽出できなかった");
-  return new Set(cleaned);
+  assert.ok(cleaned.length > 0, `${field} フィールドから値を抽出できなかった`);
+  return cleaned;
+}
+
+function parseToolsSet(fm) {
+  return new Set(parseListField(fm, "tools"));
 }
 
 test("SKILL.md の frontmatter に name / description / user-invocable が揃っている", () => {
@@ -160,4 +165,62 @@ test("specialist-delegation-template.md が委譲先マッピング表とプレ�
   );
   assert.match(delegation, /subagent_type/);
   assert.match(delegation, /\{\{name\}\}/);
+});
+
+// tools に Skill を足すと、対応 skill 以外も読み込める経路が開く。そのため対応 skill は
+// frontmatter の skills で起動時に読み込ませる。skills が置換変数とずれると、生成した
+// agent が別の skill を読む／何も読まないため、ブロックごとに完全一致で固定する。
+test("specialist-agent-template.md の各ブロックの skills が対応する置換変数と一致する", () => {
+  const tpl = readFileSync(path.join(skillDir, "sample/specialist-agent-template.md"), "utf8");
+  const fences = extractAllMarkdownFences(tpl);
+  const expected = [["{{name}}"], ["{{skill_a}}", "{{skill_b}}"]];
+  assert.equal(fences.length, expected.length, "雛形のブロック数が想定と異なる");
+  for (const [index, fence] of fences.entries()) {
+    const actual = parseListField(extractFrontmatter(fence), "skills");
+    assert.deepStrictEqual([...actual].sort(), [...expected[index]].sort(), `ブロック ${index} の skills が不一致（重複を含む）`);
+    // skills の項目が tools に混ざらないこと（字下げ判定の回帰）
+    assert.ok(!parseToolsSet(extractFrontmatter(fence)).has(expected[index][0]));
+  }
+});
+
+// 本文に Skill ツールでの読み込み手順が戻ると、tools に Skill が無い agent が
+// 実行不能な指示を持つ（#419 の不具合）。語の不在で固定する。
+test("雛形の本文と SKILL.md に Skill ツールで読み込む手順が無い", () => {
+  const tpl = readFileSync(path.join(skillDir, "sample/specialist-agent-template.md"), "utf8");
+  for (const [index, fence] of extractAllMarkdownFences(tpl).entries()) {
+    const lines = fence.split("\n");
+    const body = lines.slice(lines.indexOf("---", 1) + 1).join("\n");
+    assert.doesNotMatch(body, /Skill\s*ツール|Skill tool/i, `ブロック ${index} の本文に Skill ツールの語がある`);
+  }
+  assert.doesNotMatch(skillMd, /Skill ツールで/);
+});
+
+// skill の本文が読み込まれていない agent が一般論で答えると、専門家ペルソナの前提が崩れる。
+// 本体・例外の両ブロックの手順に、読み込まれていないときに止める項目があることを固定する。
+test("雛形の両ブロックの手順に skill 本文が未読み込みのとき止める項目がある", () => {
+  const tpl = readFileSync(path.join(skillDir, "sample/specialist-agent-template.md"), "utf8");
+  const fences = extractAllMarkdownFences(tpl);
+  assert.equal(fences.length, 2, "雛形のブロック数が想定と異なる");
+  for (const [index, fence] of fences.entries()) {
+    const lines = fence.split("\n");
+    const body = lines.slice(lines.indexOf("---", 1) + 1).join("\n");
+    assert.match(body, /読み込まれていない場合は、一般論で回答しない/, `ブロック ${index} に止める項目が無い`);
+    assert.match(body, /teammate.*sub-agent として起動し直す/, `ブロック ${index} に teammate の案内が無い`);
+    if (index === 0) {
+      assert.match(body, /init-claude-specialist.*再実行/, `ブロック ${index} に再実行の案内が無い`);
+    } else {
+      assert.match(body, /`skills` に束ねる全 skill が列挙されているか.*手で直す/, `ブロック ${index} に skills 列挙の確認と手で直す案内が無い`);
+    }
+  }
+});
+
+// SKILL.md の Step 3 の表と雛形がずれると、生成手順が表の値で agent を作るため
+// 編集系ツールや Skill が混入しうる。表側も同じ許可リストで検査する。
+test("SKILL.md Step 3 の表の tools / skills が契約に沿っている", () => {
+  const toolsRow = skillMd.match(/^\| `tools` \| `([^`]+)`/m);
+  assert.ok(toolsRow, "表に tools の行が無い");
+  const tools = new Set(toolsRow[1].split(",").map((t) => t.trim()));
+  assert.deepEqual([...tools].sort(), ["Glob", "Grep", "Read", "WebFetch", "WebSearch"]);
+  const skillsRow = skillMd.match(/^\| `skills` \| `<name>`/m);
+  assert.ok(skillsRow, "表に skills の行（<name>）が無い");
 });

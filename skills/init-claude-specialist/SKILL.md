@@ -30,7 +30,8 @@ init-claude-specialist [対象リポジトリのパス]
 
 - 対象リポジトリで `git` が初期化済みであること
 - スペシャリスト skill が `npx skills add Fandhe-AI/agent-specialist-skills` 等で
-  `.claude/skills/` または `.agents/skills/` へ 1 件以上導入済みであること
+  Claude Code 向けに `.claude/skills/` へ 1 件以上導入済みであること
+  （`.agents/skills/` だけにある skill は Claude Code が `skills` で読み込めないため対象にしない）
   （0 件の場合は Step 2 で「導入済みスペシャリスト skill が無い」と報告して終了する）
 
 ## フロー
@@ -52,13 +53,13 @@ mkdir -p .claude/agents/specialists
 
 ### Step 2: 導入済みスペシャリスト skill の検出
 
-`.claude/skills/` と `.agents/skills/` を走査し、`SKILL.md` の frontmatter に
+`.claude/skills/` を走査し、`SKILL.md` の frontmatter に
 `specialist: true` を持つスキルを列挙する。このリポ（`Fandhe-AI/agent-specialist-skills`）発の
 スペシャリスト skill は全て `specialist: true` を宣言する規約であるため、この 1 キーで
 判別できる。
 
 ```bash
-for dir in .claude/skills .agents/skills; do
+for dir in .claude/skills; do
   [ -d "${dir}" ] || continue
   for skill_md in "${dir}"/*/SKILL.md; do
     [ -f "${skill_md}" ] || continue
@@ -71,7 +72,8 @@ done | sort -u
 
 検出結果が 0 件の場合は「導入済みスペシャリスト skill が無い。`npx skills add
 Fandhe-AI/agent-specialist-skills` でスペシャリスト skill を導入してから再実行する」と報告して
-終了する。
+終了する。`.agents/skills/` にだけ導入している場合は、Claude Code 向けに `.claude/skills/` へ
+導入し直すよう添える。
 
 ### Step 3: 1 agent 1 skill の sub-agent 生成
 
@@ -86,6 +88,7 @@ frontmatter の決定方法:
 | `description` | skill の `description` をベースに「〜について相談したい・質問したい時に起動」を明記 |
 | `model` | skill frontmatter の `specialist-model` があればその値、無ければ既定 `sonnet` |
 | `effort` | skill frontmatter の `specialist-effort` があればその値、無ければ既定 `low` |
+| `skills` | `<name>`（対応 skill 1 件。起動時に本文全体が読み込まれる） |
 | `tools` | `Read, Glob, Grep, WebFetch, WebSearch`（読み取り専用。相談用途のため編集ツールは付与しない） |
 
 model/effort の既定値は**トークン消費抑制**を優先して低めに倒す。機械的・定型知識の Q&A が
@@ -93,8 +96,9 @@ model/effort の既定値は**トークン消費抑制**を優先して低めに
 スペシャリスト skill のみ `specialist-model: opus` や `specialist-effort: medium`
 以上を宣言する（判断基準の詳細は `.claude/rules/specialist-authoring.md`）。
 
-本文には「起動されたらまず Skill ツールで `<name>` skill を読み込み、そのペルソナ・知識体系に
-従って回答する。回答は日本語・常体。skill に無い事実は推測と明示する」という骨子を記載する。
+本文には「起動時に frontmatter の `skills` で読み込まれた `<name>` skill の本文に従い、その
+ペルソナ・知識体系で回答する。回答は日本語・常体。skill に無い事実は推測と明示する」という骨子を記載する。
+起動時に skill の本文が読み込まれていなければ、一般論で答えず、読み込まれていないことを報告して止める。案内は 2 通りとし、teammate として動いているなら `skills` が適用されないため通常の sub-agent として起動し直すよう、そうでなければ skill を `.claude/skills/` に導入し直して `init-claude-specialist` を再実行するよう伝える。
 
 #### 例外: 複数 skill を束ねる 1 agent
 
@@ -105,8 +109,8 @@ model/effort の既定値は**トークン消費抑制**を優先して低めに
   `game-monetization-analyst` はいずれもゲーム事業領域）
 - ユーザーの相談が実務上ほぼ常に両方の知識を横断する（片方だけで完結する相談が稀）
 
-この例外を適用する場合は、生成後に agent frontmatter・本文を**手動編集**し、本文に束ねる全
-skill の読み込み手順を列挙する。自動生成では 1 agent 1 skill を崩さない（判断が要る例外は
+この例外を適用する場合は、生成後に agent frontmatter・本文を**手動編集**し、frontmatter の `skills` に束ねる全
+skill を列挙する。自動生成では 1 agent 1 skill を崩さない（判断が要る例外は
 自動化しない）。
 
 ### Step 4: 委譲 rule の生成
@@ -142,7 +146,7 @@ find .claude/agents/specialists -name '*.md' | wc -l
 ```
 
 既存の agent ファイルを再生成で上書きする場合は、上書き前に `diff` で差分を提示し、
-手動カスタマイズ済み（Step 3 の例外適用等）と判断される場合はユーザーに確認してから進める。
+手動カスタマイズ済み（Step 3 の例外適用等）と判断される場合はユーザーに確認してから進める（再生成の条件は注意事項の冪等性の項を参照）。
 
 ```bash
 diff -u .claude/agents/specialists/<name>.md <生成予定の新内容> || true
@@ -158,7 +162,8 @@ diff -u .claude/agents/specialists/<name>.md <生成予定の新内容> || true
 #  不一致が出た場合はその理由が Step 3 の例外適用によるものか確認する）
 find .claude/agents/specialists -name '*.md' | wc -l
 
-# 生成した各 agent の frontmatter に name / description / model / effort / tools が揃っていること
+# 生成した各 agent の frontmatter に name / description / model / effort / skills / tools が揃い、
+# 対応 skill の名前が skills に入っていること
 for f in .claude/agents/specialists/*.md; do
   echo "== ${f} =="
   awk 'NR==1{next} /^---[[:space:]]*$/{exit} {print}' "${f}"
@@ -176,9 +181,13 @@ grep -n '^## Specialist Agents$' CLAUDE.md; echo "exit=$?"
   `rmdir` で削除する）
 - 再実行は冪等に保つ: 既存 agent は対応 skill の `description`/`specialist-model`/
   `specialist-effort` が更新されていれば再生成する。手動カスタマイズ済み（例外束ね等）と
-  判断される agent は上書き前に必ずユーザーへ確認する
+  判断される agent は上書き前に必ずユーザーへ確認する（差分を示し、既存の確認の決まりは変えない）。
+  次の場合も再生成の対象とする: frontmatter に `skills` が無い、`skills`・`tools` が雛形と異なる、
+  手順が雛形と異なる（旧手順が残っている等）
 - 生成した agent には編集系ツール（`Edit`・`Write`・`Bash`）を付与しない。相談用途であり
-  副作用のある操作を行わせないため
+  副作用のある操作を行わせないため。`Skill` も `tools` に足さない（足すと対応 skill 以外も
+  読み込める経路が開くため）。対応 skill は frontmatter の `skills` で読み込む。既知の制約として、
+  agent が teammate として動くときは `skills` が適用されない
 - スペシャリスト skill 自体の新規作成は `specialist-skill-example.md`（見本）と
   `.claude/rules/specialist-authoring.md`（著作規約）を参照する。本スキルは既存スキルの
   agent 化のみを担う
