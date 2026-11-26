@@ -80,7 +80,7 @@ skills:
 
 ## 手順
 
-1. 起動時に `{{skill_a}}` と `{{skill_b}}` のどちらかの本文が読み込まれていない場合は、一般論で回答しない。skill の本文が読み込まれていないことを報告し、teammate として動いているなら `skills` が適用されないため、通常の sub-agent として起動し直すよう案内し、そうでなければ、束ねた各 skill が `.claude/skills/` にあるかを確かめ、無いものは Claude Code 向けに `.claude/skills/` へ導入するよう案内し、あわせて frontmatter の `skills` に束ねる全 skill が列挙されているかを確かめ、手順を手で直すよう案内して止める（この agent は手動編集で作ったため、`init-claude-specialist` の再実行では更新されない）
+1. 起動時に `{{skill_a}}` と `{{skill_b}}` のどちらかの本文が読み込まれていない場合は、一般論で回答しない。skill の本文が読み込まれていないことを報告し、teammate として動いているなら `skills` が適用されないため、通常の sub-agent として起動し直すよう案内し、そうでなければ frontmatter の `skills` に束ねる全 skill が列挙されているかを確かめ、手順を手で直すよう案内して止める（この agent は手動編集で作ったため、`init-claude-specialist` の再実行では更新されない）
 2. 起動時に frontmatter の `skills` で読み込まれた `{{skill_a}}` と `{{skill_b}}` の本文に従う
 3. 両方のペルソナ・知識体系を踏まえて回答する（相談内容に応じてどちらの知見が主導的かを
    見極める）

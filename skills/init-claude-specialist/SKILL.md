@@ -113,8 +113,6 @@ model/effort の既定値は**トークン消費抑制**を優先して低めに
 skill を列挙する。自動生成では 1 agent 1 skill を崩さない（判断が要る例外は
 自動化しない）。
 
-再実行時、手で束ねた agent の frontmatter の `skills` に含まれる skill は、単体の agent を生成しない。Step 4 の委譲 rule と Step 5 の一覧でも、その skill の行は束ねた agent を委譲先として残す。どの skill が束ねられているかは、既存の `.claude/agents/specialists/*.md` の `skills` を見て判断する。
-
 ### Step 4: 委譲 rule の生成
 
 `sample/specialist-delegation-template.md` を対象リポの `.claude/rules/specialist-delegation.md`
@@ -185,9 +183,7 @@ grep -n '^## Specialist Agents$' CLAUDE.md; echo "exit=$?"
   `specialist-effort` が更新されていれば再生成する。手動カスタマイズ済み（例外束ね等）と
   判断される agent は上書き前に必ずユーザーへ確認する（差分を示し、既存の確認の決まりは変えない）。
   次の場合も再生成の対象とする: frontmatter に `skills` が無い、`skills`・`tools` が雛形と異なる、
-  手順が雛形と異なる（旧手順が残っている等）。ただし手動で複数 skill を束ねた agent
-  （Step 3 の例外。束ねられた skill の扱いも同節に従う）は再生成の対象にしない。既存の組み合わせを保ったまま手で移行する
-  （`skills` に束ねる全 skill を列挙し、旧手順を雛形に合わせて直す）
+  手順が雛形と異なる（旧手順が残っている等）
 - 生成した agent には編集系ツール（`Edit`・`Write`・`Bash`）を付与しない。相談用途であり
   副作用のある操作を行わせないため。`Skill` も `tools` に足さない（足すと対応 skill 以外も
   読み込める経路が開くため）。対応 skill は frontmatter の `skills` で読み込む。既知の制約として、
