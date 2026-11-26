@@ -66,6 +66,7 @@ function parseListField(fm, field) {
     // 無効 YAML であり、誤って有効な項目として素通りさせない）。
     rawItems = [];
     for (let i = idx + 1; i < lines.length; i += 1) {
+      if (/^\s*(#.*)?$/.test(lines[i])) continue;
       const itemMatch = lines[i].match(/^(\s*)-\s+(.+)$/);
       if (!itemMatch || itemMatch[1].length <= indent) break;
       rawItems.push(itemMatch[2]);

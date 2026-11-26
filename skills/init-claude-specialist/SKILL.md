@@ -30,7 +30,8 @@ init-claude-specialist [対象リポジトリのパス]
 
 - 対象リポジトリで `git` が初期化済みであること
 - スペシャリスト skill が `npx skills add Fandhe-AI/agent-specialist-skills` 等で
-  `.claude/skills/` または `.agents/skills/` へ 1 件以上導入済みであること
+  Claude Code 向けに `.claude/skills/` へ 1 件以上導入済みであること
+  （`.agents/skills/` だけにある skill は Claude Code が `skills` で読み込めないため対象にしない）
   （0 件の場合は Step 2 で「導入済みスペシャリスト skill が無い」と報告して終了する）
 
 ## フロー
@@ -52,13 +53,13 @@ mkdir -p .claude/agents/specialists
 
 ### Step 2: 導入済みスペシャリスト skill の検出
 
-`.claude/skills/` と `.agents/skills/` を走査し、`SKILL.md` の frontmatter に
+`.claude/skills/` を走査し、`SKILL.md` の frontmatter に
 `specialist: true` を持つスキルを列挙する。このリポ（`Fandhe-AI/agent-specialist-skills`）発の
 スペシャリスト skill は全て `specialist: true` を宣言する規約であるため、この 1 キーで
 判別できる。
 
 ```bash
-for dir in .claude/skills .agents/skills; do
+for dir in .claude/skills; do
   [ -d "${dir}" ] || continue
   for skill_md in "${dir}"/*/SKILL.md; do
     [ -f "${skill_md}" ] || continue
@@ -71,7 +72,8 @@ done | sort -u
 
 検出結果が 0 件の場合は「導入済みスペシャリスト skill が無い。`npx skills add
 Fandhe-AI/agent-specialist-skills` でスペシャリスト skill を導入してから再実行する」と報告して
-終了する。
+終了する。`.agents/skills/` にだけ導入している場合は、Claude Code 向けに `.claude/skills/` へ
+導入し直すよう添える。
 
 ### Step 3: 1 agent 1 skill の sub-agent 生成
 
@@ -181,7 +183,9 @@ grep -n '^## Specialist Agents$' CLAUDE.md; echo "exit=$?"
   `specialist-effort` が更新されていれば再生成する。手動カスタマイズ済み（例外束ね等）と
   判断される agent は上書き前に必ずユーザーへ確認する（差分を示し、既存の確認の決まりは変えない）。
   次の場合も再生成の対象とする: frontmatter に `skills` が無い、`skills`・`tools` が雛形と異なる、
-  手順が雛形と異なる（旧手順が残っている等）
+  手順が雛形と異なる（旧手順が残っている等）。ただし手動で複数 skill を束ねた agent
+  （Step 3 の例外）は再生成の対象にしない。既存の組み合わせを保ったまま手で移行する
+  （`skills` に束ねる全 skill を列挙し、旧手順を雛形に合わせて直す）
 - 生成した agent には編集系ツール（`Edit`・`Write`・`Bash`）を付与しない。相談用途であり
   副作用のある操作を行わせないため。`Skill` も `tools` に足さない（足すと対応 skill 以外も
   読み込める経路が開くため）。対応 skill は frontmatter の `skills` で読み込む。既知の制約として、
