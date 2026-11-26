@@ -194,6 +194,20 @@ test("雛形の本文と SKILL.md に Skill ツールで読み込む手順が無
   assert.doesNotMatch(skillMd, /Skill ツールで/);
 });
 
+// skill の本文が読み込まれていない agent が一般論で答えると、専門家ペルソナの前提が崩れる。
+// 本体・例外の両ブロックの手順に、読み込まれていないときに止める項目があることを固定する。
+test("雛形の両ブロックの手順に skill 本文が未読み込みのとき止める項目がある", () => {
+  const tpl = readFileSync(path.join(skillDir, "sample/specialist-agent-template.md"), "utf8");
+  const fences = extractAllMarkdownFences(tpl);
+  assert.equal(fences.length, 2, "雛形のブロック数が想定と異なる");
+  for (const [index, fence] of fences.entries()) {
+    const lines = fence.split("\n");
+    const body = lines.slice(lines.indexOf("---", 1) + 1).join("\n");
+    assert.match(body, /読み込まれていない場合は、一般論で回答しない/, `ブロック ${index} に止める項目が無い`);
+    assert.match(body, /init-claude-specialist.*再実行/, `ブロック ${index} に再実行の案内が無い`);
+  }
+});
+
 // SKILL.md の Step 3 の表と雛形がずれると、生成手順が表の値で agent を作るため
 // 編集系ツールや Skill が混入しうる。表側も同じ許可リストで検査する。
 test("SKILL.md Step 3 の表の tools / skills が契約に沿っている", () => {
