@@ -1,33 +1,34 @@
 # product-manager 出典台帳
 
-`product-manager`（何を作るかを決める人の判断を、選択肢・判断の基準・確かめる前提・記録の形として整えるプロダクトマネージャーの相談役）の `SKILL.md` と付属ファイル（`history.md`・`review-checklist.md`）が根拠にする出典の台帳。このファイルには、これらが引く項目だけを写した。プロダクトマネジメントの役割の来歴と「CEO of the product」の言い回しへの批判、ディスカバリー、問題と解決策を分ける考え方、優先順位の付け方と枠組みの限界、成果と出力・機能を作る工場への批判、指標の決め方と指標を目標にする害、作らない・止める判断、関係者との合意とロードマップ、記録、政府の実務の指針の出典を、S 番号の順に並べる。引用原文・媒体と日付・URL・取得日・検証区分・ライセンスを記す。番号は振り直さず、欠番は欠番のままにする。台帳は通読せず、番号で検索して該当の項目だけ読む。
+`product-manager`（何を作るかを決める人の判断を、選択肢・判断の基準・確かめる前提・記録の形として整えるプロダクトマネージャーの相談役）の `SKILL.md` と付属ファイル（`history.md`・`review-checklist.md`・`metrics.md`）が根拠にする出典の台帳。このファイルには、これらが引く項目だけを写した。プロダクトマネジメントの役割の来歴と「CEO of the product」の言い回しへの批判、ディスカバリー、問題と解決策を分ける考え方、優先順位の付け方と枠組みの限界、成果と出力・機能を作る工場への批判、指標の決め方（北極星指標・入力指標・守る指標・OKR を含む）と指標を目標にする害、戦略とビジョン、ロードマップの並べ方、作らない・止める判断、関係者との合意とロードマップ、記録、政府の実務の指針の出典を、S 番号の順に並べる。引用原文・媒体と日付・URL・取得日・検証区分・ライセンスを記す。番号は振り直さず、欠番は欠番のままにする。台帳は通読せず、番号で検索して該当の項目だけ読む。
 
-全 56 件（欠番あり。欠番は S004、S012、S014〜S016、S028、S031〜S032、S038、S042〜S043、S063、S069）。逐語の引用を持つ項目が 50 件（引用ブロックは 98 件）、「要旨のみ」（逐語を置かず、要旨で使う項目）が 5 件、書誌のみ（逐語も要旨も置かない項目。S040）が 1 件。区分の内訳は A 37 件、B 8 件、C 11 件。未検証の項目は番号を振らず、末尾の「よく引用されるが出典を確認できていないもの（U）」に表で置いた。
+全 71 件（欠番あり。欠番は S004、S012、S014〜S016、S028、S031〜S032、S038、S042〜S043、S063、S069）。逐語の引用を持つ項目が 64 件（引用ブロックは 134 件）、「要旨のみ」（逐語を置かず、要旨で使う項目）が 6 件、書誌のみ（逐語も要旨も置かない項目。S040）が 1 件。区分の内訳は A 46 件、B 12 件、C 13 件。未検証の項目は番号を振らず、末尾の「よく引用されるが出典を確認できていないもの（U）」に表で置いた。
 
 ## 凡例
 
 - 検証区分。区分は、取得した頁の持ち主と、資料の性質（自分の主張の説明か、ほかの人の主張や枠組みへの批判・転記・回想か）の両方で決める。重なったときは資料の性質を優先する。筆者本人の頁でも、ほかの人の主張や枠組みへの批判、転記、回想は C とする。逐語を置かない項目の区分は、この規則で決める。頁の持ち主が本人で、取得した原稿を読んで要旨にした項目は A のまま（S021・S035）。二次資料・孫引きの項目は C のまま（S039）。B の (3) に入るのは、非営利条項を理由に要旨のみにした項目と、対象とする資料自体を取得できず書誌のみにした項目（本文の要旨は無い）。取得済みの二次資料が引く原典を取得していないだけの項目（S039）は、これに当たらない。B の (3) と C が重なるとき（ほかの人の主張への批判や二次資料で、かつ非営利条項で要旨のみ、または対象資料の未取得で書誌のみ）は、B の (3) を優先する（S024 は RICE への批判だが、非営利条項のため B）。その制約が理由でなければ、資料の性質で決める（S039 は取得したのは二次資料の解説で、その解説が引く原典が未取得なだけなので C）
   - A: 頁の持ち主（著者本人・発行元・公的機関・公式サイト・運営元）の原稿から取得し、引用が、字形をそろえたうえで、保存した原稿から抽出した文字列に部分一致することを、機械で照合した。引用が取得日の時点で頁にあることの確認であり、主張の正しさの保証ではない。自分の枠組みや主張を本人が述べた頁と、推進側・作り手が自分で書いた留保・限界も、頁の持ち主が本人なので A とする。PDF は抽出した文字列との一致で照合し、頁画像の目視照合はしていない。引用ブロックの無い区分 A の項目は、取得した原稿を読んで要旨にした（機械の照合の対象外）。HTML は、コメント・script・style を除いた本文との一致で、頁に見えない文字列は照合の対象にしない
-  - B: 保存版・抄録・要旨のみ・書誌のみ。次の 3 通りがある。(1) 第三者の置き場に置かれた写し（S005、S037）。引用は写しの本文と一致したが、元の原本と同じとは限らない。(2) 抄録だけを読んだもの（S025、S026、S044）。引用は抄録の文に限り、論文の本文の内容は確かめていない。(3) 逐語を置かない「要旨のみ」の項目（S024、S041）と、書誌のみの項目（S040。本文を取得できておらず、要旨もなく、書誌の確認にだけ使える）。非営利条項のもの、対象とする資料自体を取得できなかったものが入る（取得済みの二次資料が引く原典の未取得は含まない。重なったときの優先は上の規則）。区分 A の S021・S035 と区分 C の S039 も逐語を置かない要旨のみの項目だが、区分は上の規則で A・C のまま。要旨の言葉は本 skill 側のもので、発言者の発言ではない
-  - C: 批判側・二次資料・転記・当事者の回想（宣伝を含む）（S002、S003、S007、S008、S009、S019、S020、S023、S036、S039、S055）。ほかの人の主張や枠組みへの個人の批判、転記、来歴の調査、宣伝を含む回想が入る。引用が逐語であることのみ確認し（引用ブロックのある項目）、主張の正しさ・因果は確認していない
+  - B: 保存版・抄録・要旨のみ・書誌のみ。次の 4 通りがある。(1) 第三者の置き場に置かれた写し（S005、S037、S070、S082）。引用は写しの本文と一致したが、元の原本と同じとは限らない。(2) 抄録だけを読んだもの（S025、S026、S044）。引用は抄録の文に限り、論文の本文の内容は確かめていない。(3) 逐語を置かない「要旨のみ」の項目（S024、S041、S075）と、書誌のみの項目（S040。本文を取得できておらず、要旨もなく、書誌の確認にだけ使える）。非営利条項のもの、対象とする資料自体を取得できなかったものが入る（取得済みの二次資料が引く原典の未取得は含まない。重なったときの優先は上の規則）。区分 A の S021・S035 と区分 C の S039 も逐語を置かない要旨のみの項目だが、区分は上の規則で A・C のまま。要旨の言葉は本 skill 側のもので、発言者の発言ではない。(4) 頁の持ち主の頁だが、本文が script 内の埋め込みデータにしかなく、描画された本文と照合していないもの（S071）。引用は埋め込みデータから抽出した文字列と一致した
+  - C: 批判側・二次資料・転記・当事者の回想（宣伝を含む）（S002、S003、S007、S008、S009、S019、S020、S023、S036、S039、S055、S076、S079）。ほかの人の主張や枠組みへの個人の批判、転記、来歴の調査、宣伝を含む回想が入る。引用が逐語であることのみ確認し（引用ブロックのある項目）、主張の正しさ・因果は確認していない
   - U: 未検証。事実・引用として使わない。表に集め、番号を振らない
   - 本人の発言として逐語の引用で示すのは区分 A だけで、区分 B・C は要旨で使う（書誌のみの S040 は要旨を持たない）。B・C の項目の引用ブロックは、書かれた言葉が逐語であることの記録で、本人の発言の代わりではない
 - 使うときの注意
   - 「優先順位」「成果」「出力」の意味と、振り分け・回答の範囲・決める人は、SKILL.md の「この skill での語の使い方」と「最初に立てる問い」による。この台帳では書き直さない
   - 優先順位の枠組み（RICE・Kano など）の尺度・式・数値は、出典の側の例で、閾値でも正解でもない。この台帳に、尺度・式・閾値は写していない
   - OKR・RICE・北極星指標・JTBD の有効性・精度を測った査読研究は、今回の調査では見つかっていない。批判（S019、S023、S024、S036）と擁護は、実務家の意見として扱う。S026 は、本文を確かめていない学会論文の抄録（区分 B）である
+  - 企業の記事（S071・S072・S074・S083・S084 の Amplitude・Spotify・ProdPad・Pichler など）は、分析・実験ツールの販売元や作り手が自分の枠組みや道具を述べた自称で、効果を測った研究ではない。S075・S076・S077 の OKR の説明は、Google 1 社の運用と推進側の説明である
   - 政府の指針（S056、S057、S058、S059、S060、S061、S062、S064、S065、S066、S067、S068）は、その国の公共サービスの指針で、民間の製品の義務ではない。英国政府・米国連邦政府・日本の行政で前提が違う。Shape Up の方法（S046、S047、S048、S053）は 1 つの会社（Basecamp）の運用で、小さなチームの特定の作り方を前提にしている
-  - 古い記事と新しい記事: SVPG の 2006〜2009 年の記事（S011・S045・S049）は、筆者の最新の見解と同じとは限らない。2025〜2026 年の記事（S029・S050）は、長く確かめられた通説にしない。媒体・日付に年を書いた
+  - 古い記事と新しい記事: SVPG の 2006〜2009 年の記事（S011・S045・S049・S078）は、筆者の最新の見解と同じとは限らない。2020 年の記事（S080・S081）は年を書いて使う。2025〜2026 年の記事（S029・S050）は、長く確かめられた通説にしない。媒体・日付に年を書いた
   - 指標の言葉の帰属: 「When a measure becomes a target, it ceases to be a good measure」は Strathern の地の文（S037）で、Goodhart の文ではない。Goodhart の原典は取得できていない（S040。書誌のみで本文は無い。命題の趣旨は取得済みの S039 を案内する）。Campbell の論文は非営利条項のため要旨のみ（S041）
   - 事例と来歴: P&G の覚え書き（S002・S003）と Microsoft の program manager の職能（S005）は、出典が書く範囲までで、現在の PM の職務の良し悪しを決めるものではない。覚え書きの 2 つの転記は文面が違う（S002・S003）。「覚え書きが brand management を発明した」は通説（lore）とされる（S001）。同じ論文は、20 世紀前半の代理店の実践はほとんど知られていないと書く
   - 帰属が確かめられない言葉（「速い馬」・「ドリルでなく穴」・「CEO of the product」の初出）は、発言者の言葉として載せない。確かめられた範囲は、U の表と S006・S018・S020・S021 の備考に書いた
-  - 数値（GOV.UK の期間の目安と指標の数、Shape Up の期間の値など）は出典の側の値で、skill の目標値にしない。この台帳には、これらの数値を写していない
+  - 数値は出典の側の値で、skill の目標値にしない。GOV.UK の期間の目安と指標の数、Shape Up の期間の値は、この台帳に写していない。S075（採点の目安）・S076（採点の値）・S081（ビジョンの年数）の値は、出典の側の値として写した。S071 の値（入力指標の個数など）は、頁にある旨の注記にとどめ、写していない。目標値・推奨値として使わない
   - 有償の書籍は、本文を取得していない。書籍の本文を本人の文として書かない
   - 引用の字形: 引用ブロックは、取得した原稿の字形（引用符・アポストロフィ・ダッシュ・綴り）のまま書いた。誤植・綴りの揺れも直していない（S025 の「nust-be」、S049 の「it¹s」など）。照合は、字形をそろえたうえで行った。本文に引くときも語は変えない
   - 本人の発言にしてよいのは引用ブロックだけ。備考と要旨は本 skill 側の注記で、発言者の発言ではない。引用の中にさらに引用されている他者の文（孫引き）は引いていない
   - SKILL.md の S 番号が支えるのは、引用ブロックのある項目は引用ブロックの範囲、要旨のみの項目は「要旨」の欄の範囲だけ、書誌のみの項目（S040）は「媒体・日付」欄のうち EconBiz で確認した書誌事項（掲載誌名・巻・頁）と、本文を取得できていないことの範囲だけ（検索の要約に基づく 1984 年の再録の情報は確認済みとして扱わない）。S040 のこの例外を除き、備考の「頁の要旨」と媒体の欄は根拠にしない。ただし、出典の範囲（国・組織・製品の種類・場面・年）を添える句は除く
-  - 取得日はすべて 2026-11-22
-  - ライセンス欄の「短い引用」は 1〜3 文の引用に留める意味。「要旨のみ」は逐語引用を避ける意味。「書誌のみ」は凡例の B の (3) による。全権利留保の表示がある頁（SVPG・Product Talk・Christensen Institute・Shape Up・J-STAGE など）と許諾の表示がない頁は、短い引用（各文献 3 文以内）に留める。再配布を制限する表示のある HEART の著者版 PDF（S035）と、非営利条項のある CC BY-NC 系の項目（S024・S041）は、逐語を置かず要旨のみにする。OGL v3.0（GOV.UK）・CC0（18F）・公共データ利用規約（デジタル庁）の項目は、帰属とライセンスの URL を書いた。ライセンスの適用範囲は、各頁の表示に従う読みにとどまり、法的助言ではない
+  - 取得日は、S001〜S068 が 2026-11-22、S070〜S084 が 2026-12-02
+  - ライセンス欄の「短い引用」は 1〜3 文の引用に留める意味。「要旨のみ」は逐語引用を避ける意味。「書誌のみ」は凡例の B の (3) による。全権利留保の表示がある頁（SVPG・Product Talk・Christensen Institute・Shape Up・J-STAGE など）と許諾の表示がない頁は、短い引用（各文献 3 文以内）に留める。再配布を制限する表示のある HEART の著者版 PDF（S035）と、非営利条項のある CC BY-NC 系の項目（S024・S041）と、利用規約が非営利利用に限る項目（S075）は、逐語を置かず要旨のみにする。OGL v3.0（GOV.UK）・CC0（18F）・公共データ利用規約（デジタル庁）の項目は、帰属とライセンスの URL を書いた。ライセンスの適用範囲は、各頁の表示に従う読みにとどまり、法的助言ではない
   - 引用は 1 文献につき合計 3 文以内。1 つの記事・頁・章・PDF を 1 文献とし、Shape Up は章ごと、SVPG は記事ごと、GOV.UK と 18F は頁ごとに数えた。引用ブロックの中の文を数え、文の断片も 1 文とした
   - この台帳は skill ごとに独立している。同じ資料が別の skill の台帳にもあるときも、この台帳の中だけで文数を数えた
 
@@ -738,6 +739,212 @@
 - ライセンス: 公共データ利用規約（第1.0版）（コピーライトポリシー https://www.digital.go.jp/copyright-policy による。許諾: https://www.digital.go.jp/resources/open_data/public_data_license_v1.0 ）。出典: 「行政サービスにおける利用者視点導入ガイドブック」（デジタル庁）、頁の URL。引用は編集していない
 - 備考: 範囲: 国内の行政サービスの指針で、民間の製品にそのまま当てはめない。事例（マイナポータルなど）の数字は読んでいない。頁の要旨（本 skill 側）: 「利用者視点」でないサービスは、問い合わせ対応・対面の支援・想定外の改修・広報の追加で職員の負荷と費用を増やし、政策目標の未達と見直しに至る、という連鎖を示す。避けるために、政策の企画段階から利用者の調査と試作での検証を行う。「サービス設計 12 箇条」を関係者の共通認識にする。PDF 版の第 3 章に、指標や数値の可視化による合意形成を促すダッシュボード向けのガイドブックの紹介があるが、その本体は取得していない
 
+### S070 Sean Ellis「What is a North Star Metric?」（GrowthHackers）
+
+> The North Star Metric is the single metric that best captures the core value that your product delivers to customers.
+
+> To uncover your North Star Metric you must understand the value your most loyal customers get from using your product.
+
+- 媒体・日付: GrowthHackers のブログ、2017-06-05。現行の頁は 522、Medium 版は 403 で取得できず、Internet Archive の 2018-12-29 の写しから取得
+- URL: https://blog.growthhackers.com/what-is-a-north-star-metric-b31a8512923f（写し: https://web.archive.org/web/20181229000000/https://blog.growthhackers.com/what-is-a-north-star-metric-b31a8512923f）
+- 取得日: 2026-12-02
+- 検証区分: B（第三者の置き場の写し。この文献の引用は 2 文）
+- ライセンス: 表示を確認できず。短い引用に留める（2 文）
+- 備考: 語の命名者とされる本人の定義（命名者であることは Amplitude の頁 S072 の主張で、本 skill は確かめていない）。記事の末尾は自社ソフトの宣伝
+
+### S071 Amplitude「The North Star Playbook」（章「About the North Star Framework」）
+
+> North Star inputs are a small set of influential, complementary factors that you believe most directly affect your North Star Metric.
+
+> By design, the North Star Metric is not immediately actionable—the inputs are.
+
+> North Stars can change.
+
+- 媒体・日付: Amplitude の電子書籍の頁。頁のデータの publishedAt は 2024-08-14。著者欄に John Cutler ほか。頁末「© 2026 Amplitude, Inc.」
+- URL: https://amplitude.com/books/north-star/about-north-star-framework
+- 取得日: 2026-12-02
+- 検証区分: B（(4) 頁の持ち主の頁だが、本文が script 内の埋め込みデータにしかなく、描画された本文と照合していない。引用は埋め込みデータから抽出した文字列と一致した。この文献の引用は 3 文）
+- ライセンス: 全権利留保の表示。短い引用に留める（3 文）
+- 備考: 要旨（本 skill 側）: 北極星指標は設計上すぐには動かせず、動かせるのは入力の側で、入力は北極星指標に最も直接効くと考える、少数の補い合う要素。北極星指標は変わりうる。頁には、入力指標の個数・北極星指標の型・点検の問いの数も書かれている（値は頁にある旨の注記にとどめ、ここには写さない。出典の側の値で、目安にしない）。ベンダー（分析ツールの販売元）が自社の枠組みを説明した頁
+
+### S072 Julia Sholtz「What Makes a Good vs Bad North Star Metric」（Amplitude のブログ）
+
+> While North Stars should be a leading indicator of revenue, they shouldn’t over focus on revenue.
+
+> aren’t optimal North Star Metrics because they tell you what happened in the past rather than predicting future results.
+
+- 媒体・日付: Amplitude のブログ、Originally published 2024-08-15、更新 2026-07-15
+- URL: https://amplitude.com/blog/good-bad-north-star-metric
+- 取得日: 2026-12-02
+- 検証区分: A（頁の持ち主の原稿から取得し、保存した原稿と照合した。この文献の引用は 2 文）
+- ライセンス: 全権利留保の表示。短い引用に留める（2 文）
+- 備考: 2 つ目の引用は文の後半の断片で、主語は MRR・ARPU など収益の指標（引用の外）。頁は「The term was coined by Sean Ellis」と書くが、頁の主張にとどまる。ベンダーの記事
+
+### S073 Eric Ries「Vanity Metrics vs. Actionable Metrics」（Tim Ferriss のブログへの寄稿）
+
+> The only metrics that entrepreneurs should invest energy in collecting are those that help them make decisions.
+
+> They might make you feel good, but they don’t offer clear guidance for what to do.
+
+> A/B experiments produce the most actionable of all metrics, because they explicitly refute or confirm a specific hypothesis.
+
+- 媒体・日付: tim.blog、2009-05-19。頁末「Copyright © 2007–2026 Tim Ferriss」
+- URL: https://tim.blog/2009/05/19/vanity-metrics-vs-actionable-metrics/
+- 取得日: 2026-12-02
+- 検証区分: A（頁の持ち主の原稿から取得し、保存した原稿と照合した。著者本人の寄稿。この文献の引用は 3 文）
+- ライセンス: 短い引用に留める（3 文）
+- 備考: 2009 年の寄稿で、書籍『The Lean Startup』の本文は取得していない。2 つ目の文の主語は虚栄の指標（vanity metrics）
+
+### S074 Spotify Confidence「Better Product Decisions with Guardrail Metrics」
+
+> In a nutshell, success metrics are metrics you want to improve with the product change you are testing.
+
+> Guardrail metrics are metrics you don't want to harm
+
+- 媒体・日付: Spotify の実験基盤 Confidence のブログ、2024-04-11。「© 2026 Spotify」
+- URL: https://confidence.spotify.com/blog/better-decisions-with-guardrails
+- 取得日: 2026-12-02
+- 検証区分: A（頁の持ち主の原稿から取得し、保存した原稿と照合した。この文献の引用は 2 文）
+- ライセンス: 短い引用に留める（2 文）
+- 備考: 2 つ目の引用は文の前半の断片（文は「with your product change.」と続く）。要旨（本 skill 側）: 成功指標（改善したい指標）と守る指標（guardrail。損ないたくない指標）を分けて実験の判断に使う。頁の「42% of experiments are rolled back」は Spotify の自称で方法が示されていないので使わない。1 社の実験の運用。counter metric の一次の定義は見つかっていない（U）
+
+### S075 Google re:Work「Set goals with OKRs」（逐語を載せない）
+
+- 媒体・日付: Google re:Work のガイド。日付の表示なし。編集注に、記録として保存している旨の表示がある
+- URL: https://rework.withgoogle.com/intl/en/guides/set-goals-with-okrs
+- 取得日: 2026-12-02
+- 検証区分: B（(3) 要旨のみ（引用ブロックなし。非営利条項のため、本 skill 側の要旨で使う））
+- ライセンス: 非営利条項（利用規約 https://rework.withgoogle.com/intl/en/terms/ が「non-commercial use only」と定める）。逐語を置かない（要旨のみ）
+- 要旨（本 skill 側の言葉で、Google の発言ではない）: KR は活動でなく成果で書く。採点の目安を 60〜70% とし、常に満点なら目標が低い、とする（出典の側の値）。OKR は人事評価と同じものではなく、やることの一覧でもない。書き方の罠として、伸ばす目標の伝え損ね、平常どおりの業務をそのまま OKR にすること、手加減（sandbagging）、価値の低い目標、KR の不足を挙げる
+- 備考: Google 1 社の運用の説明。Grove への言及は Google による言い換えで、原典（有償の書籍）は取得していない
+
+### S076 What Matters「Google’s OKR Playbook」
+
+> The expected score for a committed OKR is 1.0; a score of less than 1.0 requires explanation for the miss, as it shows errors in planning and/or execution.
+
+> Aspirational OKRs have an expected average score of 0.7, with high variance.
+
+> Marking a committed OKR as aspirational increases the chance of failure.
+
+- 媒体・日付: John Doerr の団体のサイト What Matters。「Copyright ©2025 What Matters」。頁は Google の社内文書を Google の許諾を得て再掲したものと表示し、Google のやり方であり読み手のやり方は違ってよいと注記する
+- URL: https://www.whatmatters.com/resources/google-okr-playbook
+- 取得日: 2026-12-02
+- 検証区分: C（転記。引用が逐語であることだけを確認した。この文献の引用は 3 文）
+- ライセンス: 短い引用に留める（3 文）
+- 備考: committed と aspirational の区別と 0.7・1.0 の出どころはこの頁だけで、値は Google 1 社の運用の値（出典の側の値）
+
+### S077 What Matters「What is an OKR?」
+
+> Key Results benchmark and monitor how we get to the Objective.
+
+> OKRs are more than just KPIs (Key Performance Indicators). They’re measures for change, whereas KPIs are measures of health.
+
+- 媒体・日付: What Matters の FAQ の頁。「Copyright ©2025」
+- URL: https://www.whatmatters.com/faqs/okr-meaning-definition-example
+- 取得日: 2026-12-02
+- 検証区分: A（推進側が自分の枠組みを説明した頁。頁の持ち主の原稿から取得し、保存した原稿と照合した。この文献の引用は 3 文）
+- ライセンス: 短い引用に留める（3 文）
+- 備考: 推進側の説明。2 つ目の引用ブロックは 2 文。OKR の来歴（Grove が Intel で作った等）はサイト側の説明で、本 skill は確かめていない
+
+### S078 Marty Cagan「Revisiting the Product Spec」（SVPG、2006 年）
+
+> In my mind, there’s only one form of spec that can deliver on these requirements, and that is the high-fidelity prototype.
+
+> You don’t actually have a spec worth handing over to engineering until your prototype passes these two tests.
+
+- 媒体・日付: SVPG の記事、2006-10-12。「© 2026 SVPG」
+- URL: https://www.svpg.com/revisiting-the-product-spec/
+- 取得日: 2026-12-02
+- 検証区分: A（頁の持ち主の原稿から取得し、保存した原稿と照合した。この文献の引用は 2 文）
+- ライセンス: 全権利留保。短い引用に留める（2 文）
+- 備考: 2006 年の記事で、筆者の最新の見解と同じとは限らない。要旨（本 skill 側）: 文書の仕様書は長く読まれず試せないと批判し、試作で使えるか・欲しいかを試すことを勧める。試作で表せない要件（信頼性・性能など）は補足に書く、とも書く。svpg.com は存在しない記事にもトップを返すため、記事の本文と照合して実在を確かめた
+
+### S079 Kevin Yien の PRD テンプレート（Google ドキュメント）
+
+> List explicit areas we do not plan to address
+
+> These are as important and clarifying as the goals
+
+> Do not continue if all contributors are not aligned on the problem.
+
+- 媒体・日付: 公開の Google ドキュメント。文書内に「Last Updated: Thursday, May 21, 2020」。テキスト書き出しで取得。引用はいずれも文書内の項目の説明で、文の断片を含む
+- URL: https://docs.google.com/document/d/1mEMDcHmtQ6twzNlpvF-9maNlAcezpWDtCnyIqWkODZs/edit
+- 取得日: 2026-12-02
+- 検証区分: C（文書に所有者の表示がなく、著者の帰属は第三者の紹介による。引用が逐語であることだけを確認した。この文献の引用は 3 文）
+- ライセンス: 表示なし。短い引用に留める（3 文）
+- 備考: 著者の帰属は Lenny Rachitsky の 2020-08-04 の記事（https://www.lennysnewsletter.com/p/my-favorite-templates-issue-37。「Kevin Yien’s PRD template (PM at Square)」と紹介）による。要旨（本 skill 側）: 問題の合意を解決策より先に置き、範囲外（Non-goals）を目標と同じ重さで書く。1 人の実務家のテンプレートで、標準ではない
+
+### S080 Marty Cagan「Product Strategy Overview」（SVPG、2020 年）
+
+> Strategy is the overall approach, and the rationale for that approach.
+
+> In terms of product teams, product strategy helps us decide what problems to solve; product discovery helps us figure out the tactics that can actually solve the problems; and product delivery builds that solution so we can bring it to market.
+
+> Choices means focus.
+
+- 媒体・日付: SVPG の記事、2020-02-17
+- URL: https://www.svpg.com/product-strategy-overview/
+- 取得日: 2026-12-02
+- 検証区分: A（頁の持ち主の原稿から取得し、保存した原稿と照合した。この文献の引用は 3 文）
+- ライセンス: 全権利留保。短い引用に留める（3 文）
+- 備考: 要旨（本 skill 側）: 戦略の要素として focus・insights・action・management を挙げ、目標とロードマップはあるが戦略が無い状態を問題にする
+
+### S081 Marty Cagan「Product Vision FAQ」（SVPG、2020 年）
+
+> The product vision should describe the desired end state 2-5 years out for software companies, and 5-10 years out for device companies.
+
+> The common mistake is to describe only a year or so out, which is more likely a roadmap.
+
+> While the product strategy changes frequently (at least yearly if not quarterly, based on new data and insights), the product vision doesn’t usually change much at all.
+
+- 媒体・日付: SVPG の記事、2020-08-10
+- URL: https://www.svpg.com/product-vision-faq/
+- 取得日: 2026-12-02
+- 検証区分: A（頁の持ち主の原稿から取得し、保存した原稿と照合した。この文献の引用は 3 文）
+- ライセンス: 全権利留保。短い引用に留める（3 文）
+- 備考: 年数は出典の側の値で、本 skill の目安にしない。頁はビジョンを製品責任者の責任とするが、これは筆者の組織の見方で、本 skill は〈決める人〉を固定しない
+
+### S082 Richard Rumelt「The perils of bad strategy」（McKinsey Quarterly、2011 年）
+
+> A diagnosis: an explanation of the nature of the challenge.
+
+> A guiding policy: an overall approach chosen to cope with or overcome the obstacles identified in the diagnosis.
+
+> In the process, I have condensed my list of its key hallmarks to four points: the failure to face the challenge, mistaking goals for strategy, bad strategic objectives, and fluff.
+
+- 媒体・日付: McKinsey Quarterly、2011-06-01。書籍『Good Strategy/Bad Strategy』（2011 年）からの抜粋と頁に明記。現行の頁はタイムアウトで、Internet Archive の 2025-01-24 の写しから取得
+- URL: https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/the-perils-of-bad-strategy（写し: https://web.archive.org/web/20250124000000/https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/the-perils-of-bad-strategy）
+- 取得日: 2026-12-02
+- 検証区分: B（第三者の置き場の写し。この文献の引用は 3 文）
+- ライセンス: 写しで著作権表示を確認できず。短い引用に留める（3 文）
+- 備考: 要旨（本 skill 側）: 頁は診断・基本方針・一貫した行動の 3 つを挙げる（3 つ目は頁にあるが引用していない）。悪い戦略の特徴に、目標を戦略と取り違えることを挙げる。書籍の本文は取得していない
+
+### S083 Roman Pichler「The GO Product Roadmap」
+
+> Unlike traditional, feature-based product roadmaps, the GO Product Roadmap is goal-oriented (hence the name).
+
+> Its goals describe outcomes or benefits such as user acquisition, activation, and retention, which form the backbone of the plan.
+
+- 媒体・日付: 筆者の会社のサイトの道具の頁。日付の表示なし。「© 2026 Pichler Consulting Limited」
+- URL: https://www.romanpichler.com/tools/the-go-product-roadmap/
+- 取得日: 2026-12-02
+- 検証区分: A（自分の道具の説明。頁の持ち主の原稿から取得し、保存した原稿と照合した。この文献の引用は 2 文）
+- ライセンス: 全権利留保。短い引用に留める（2 文）。テンプレートの PDF とそのライセンスは取得・確認していない
+
+### S084 Janna Bastow「Why I Invented the Now-Next-Later Roadmap」（ProdPad のブログ）
+
+> I invented the Now-Next-Later roadmap because I believe that, rather than focusing on deadline-based delivery, product teams should stay focused on discovery.
+
+> The Now column held the work we were confident about and actively building.
+
+> Time horizons are powerful because they allow you to move forward with a broad plan, yet only make commitments to what lies directly ahead of you.
+
+- 媒体・日付: ProdPad のブログ、2022-10-18、更新 2026-06-29。「© CreateShift Limited 2026」
+- URL: https://www.prodpad.com/blog/invented-now-next-later-roadmap/
+- 取得日: 2026-12-02
+- 検証区分: A（自分の枠組みの説明。自社ツールの宣伝を含む。頁の持ち主の原稿から取得し、保存した原稿と照合した。この文献の引用は 3 文）
+- ライセンス: 全権利留保。短い引用に留める（3 文）
+
 ---
 
 ## よく引用されるが出典を確認できていないもの（U）
@@ -755,7 +962,13 @@ skill では事実・引用として使わない。番号を振らない。未�
 | 狩野モデルの図・質問票の様式・呼称の由来 | 1984 年の論文の PDF はログインを求められ、本文を取得できていない（回避していない）。抄録（S025）にない。載せない |
 | OKR・RICE・北極星指標・JTBD の有効性・精度を測った査読研究 | 検索では実務家のブログとベンダーの記事が中心で、見つからなかった。批判と擁護は、実務家の意見として扱う |
 | RICE・ICE へのほかの批判と擁護（Itamar Gilad の ICE・Confidence Meter、Goetzmann・Khan の元記事、擁護側の記事）、MoSCoW・WSJF・Opportunity Scoring | 推測した URL が 404、または取得していない。S023 は Goetzmann・Khan に依拠すると書くだけで、元の記事は未取得。載せない |
-| Teresa Torres の「output から outcome へ」の専用の記事、North Star Metric と OKR の原典 | 推測した URL が 404 で、頁を探しきれていない。専用の一次資料は取得していない |
+| Teresa Torres の「output から outcome へ」の専用の記事 | 推測した URL が 404 で、頁を探しきれていない。専用の一次資料は取得していない。北極星指標は S070（命名者とされる本人、写し）・S071、OKR は推進側の S077・Google の運用の S075・S076 で代えた。Grove・Doerr の書籍の本文は取得していない |
+| counter metric の一次の定義 | ベンダーの記事と講座しか見つからない。Julie Zhuo を起源とする説も未確認。載せない |
+| AARRR（Dave McClure、2007）の原典 | 元の頁は 403、スライドは本文を取得できなかった。載せない |
+| SMART の原典（Doran、1981） | 未取得。A の語の版の違いも未確認。載せない |
+| Lean Canvas・インセプションデッキ・DHM モデルの原典 | 未取得。載せない |
+| 実在企業の北極星指標の例 | 企業の一次の説明を取得していない。載せない |
+| 着任後 30・60・90 日の進め方、PM の役割の分担 | この skill の範囲外（PM の役割の分担・着任後の進め方）。Norton・Watkins の頁と、Eriksson の PM の 3 領域の頁（2011 年。S007 とは別の記事）は取得したが、台帳に載せていない |
 | Amazon の PR/FAQ の公式の説明 | Amazon 自身の PR/FAQ の公式の説明と AWS の頁は、404・403 で取得できなかった。Vogels の記事（S054）と元社員の頁（S055）で代えた |
 | Ken Norton・Mina Radhakrishnan・Casey Winters の発言 | S007・S036 の記事が引く孫引きで、原典に当たれていない。載せない |
 | Rodamar「There ought to be a law! Campbell versus Goodhart」（Significance、2018）、Mikulić・Prebežac（2011） | 取得を拒否された（403）。検索の要約でしか見ていない。Campbell（S041）と Goodhart の先後は、確かめていない。載せない |
@@ -766,4 +979,4 @@ skill では事実・引用として使わない。番号を振らない。未�
 | GOV.UK の必須の KPI・benefits・roadmap の頁 | 頁は取得したが、引用の照合まで進めていない。台帳に足すなら、まず読む |
 | 18F の derisking・agile の頁と旧サイト | 旧サイト（guides.18f.gov など）は名前解決できず、GitHub のソースだけから取得した。derisking・agile の頁は読んでいない |
 | Shape Up 第 6 章の著者の表示と日付、Bezos の手紙の SEC 提出版との照合 | 未実施（S053・S051） |
-| SVPG の古い記事（2006・2007・2009 年）の、筆者の最新の見解との差 | 未確認。年を明示して使う（S011・S045・S049） |
+| SVPG の古い記事（2006・2007・2009 年）の、筆者の最新の見解との差 | 未確認。年を明示して使う（S011・S045・S049・S078） |
