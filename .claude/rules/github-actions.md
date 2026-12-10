@@ -24,7 +24,7 @@ paths:
   `skill-tests` は runner 同梱の Node で `node --test` を実行するだけで、依存のインストールも
   ルートの lockfile も無い。
   `structure` と main-red-notify の `notify` は軽量の job として `runs-on: gha-light-public`（資格情報を持たない
-  軽量ランナーの public 用）にしてよい（承認済み 2026-12-10。`runs-on` の書き換えは続く PR で行い、それまでは `ubuntu-latest`）。
+  軽量ランナーの public 用）で動かしている（承認済み 2026-12-10）。
   条件は Fandhe-AI/actions の `docs/runner-policy.md` §3 を正とする。要点は、`pull_request` などで PR のコードを動かす job は可
   （`pull_request_target`・`issue_comment` で PR のコードを扱うのは不可）で、前提は PR の作成が `collaborators_only` であること。
 - 呼び出している `Fandhe-AI/actions` の reusable workflow（`lint-docs.yml` / `ai-review.yml` /
