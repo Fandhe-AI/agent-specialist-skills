@@ -17,12 +17,16 @@ paths:
 ワークフローにキャッシュ（`actions/cache`、`actions/setup-node` / `actions/setup-python` の
 `cache:` 入力など）を追加・変更・削除するときに従う。
 
-### 現状（2026-10-11 時点）
+### 現状（2026-10-11 時点。ランナーの記述は 2026-12-10 に更新）
 
 - 現在 GitHub Actions のキャッシュは使っていない（0 件・0 B）。追加する場合はこの節に従う。
-- `ci.yml` の `structure` / `skill-tests` は GitHub ホステッドの `ubuntu-latest` で動く。
+- `ci.yml` の `skill-tests` は GitHub ホステッドの `ubuntu-latest` で動く。
   `skill-tests` は runner 同梱の Node で `node --test` を実行するだけで、依存のインストールも
   ルートの lockfile も無い。
+  `structure` と main-red-notify の `notify` は軽量の job として `runs-on: gha-light-public`（資格情報を持たない
+  軽量ランナーの public 用）にしてよい（承認済み 2026-12-10。`runs-on` の書き換えは続く PR で行い、それまでは `ubuntu-latest`）。
+  条件は Fandhe-AI/actions の `docs/runner-policy.md` §3 を正とする。要点は、`pull_request` などで PR のコードを動かす job は可
+  （`pull_request_target`・`issue_comment` で PR のコードを扱うのは不可）で、前提は PR の作成が `collaborators_only` であること。
 - 呼び出している `Fandhe-AI/actions` の reusable workflow（`lint-docs.yml` / `ai-review.yml` /
   `update-external.yml`）も、確認時点（`Fandhe-AI/actions@3a41f93`）ではキャッシュを使っていない。
   `@latest` 参照のため変わり得る。
@@ -42,7 +46,11 @@ paths:
   上回るなら入れない。
 - self-hosted runner ではツールチェーンやパッケージストア・ビルド出力先がジョブをまたいで残る
   ことがあり、GitHub のキャッシュが無意味（復元時間だけかかる）な場合がある。本リポジトリの CI は
-  現在 GitHub ホステッドだが、ジョブを self-hosted へ移すときは特に確かめる。実例: mirror-ui は
+  現在 GitHub ホステッドだが（ai-review の review ジョブが使う provider 専用のランナーを除く。これとは別枠で、
+  軽量ランナーの public 用〔`gha-light-public`。資格情報を持たずキャッシュも使わない〕は、AI レビューの gate / preflight /
+  post_feedback〔wrapper の `post-feedback-runner`・`gate-runner`。承認済み 2026-12-09〕と、軽量の job〔`runs-on: gha-light-public`。
+  条件は Fandhe-AI/actions の `docs/runner-policy.md` §3。承認済み 2026-12-10〕に限って使ってよい。
+  `self-hosted` などほかのセルフホストのラベルは使わない）、ジョブを self-hosted へ移すときは特に確かめる。実例: mirror-ui は
   pnpm キャッシュの復元に 1 ジョブ平均 75 秒かけていたが `downloaded 0` で効果ゼロだったため撤去
   した。team-hub は `Swatinem/rust-cache` が `./target` を保存対象にしていたが runner の
   `CARGO_TARGET_DIR` が別の場所で registry しか保存されておらず、後処理が共有 `CARGO_HOME` の
