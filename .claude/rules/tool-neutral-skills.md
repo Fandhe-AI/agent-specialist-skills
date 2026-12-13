@@ -66,7 +66,7 @@ Hermes Agent の導入のコマンドと導入先は `README.md` の「Hermes Ag
 **未確認**
 
 - `hermes skills trust` を実行する前のプロジェクト配置が一覧に enabled で出るか（docs では未 trust なら読まれない）。
-- 会話の中で skill 本文・references を読み込んで回答するところは未確認である（「注意事項」を参照）。
+- 会話の中で skill 本文・references を読み込んで回答するところは未確認である（本規約の「注意事項」の節を参照）。
 
 ## 書き方
 
