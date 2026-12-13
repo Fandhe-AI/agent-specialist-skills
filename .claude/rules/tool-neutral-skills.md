@@ -39,7 +39,7 @@ Codex・OpenCode は姉妹リポジトリでの実機確認の引用。Hermes Ag
 
 | 項目 | Claude Code | Codex（0.164.0） | OpenCode（v2.2.7） | Hermes Agent（v1.0.3） |
 |------|-------------|------------------|--------------------|------------------------|
-| スキルの配置場所 | `.claude/skills`（`.agents/skills` は読まない） | `.agents/skills`（`.claude/skills` は読まない） | `.opencode/skills`・`.claude/skills`・`.agents/skills`（同名は `.agents` が勝つ） | （docs）`~/.hermes/skills/`・プロジェクトの `.hermes/skills/` と `.agents/skills/`・読み取り専用の `skills.external_dirs` から読み、プロジェクトのスキルはリポジトリを trust するまで読まれない。（実測）`skills.external_dirs`・プロジェクト・グローバルのどこに置いても一覧に enabled で出た |
+| スキルの配置場所 | `.claude/skills`（`.agents/skills` は読まない） | `.agents/skills`（`.claude/skills` は読まない） | `.opencode/skills`・`.claude/skills`・`.agents/skills`（同名は `.agents` が勝つ） | （docs）`~/.hermes/skills/`・プロジェクトの `.hermes/skills/` と `.agents/skills/`・読み取り専用の `skills.external_dirs` から読み、プロジェクトのスキルはリポジトリを trust するまで読まれない。（実測）`skills.external_dirs` 指定・trust 済みのプロジェクト・グローバルの各配置で一覧に enabled で出た（詳細は表の後の節）。trust 前の配置は未確認 |
 | 引数 | `$ARGUMENTS` が置換される | 置換されない。起動時のプロンプトの文字列として渡る | 置換されない。起動時のプロンプトの文字列として渡る | （docs）スキル名がスラッシュコマンドになり、続く文字列が依頼として渡る。`$ARGUMENTS` のような置換の記述は docs に無い |
 | frontmatter の未知キー | `model`・`argument-hint` 等が効く | 無視（警告なし） | 無視（警告なし） | （実測）`specialist`・`specialist-model`・`specialist-effort` を持っていても、一覧の出力にエラー・警告は出なかった。（docs）既知のキーは表の後の節に記す |
 
@@ -52,7 +52,7 @@ Hermes Agent の導入のコマンドと導入先は `README.md` の「Hermes Ag
 **実測**（日付・版・OS は表の前置きのとおり）
 
 - `skills.external_dirs` に本リポジトリの `skills/` を指定すると、`skills/` の全スキルが Source=external・enabled で一覧に出た。
-- skills CLI で Hermes Agent を導入先に指定し、designer-web をプロジェクトへ導入した（手順は README）。`.hermes/skills/designer-web` に置かれ、リポジトリを trust した後に Source=project・enabled で一覧に出た。
+- skills CLI 1.10.1 の agent ID `hermes-agent` で designer-web をプロジェクトへ導入した（手順は README）。`.hermes/skills/designer-web` に置かれ、`hermes skills trust` の実行後に Source=project・enabled で一覧に出た。実行前の Source の表示は記録していない。
 - グローバルへ導入しても、`~/.hermes/skills/<name>` に入り、local・enabled で一覧に出た（HOME を一時ディレクトリに向けて確認）。
 - `specialist` 系のキーを持つスキルでも、一覧の出力にエラー・警告は出なかった。
 
@@ -65,6 +65,7 @@ Hermes Agent の導入のコマンドと導入先は `README.md` の「Hermes Ag
 
 **未確認**
 
+- `hermes skills trust` を実行する前のプロジェクト配置が一覧に enabled で出るか（docs では未 trust なら読まれない）。
 - 会話の中で skill 本文・references を読み込んで回答するところは未確認である（「注意事項」を参照）。
 
 ## 書き方
