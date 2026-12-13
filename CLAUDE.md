@@ -172,7 +172,7 @@ skills/                               -- スキル本体（各ディレクトリ
       review-checklist.md             -- 判断の記録を返す前の点検（原稿と記録で判断できる項目と、決める人・関係者に確かめる項目、実測・調べが要る項目）
     examples/                         -- 制作例（次の四半期に取り組む候補 3 件の順を推す判断の記録・機能の要望を作らないと決める前後の記録・出す前の PRD 草案のレビュー。3 件）
 .agents/
-  skills/                             -- npx skills add で vendored した開発用 CLI・参照スキル（24 件。anthropic-claude-code, commitlint, github-docs, … ）
+  skills/                             -- npx skills add で vendored した開発用 CLI・参照スキル（27 件。anthropic-claude-code, commitlint, github-docs, … ）
 .claude/
   agents/
     research/
@@ -229,7 +229,7 @@ skills/                               -- スキル本体（各ディレクトリ
     editorial-editor                  -- ../../skills/editorial-editor への symlink（スペシャリスト skill）
     editorial-proofreader             -- ../../skills/editorial-proofreader への symlink（スペシャリスト skill）
     product-manager                   -- ../../skills/product-manager への symlink（スペシャリスト skill）
-    anthropic-claude-code…            -- ../../.agents/skills/<name> への symlink（vendored スキル 24 件）
+    anthropic-claude-code…            -- ../../.agents/skills/<name> への symlink（vendored スキル 27 件）
     create-agent/                     -- リポジトリ管理スキル（実ディレクトリ、sample/ に Agent 雛形・配布対象外）
     create-skill/                     -- リポジトリ管理スキル（実ディレクトリ、sample/ に SKILL 雛形・配布対象外）
     update-skill/                     -- リポジトリ管理スキル（実ディレクトリ、既存スキルの改訂 check / apply・配布対象外）
