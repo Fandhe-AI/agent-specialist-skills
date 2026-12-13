@@ -50,11 +50,10 @@ Codex・OpenCode は姉妹リポジトリでの実機確認の引用。Hermes Ag
 | 引数 | （docs）スキル名がスラッシュコマンドになり、続く文字列が依頼として渡る。`$ARGUMENTS` 置換の記述は無い。動作は未実測 | `$ARGUMENTS` 置換に頼れない。起動時の依頼文として受け取る（docs に引数置換の記述なし・未実測） | 同左（docs に引数置換の記述なし・未実測） |
 | frontmatter の未知キー | `specialist`・`specialist-model`・`specialist-effort` を持っていても、一覧にエラー・警告は出ない（実測）。他のキーでも同じ。既知のキーは表の後の節に記す（docs） | 未知キーでもエラーなし（実測） | 不明（`muse skills validate` で確かめられる・docs） |
 | 指示ファイル | `.hermes.md` > `AGENTS.override.md` > `AGENTS.md` > `CLAUDE.md` の順（docs） | 既定は `GEMINI.md`。`AGENTS.md` を読ませるには設定の `context.fileName` に `["AGENTS.md","GEMINI.md"]` を置く（docs） | `AGENTS.md`・`CLAUDE.md`・`.agents/AGENTS.md`・`.claude/CLAUDE.md`（docs） |
-| 既定 sandbox・確認 | 不明 | sandbox は既定で無効。ユーザー確認の固有ツールは非対話では deny される。スキルの起動時にも `activate_skill` の同意を求める（docs） | sandbox は既定で有効。`.git`・`.agents` が読み取り専用、network は proxy 経由のみ（docs） |
 
 導入のコマンドと導入先は `README.md` の「Codex・OpenCode・Hermes Agent・Gemini CLI・Muse Code で使う」節に書く。本規約は読み込み元の要点と、その根拠が実測か docs かの区別だけを持つ。
 
-上記以外（委譲・非対話時の確認・既定 sandbox の差）は、スペシャリスト skill がそれらの機構を使わないため本規約では扱わない。必要になった場合は姉妹リポジトリの規約を参照し、本リポジトリで確認した上で追記する。
+上記以外（委譲・非対話時の確認・既定 sandbox の差）は、スペシャリスト skill がそれらの機構を使わないため本規約では扱わない。必要になった場合は姉妹リポジトリの規約を参照し、本リポジトリで確認した上で追記する。参考として docs の記述だけ記す（実測ではない）: Gemini CLI は sandbox が既定で無効で、ユーザー確認は非対話で deny され、スキルの起動時にも同意を求める。Muse Code は sandbox が既定で有効で、`.git`・`.agents` が読み取り専用、network は proxy 経由のみである。
 
 ### Hermes Agent・Gemini CLI・Muse Code の実測と docs の記録
 
