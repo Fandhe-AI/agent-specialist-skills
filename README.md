@@ -19,6 +19,27 @@ npx skills add Fandhe-AI/agent-specialist-skills --all
 
 デフォルトではシンボリックリンクとして `.claude/skills/` に追加されます。`--copy` でファイルコピー、`-g` でグローバル (`~/.claude/skills/`) にインストールできます。
 
+### Hermes Agent で使う
+
+スペシャリスト skill は Hermes Agent でもそのまま読み込めます。`-a hermes-agent` を付けると、プロジェクトでは `.hermes/skills/`、`-g` を付けると `~/.hermes/skills/` に入ります。
+
+```bash
+# プロジェクトに追加（例: designer-web）
+npx skills add Fandhe-AI/agent-specialist-skills --skill designer-web -a hermes-agent
+
+# Hermes はリポジトリ内のスキルを、そのリポジトリを信頼するまで読み込まない
+hermes skills trust
+
+# 読み込まれたか確かめる（Source が project と出る）
+hermes skills list
+```
+
+導入済みのスキルは `/designer-web 相談文` のようにスキル名のスラッシュコマンドで呼べます。既に別の場所へ導入したスキルを読ませたい場合は、`~/.hermes/config.yaml` の `skills.external_dirs` にそのディレクトリを足す方法もあります（読み取り専用で読み込まれます）。
+
+`init-claude-specialist` は Claude Code の sub-agent（`.claude/agents/specialists/`）を生成するスキルのため、Hermes Agent では使いません。Hermes Agent ではスペシャリスト skill を直接呼び出してください。
+
+2026-12-14 に Hermes Agent v1.0.3・skills CLI 1.10.1 で、`-a hermes-agent` での導入と `skills.external_dirs` の両方で一覧に読み込まれることを確認しています。
+
 導入後、downstream リポジトリのルートで `init-claude-specialist` を実行すると、導入済みのスペシャリスト skill ごとに `.claude/agents/specialists/<name>.md` が生成され、委譲 rule（`.claude/rules/specialist-delegation.md`）が整備されます。
 
 ## リポジトリ構成
