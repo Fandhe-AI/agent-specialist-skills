@@ -73,6 +73,12 @@
       "skillPath": "skills/github-docs/SKILL.md",
       "computedHash": "777cbd7e2137beeb42f66f0f13c90ed97b69ffe0dcc217ab2edeb423d2294d53"
     },
+    "hermes-agent": {
+      "source": "Fandhe-AI/agent-reference-skills",
+      "sourceType": "github",
+      "skillPath": "skills/hermes-agent/SKILL.md",
+      "computedHash": "146c6c021e5d149785d64ef52c384f4baaf24c50cb6f156b40d9d5e01f0baf17"
+    },
     "implement-issue": {
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
