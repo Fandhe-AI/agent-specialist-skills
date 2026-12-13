@@ -18,7 +18,7 @@ paths:
 |------|------|------|
 | 適用対象 | `skills/` のスペシャリスト skill（`specialist: true`） | 本規約に従う |
 | 適用外（Claude Code 専用） | `skills/init-claude-specialist/` とその `sample/` | Claude Code の sub-agent（`.claude/agents/specialists/`）を生成するため本質的に Claude Code 専用。Claude Code 固有の名前を書いてよい |
-| 対象外（配布対象ではない） | `.claude/skills/` の管理スキル（create-skill・update-skill・create-agent）、`.agents/skills/` の vendored スキル | 本リポジトリの開発用で `npx skills add` で配布されないため、本規約の対象外 |
+| 対象外（配布対象ではない） | `.claude/skills/` の管理スキル（create-skill・update-skill・create-agent）、`.agents/skills/` の vendored スキル | 本リポジトリの開発用で skills CLI で配布されないため、本規約の対象外 |
 
 スペシャリスト skill は相談用の知識文書であり、ツール呼び出しの手順を持たない（`./specialist-authoring.md`）。したがって主眼は、手順の中立化ではなく **ツール固有名を本文に書かないこと** である。次を本文に書かない。
 
@@ -39,13 +39,33 @@ Codex・OpenCode は姉妹リポジトリでの実機確認の引用。Hermes Ag
 
 | 項目 | Claude Code | Codex（0.164.0） | OpenCode（v2.2.7） | Hermes Agent（v1.0.3） |
 |------|-------------|------------------|--------------------|------------------------|
-| スキルの配置場所 | `.claude/skills`（`.agents/skills` は読まない） | `.agents/skills`（`.claude/skills` は読まない） | `.opencode/skills`・`.claude/skills`・`.agents/skills`（同名は `.agents` が勝つ） | （docs）`~/.hermes/skills/`・プロジェクトの `.hermes/skills/` と `.agents/skills/`・読み取り専用の `skills.external_dirs`。プロジェクトのスキルはリポジトリごとの `hermes skills trust` が要り、未 trust なら読まれない。同名は project → local → `skills.create_dir` → external_dirs の順で解決。（実測）`skills.external_dirs` に本リポジトリの `skills/` を指定すると 21 件すべてが Source=external・enabled で一覧に出た。`npx skills add <本リポジトリ> --skill designer-web -a hermes-agent` で `./.hermes/skills/designer-web` に置かれ、`hermes skills trust` の後に Source=project・enabled で一覧に出た |
-| 引数 | `$ARGUMENTS` が置換される | 置換されない。起動時のプロンプトの文字列として渡る | 置換されない。起動時のプロンプトの文字列として渡る | （docs）スキル名がスラッシュコマンドになり、`/designer-web 相談文` のように続く文字列が依頼として渡る。`$ARGUMENTS` のような置換の記述は docs に無い |
-| frontmatter の未知キー | `model`・`argument-hint` 等が効く | 無視（警告なし） | 無視（警告なし） | （実測）`specialist`・`specialist-model`・`specialist-effort` を持っていても、一覧の出力にエラー・警告は出なかった。（docs）既知のキーは `name`・`description`・`version`・`platforms`・`tags`・`category`・条件付き表示の項目・`required_environment_variables`・`metadata.hermes` |
+| スキルの配置場所 | `.claude/skills`（`.agents/skills` は読まない） | `.agents/skills`（`.claude/skills` は読まない） | `.opencode/skills`・`.claude/skills`・`.agents/skills`（同名は `.agents` が勝つ） | （docs）`~/.hermes/skills/`・プロジェクトの `.hermes/skills/` と `.agents/skills/`・読み取り専用の `skills.external_dirs` から読み、プロジェクトのスキルはリポジトリを trust するまで読まれない。（実測）`skills.external_dirs`・プロジェクト・グローバルのどこに置いても一覧に enabled で出た |
+| 引数 | `$ARGUMENTS` が置換される | 置換されない。起動時のプロンプトの文字列として渡る | 置換されない。起動時のプロンプトの文字列として渡る | （docs）スキル名がスラッシュコマンドになり、続く文字列が依頼として渡る。`$ARGUMENTS` のような置換の記述は docs に無い |
+| frontmatter の未知キー | `model`・`argument-hint` 等が効く | 無視（警告なし） | 無視（警告なし） | （実測）`specialist`・`specialist-model`・`specialist-effort` を持っていても、一覧の出力にエラー・警告は出なかった。（docs）既知のキーは表の後の節に記す |
 
-Hermes Agent の導入手順（コマンド）は `README.md` に書く。本規約は読み込み元の要点だけを持つ。`hermes-agent` は skills CLI 1.10.1 の agent ID で、導入先はプロジェクトの `.hermes/skills/`、グローバルは `~/.hermes/skills/` である（skills CLI の docs）。グローバル（`-g`）でも、`~/.hermes/skills/<name>` に入り、`hermes skills list` に local・enabled で出た（本リポジトリでの実測。2026-12-14、HOME を一時ディレクトリに向けて確認）。
+Hermes Agent の導入のコマンドと導入先は `README.md` の「Hermes Agent で使う」節に書く。本規約は読み込み元の要点と、その根拠が実測か docs かの区別だけを持つ。
 
 上記以外（委譲・非対話時の確認・既定 sandbox の差）は、スペシャリスト skill がそれらの機構を使わないため本規約では扱わない。必要になった場合は姉妹リポジトリの規約を参照し、本リポジトリで確認した上で追記する。
+
+### Hermes Agent の実測と docs の記録
+
+**実測**（日付・版・OS は表の前置きのとおり）
+
+- `skills.external_dirs` に本リポジトリの `skills/` を指定すると、`skills/` の全スキルが Source=external・enabled で一覧に出た。
+- skills CLI で Hermes Agent を導入先に指定し、designer-web をプロジェクトへ導入した（手順は README）。`.hermes/skills/designer-web` に置かれ、リポジトリを trust した後に Source=project・enabled で一覧に出た。
+- グローバルへ導入しても、`~/.hermes/skills/<name>` に入り、local・enabled で一覧に出た（HOME を一時ディレクトリに向けて確認）。
+- `specialist` 系のキーを持つスキルでも、一覧の出力にエラー・警告は出なかった。
+
+**docs**（実測ではない）
+
+- 同名のスキルは project → local → `skills.create_dir` → external_dirs の順で解決する。
+- プロジェクトのスキルは、リポジトリごとの trust が要る。
+- スキル名のスラッシュコマンドに続く文字列が依頼として渡る（例: `/designer-web 相談文`）。
+- 既知の frontmatter のキーは `name`・`description`・`version`・`platforms`・`tags`・`category`・条件付き表示の項目・`required_environment_variables`・`metadata.hermes` である。
+
+**未確認**
+
+- 会話の中で skill 本文・references を読み込んで回答するところは未確認である（「注意事項」を参照）。
 
 ## 書き方
 
