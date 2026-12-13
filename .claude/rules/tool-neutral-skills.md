@@ -43,7 +43,7 @@ Codex・OpenCode は姉妹リポジトリでの実機確認の引用。Hermes Ag
 | 引数 | `$ARGUMENTS` が置換される | 置換されない。起動時のプロンプトの文字列として渡る | 置換されない。起動時のプロンプトの文字列として渡る | （docs）スキル名がスラッシュコマンドになり、`/designer-web 相談文` のように続く文字列が依頼として渡る。`$ARGUMENTS` のような置換の記述は docs に無い |
 | frontmatter の未知キー | `model`・`argument-hint` 等が効く | 無視（警告なし） | 無視（警告なし） | （実測）`specialist`・`specialist-model`・`specialist-effort` を持っていても、一覧の出力にエラー・警告は出なかった。（docs）既知のキーは `name`・`description`・`version`・`platforms`・`tags`・`category`・条件付き表示の項目・`required_environment_variables`・`metadata.hermes` |
 
-Hermes Agent の導入手順（コマンド）は `README.md` に書く。本規約は読み込み元の要点だけを持つ。`hermes-agent` は skills CLI 1.10.1 の agent ID で、導入先はプロジェクトの `.hermes/skills/`、グローバルは `~/.hermes/skills/` である（skills CLI の docs）。グローバル（`-g`）での導入は試していない。
+Hermes Agent の導入手順（コマンド）は `README.md` に書く。本規約は読み込み元の要点だけを持つ。`hermes-agent` は skills CLI 1.10.1 の agent ID で、導入先はプロジェクトの `.hermes/skills/`、グローバルは `~/.hermes/skills/` である（skills CLI の docs）。グローバル（`-g`）でも、`~/.hermes/skills/<name>` に入り、`hermes skills list` に local・enabled で出た（本リポジトリでの実測。2026-12-14、HOME を一時ディレクトリに向けて確認）。
 
 上記以外（委譲・非対話時の確認・既定 sandbox の差）は、スペシャリスト skill がそれらの機構を使わないため本規約では扱わない。必要になった場合は姉妹リポジトリの規約を参照し、本リポジトリで確認した上で追記する。
 
