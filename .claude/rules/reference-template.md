@@ -106,5 +106,5 @@ H2 の並びを次のとおり固定し、最後を出典の節で締める。
 |---------|------|
 | `./skill-authoring.md` | 汎用スキル著作規約。付属ファイルの書式は本規約を参照する |
 | `./specialist-authoring.md` | スペシャリスト skill 固有の著作規約・誠実性の原則 |
-| `./tool-neutral-skills.md` | 配布スキルを 4 ツールで同じ内容で使える書き方 |
+| `./tool-neutral-skills.md` | 配布スキルを 6 ツールで同じ内容で使える書き方 |
 | `./japanese-style.md` | 日本語出力スタイルガイド |

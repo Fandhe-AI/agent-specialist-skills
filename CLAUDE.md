@@ -206,7 +206,7 @@ skills/                               -- スキル本体（各ディレクトリ
     code-comment-style.md             -- コード内コメント・ドキュメンテーションコメント規約
     github-actions.md                 -- GitHub Actions のキャッシュ方針（保存は main だけ・ルートの lockfile だけをハッシュ）
     out-of-scope-tracking.md          -- 実装対象外の追跡規約（スコープ外事項を Issue で追跡し、現在の PR に混入させない）
-    tool-neutral-skills.md            -- 配布スペシャリスト skill の 4 ツール中立規約（Claude Code / Codex / OpenCode / Hermes Agent）
+    tool-neutral-skills.md            -- 配布スペシャリスト skill の 6 ツール中立規約（Claude Code / Codex / OpenCode / Hermes Agent / Gemini CLI / Muse Code）
   skills/
     init-claude-specialist            -- ../../skills/init-claude-specialist への symlink
     designer-apple                    -- ../../skills/designer-apple への symlink（スペシャリスト skill）
@@ -325,7 +325,7 @@ downstream リポジトリの CLAUDE.md に記載される）。
 | `code-comment-style.md` | 実装系スキル / 全 author Agent | コード内コメント・ドキュメンテーションコメント規約（役割・境界・文脈） |
 | `github-actions.md` | `.github/workflows/` を変更する作業 / `skills/` の lockfile を変更する作業 | GitHub Actions のキャッシュ方針（容量上限と課金の前提・効果測定・保存は main への push だけ・ルートの lockfile だけをハッシュ・PR チェックリスト・配布物の lockfile が利用側のキャッシュキーに与える影響） |
 | `out-of-scope-tracking.md` | implement-issue / implement-issue-tree / implement-review / implement-review-pr / create-pr、実装・修正・レビューを行う全 Agent | 実装対象外の追跡規約（スコープ外事項を見つけたら Issue で追跡し、現在の PR に混入させない） |
-| `tool-neutral-skills.md` | `skills/` のスペシャリスト skill（`init-claude-specialist` は適用外） | 配布スペシャリスト skill を Claude Code / Codex / OpenCode / Hermes Agent のどれで読まれても同じ内容で使える書き方（ツール固有名・置換変数・固有表記を本文に書かない） |
+| `tool-neutral-skills.md` | `skills/` のスペシャリスト skill（`init-claude-specialist` は適用外） | 配布スペシャリスト skill を Claude Code / Codex / OpenCode / Hermes Agent / Gemini CLI / Muse Code のどれで読まれても同じ内容で使える書き方（ツール固有名・置換変数・固有表記を本文に書かない） |
 
 ## Current Skills (21)
 

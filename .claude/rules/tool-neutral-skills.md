@@ -1,16 +1,16 @@
 ---
-description: 配布するスペシャリスト skill を Claude Code / Codex / OpenCode / Hermes Agent のどれで読まれても同じ内容で使える書き方にする規約
+description: 配布するスペシャリスト skill を Claude Code / Codex / OpenCode / Hermes Agent / Gemini CLI / Muse Code のどれで読まれても同じ内容で使える書き方にする規約
 paths:
   - "skills/**"
 ---
 
-# スキルの 4 ツール中立規約
+# スキルの 6 ツール中立規約
 
-配布するスペシャリスト skill（`skills/<name>/SKILL.md`）を、Claude Code・Codex・OpenCode・Hermes Agent のどれで読まれても同じ内容で使える書き方にする。ツール固有の名前・置換変数・固定表記を本文に持ち込まない。
+配布するスペシャリスト skill（`skills/<name>/SKILL.md`）を、Claude Code・Codex・OpenCode・Hermes Agent・Gemini CLI・Muse Code のどれで読まれても同じ内容で使える書き方にする。ツール固有の名前・置換変数・固定表記を本文に持ち込まない。
 
-本規約は姉妹リポジトリ（agent-cli-skills）の同名規約を、本リポジトリの実態に合わせて移植したものである。Hermes Agent の項は本リポジトリで追加した。
+本規約は姉妹リポジトリ（agent-cli-skills）の同名規約を、本リポジトリの実態に合わせて移植したものである。Hermes Agent・Gemini CLI・Muse Code の項は本リポジトリで追加した。
 
-範囲は「スキルが Hermes Agent で読める」ことまでである。Hermes Agent 用の sub-agent の生成（`init-claude-specialist` の対応）は対象外とする。
+範囲は「スキルが Hermes Agent・Gemini CLI・Muse Code で読める」ことまでである。これらのツール用の sub-agent の生成（`init-claude-specialist` の対応）やセットアップスキル（init / update 系）は作らず、対象外とする。`-a codex` で `.agents/skills` に入れれば読める（`README.md` の各ツールの節）。
 
 ## 適用範囲と例外
 
@@ -23,50 +23,65 @@ paths:
 スペシャリスト skill は相談用の知識文書であり、ツール呼び出しの手順を持たない（`./specialist-authoring.md`）。したがって主眼は、手順の中立化ではなく **ツール固有名を本文に書かないこと** である。次を本文に書かない。
 
 - 委譲ツール名・確認ツール名（`Agent ツール`・`subagent_type`・`AskUserQuestion`・`ExitPlanMode` 等）
-- Hermes Agent 固有のツール名（`skill_manage`・`skill_view`・`skills_list`・`delegate_task` 等）
-- 置換変数（`$ARGUMENTS`・`${CLAUDE_` で始まる変数）
+- Hermes Agent 固有のツール名（`skill_manage`・`skill_view`・`skills_list`・`delegate_task` 等）と、Gemini CLI 固有のツール名（`ask_user`・`activate_skill` 等）
+- 置換変数（`$ARGUMENTS`・`${CLAUDE_` で始まる変数・Hermes Agent の `${HERMES_SKILL_DIR}`）
 - Claude Code 固有の生成表記（`Co-Authored-By: Claude …`・`Generated with [Claude Code]`）
 - `.claude/agents/` の固有名（sub-agent 名）や、`.claude/rules/X.md` だけを根拠にした断定（配布先に無いことがある）
 - 主語としての「Claude が…」（他のエージェントと並べる例示の場合だけ許す。通常は「エージェント」と書くか主語を省く）
 
 ## 決定: 本文はツール固有の機構に依存させない
 
-**Why:** 下記の仕様差のうち、Codex 0.164.0 と OpenCode v2.2.7 は姉妹リポジトリで実機確認した結果である。ツール固有の名前や置換変数は、他ツールでは解釈されずそのまま文字列として渡る。Codex と OpenCode の列は姉妹リポジトリの確認結果の引用であり、本リポジトリの実測ではない。Hermes Agent（v1.0.3）の列は根拠が異なり、本リポジトリでの実測と公式 docs の要約が混在する。セルごとに「（実測）」「（docs）」を付けて区別する。
+**Why:** 下記の仕様差のうち、Codex 0.164.0 と OpenCode v2.2.7 は姉妹リポジトリで実機確認した結果である。ツール固有の名前や置換変数は、他ツールでは解釈されずそのまま文字列として渡る。Codex と OpenCode の列は姉妹リポジトリの確認結果の引用であり、本リポジトリの実測ではない。Hermes Agent（v1.0.3）・Gemini CLI（0.41.2）の列は根拠が異なり、本リポジトリでの実測と公式 docs の要約が混在する。Muse Code は未導入で docs のみである。セルごとに「（実測）」「（docs）」を付けて区別する。
 
-## 4 ツールの仕様差（要点）
+## 6 ツールの仕様差（要点）
 
-Codex・OpenCode は姉妹リポジトリでの実機確認の引用。Hermes Agent は本リポジトリでの実測（2026-12-14、Hermes Agent v1.0.3 stable、vercel-labs/skills CLI 1.10.1、macOS）と docs（実測ではない）による。
+Codex・OpenCode は姉妹リポジトリでの実機確認の引用。Hermes Agent・Gemini CLI は本リポジトリでの実測（2026-12-14、Hermes Agent v1.0.3 stable、Gemini CLI 0.41.2、codex-cli 0.170.0、vercel-labs/skills CLI 1.10.1、macOS、隔離 HOME）と docs（実測ではない）による。Muse Code は未導入で docs のみ。「不明」は実測も docs の記述も無いもの。
 
-| 項目 | Claude Code | Codex（0.164.0） | OpenCode（v2.2.7） | Hermes Agent（v1.0.3） |
-|------|-------------|------------------|--------------------|------------------------|
-| スキルの配置場所 | `.claude/skills`（`.agents/skills` は読まない） | `.agents/skills`（`.claude/skills` は読まない） | `.opencode/skills`・`.claude/skills`・`.agents/skills`（同名は `.agents` が勝つ） | （docs）`~/.hermes/skills/`・プロジェクトの `.hermes/skills/` と `.agents/skills/`・読み取り専用の `skills.external_dirs` から読み、プロジェクトのスキルはリポジトリを trust するまで読まれない。（実測）`skills.external_dirs` 指定・trust 済みのプロジェクト・グローバルの各配置で一覧に enabled で出た（詳細は表の後の節）。trust 前の配置は未確認 |
-| 引数 | `$ARGUMENTS` が置換される | 置換されない。起動時のプロンプトの文字列として渡る | 置換されない。起動時のプロンプトの文字列として渡る | （docs）スキル名がスラッシュコマンドになり、続く文字列が依頼として渡る。`$ARGUMENTS` のような置換の記述は docs に無い |
-| frontmatter の未知キー | `model`・`argument-hint` 等が効く | 無視（警告なし） | 無視（警告なし） | （実測）`specialist`・`specialist-model`・`specialist-effort` を持っていても、一覧の出力にエラー・警告は出なかった。（docs）既知のキーは表の後の節に記す |
+| 項目 | Claude Code | Codex（0.164.0） | OpenCode（v2.2.7） |
+|------|-------------|------------------|--------------------|
+| スキルの配置場所 | `.claude/skills`（`.agents/skills` は読まない） | `.agents/skills`（`.claude/skills` は読まない） | `.opencode/skills`・`.claude/skills`・`.agents/skills`（同名は `.agents` が勝つ） |
+| 引数 | `$ARGUMENTS` が置換される | 置換されない。起動時のプロンプトの文字列として渡る | 置換されない。起動時のプロンプトの文字列として渡る |
+| frontmatter の未知キー | `model`・`argument-hint` 等が効く | 無視（警告なし。codex-cli 0.170.0 でも本リポジトリで実測） | 無視（警告なし） |
+| 指示ファイル | `CLAUDE.md`（docs） | `AGENTS.md`（docs） | `AGENTS.md`（docs） |
 
-Hermes Agent の導入のコマンドと導入先は `README.md` の「Hermes Agent で使う」節に書く。本規約は読み込み元の要点と、その根拠が実測か docs かの区別だけを持つ。
+| 項目 | Hermes Agent（v1.0.3） | Gemini CLI（0.41.2 実測 / docs v0.72） | Muse Code（docs のみ） |
+|------|------------------------|----------------------------------------|------------------------|
+| スキルの配置場所 | `.agents/skills`・`.hermes/skills` のどちらでも、`hermes skills trust` の後に project・enabled で一覧に出る（実測）。trust 前は 0 件（実測）。同名が両方にあると ambiguous 判定で両方とも一覧から消え、警告も出ない（実測）。（docs）`~/.hermes/skills/` と読み取り専用の `skills.external_dirs` も読む。`skills.external_dirs` 指定・グローバル配置も enabled で出た（実測） | `.agents/skills`・`.gemini/skills` のどちらでも [Enabled]（実測）。フォルダが未 trust だと `Skipping project agents due to untrusted folder` で 0 件（実測）。同名が両方にあると「Skill conflict detected」の警告が出て `.agents` 側が勝つ（実測）。global の `-a gemini-cli` の導入先は `~/.gemini/skills`（docs） | project は `.agents/skills`、加えて repo 内の `.claude/skills`・`.codex/skills` も走査する。user は `~/.agents/skills`・`$XDG_CONFIG_HOME/muse/skills`。project のスキルは workspace を trust したときだけ読む（docs）。同名の解決順は docs に無く不明 |
+| 引数 | （docs）スキル名がスラッシュコマンドになり、続く文字列が依頼として渡る。`$ARGUMENTS` 置換の記述は無い。動作は未実測 | `$ARGUMENTS` 置換に頼れない。起動時の依頼文として受け取る（docs に引数置換の記述なし・未実測） | 同左（docs に引数置換の記述なし・未実測） |
+| frontmatter の未知キー | `specialist`・`specialist-model`・`specialist-effort` を持っていても、一覧にエラー・警告は出ない（実測）。他のキーでも同じ。既知のキーは表の後の節に記す（docs） | 未知キーでもエラーなし（実測） | 不明（`muse skills validate` で確かめられる・docs） |
+| 指示ファイル | `.hermes.md` > `AGENTS.override.md` > `AGENTS.md` > `CLAUDE.md` の順（docs） | 既定は `GEMINI.md`。`AGENTS.md` を読ませるには設定の `context.fileName` に `["AGENTS.md","GEMINI.md"]` を置く（docs） | `AGENTS.md`・`CLAUDE.md`・`.agents/AGENTS.md`・`.claude/CLAUDE.md`（docs） |
 
-上記以外（委譲・非対話時の確認・既定 sandbox の差）は、スペシャリスト skill がそれらの機構を使わないため本規約では扱わない。必要になった場合は姉妹リポジトリの規約を参照し、本リポジトリで確認した上で追記する。
+導入のコマンドと導入先は `README.md` の「Codex・OpenCode・Hermes Agent・Gemini CLI・Muse Code で使う」節に書く。本規約は読み込み元の要点と、その根拠が実測か docs かの区別だけを持つ。
 
-### Hermes Agent の実測と docs の記録
+上記以外（委譲・非対話時の確認・既定 sandbox の差）は、スペシャリスト skill がそれらの機構を使わないため本規約では扱わない。必要になった場合は姉妹リポジトリの規約を参照し、本リポジトリで確認した上で追記する。参考として docs の記述だけ記す（実測ではない）: Gemini CLI は sandbox が既定で無効で、ユーザー確認は非対話で deny され、スキルの起動時にも同意を求める。Muse Code は sandbox が既定で有効で、`.git`・`.agents` が読み取り専用、network は proxy 経由のみである。
+
+### Hermes Agent・Gemini CLI・Muse Code の実測と docs の記録
 
 **実測**（日付・版・OS は表の前置きのとおり）
 
-- `skills.external_dirs` に本リポジトリの `skills/` を指定すると、`skills/` の全スキルが Source=external・enabled で一覧に出た。
-- skills CLI 1.10.1 の agent ID `hermes-agent` で designer-web をプロジェクトへ導入した（手順は README）。`.hermes/skills/designer-web` に置かれ、`hermes skills trust` の実行後に Source=project・enabled で一覧に出た。実行前の Source の表示は記録していない。
-- グローバルへ導入しても、`~/.hermes/skills/<name>` に入り、local・enabled で一覧に出た（HOME を一時ディレクトリに向けて確認）。
-- `specialist` 系のキーを持つスキルでも、一覧の出力にエラー・警告は出なかった。
+- `npx skills add <repo> --skill <名> -a codex -y` は `.agents/skills/<名>/` に置く。`-a gemini-cli` も同じ `.agents/skills/`。`-a hermes-agent` は `.hermes/skills/<名>/` に置く。
+- Codex: `codex debug prompt-input "hi"`（認証不要）の出力の `### Available skills` に `.agents/skills` のスキルが載る。frontmatter の未知キーでもエラーなく載る。
+- Gemini CLI: `gemini skills list` で確認した。フォルダが未 trust のときは 0 件で、`~/.gemini/trustedFolders.json` に TRUST_FOLDER を置いた後に載った。
+- Hermes Agent: `hermes skills trust` の前は 0 件、後に `.agents/skills`・`.hermes/skills` のどちらでも project・enabled で載った。`skills.external_dirs` 指定・グローバル配置（HOME を一時ディレクトリに向けた確認）でも enabled で載った。`specialist` 系のキーを持つスキルでも、一覧にエラー・警告は出なかった。
+- 先行の実測（#469・#473）は `-a hermes-agent` での導入と `skills.external_dirs` だった。その後に同名重複の実測（上の表）を行い、導入方針を `-a codex` への統一に改めた。
+
+**同名重複の落とし穴**
+
+| ツール | 起きること | 避け方 |
+|--------|-----------|--------|
+| Hermes Agent | `.agents/skills` と `.hermes/skills` に同名があると、警告なしで両方とも一覧から消える（実測） | 同じリポジトリで `-a codex`・`-a gemini-cli` と `-a hermes-agent` を併用しない。Hermes にも `.agents/skills`（`-a codex`）に入れて `hermes skills trust` する |
+| Gemini CLI | `.agents/skills` と `.gemini/skills` に同名があると警告が出て `.agents` 側が勝つ（実測） | `.agents/skills` 1 か所に統一する |
+| Muse Code | `.agents/skills` のほか `.claude/skills`・`.codex/skills` も走査するため、`.claude/skills`（Claude Code 用）と `.agents/skills` の両方に同名を置くと重複し得る。解決順は docs に無い（docs） | 重複の挙動は未確認。`muse skills list` で確かめる |
 
 **docs**（実測ではない）
 
-- 同名のスキルは project → local → `skills.create_dir` → external_dirs の順で解決する。
-- プロジェクトのスキルは、リポジトリごとの trust が要る。
-- スキル名のスラッシュコマンドに続く文字列が依頼として渡る（例: `/designer-web 相談文`）。
-- 既知の frontmatter のキーは `name`・`description`・`version`・`platforms`・`tags`・`category`・条件付き表示の項目・`required_environment_variables`・`metadata.hermes` である。
+- Hermes Agent: 同名のスキルは project → local → `skills.create_dir` → external_dirs の順で解決する。プロジェクトのスキルはリポジトリごとの trust が要る。スキル名のスラッシュコマンドに続く文字列が依頼として渡る（例: `/designer-web 相談文`）。既知の frontmatter のキーは `name`・`description`・`version`・`platforms`・`tags`・`category`・条件付き表示の項目・`required_environment_variables`・`metadata.hermes` である。本文中の `${HERMES_SKILL_DIR}` は置換されるが、本規約は使わない。
+- Muse Code: skills CLI に agent ID が無く、`-a codex` で `.agents/skills` に入れる。`muse skills list|validate` で確認できる。
 
-**未確認**
+**未実測**
 
-- `hermes skills trust` を実行する前のプロジェクト配置が一覧に enabled で出るか（docs では未 trust なら読まれない）。
-- 会話の中で skill 本文・references を読み込んで回答するところは未確認である（本規約の「注意事項」の節を参照）。
+- Muse Code は未導入で、記述はすべて docs に基づく。
+- Hermes Agent・Gemini CLI・Muse Code で、会話の中でエージェントが skill 本文・references を実際に読み込んで回答するところ、引数の渡り方、確認の挙動は未確認である（本規約の「注意事項」の節を参照）。
 
 ## 書き方
 
@@ -106,7 +121,7 @@ Hermes Agent の導入のコマンドと導入先は `README.md` の「Hermes Ag
 |------|------|
 | `name` | 必須。ディレクトリ名と一致する kebab-case |
 | `description` | 必須。`./description-style.md` に従う |
-| `specialist`・`specialist-model`・`specialist-effort` | 本リポジトリ固有。Codex / OpenCode は未知キーを警告なしで無視する（姉妹リポジトリでの確認）。Hermes Agent は一覧にエラー・警告なく出た（本リポジトリでの実測。会話での動作は未確認）。いずれも残してよい。skill 本文はこれらに依存させない |
+| `specialist`・`specialist-model`・`specialist-effort` | 本リポジトリ固有。Codex / OpenCode は未知キーを警告なしで無視する（Codex は本リポジトリでも実測、OpenCode は姉妹リポジトリでの確認）。Hermes Agent・Gemini CLI は一覧にエラー・警告なく出た（本リポジトリでの実測。会話での動作は未確認）。Muse Code は未確認（`muse skills validate` で確かめる）。いずれも残してよい。skill 本文はこれらに依存させない |
 | `model`・`user-invocable`・`argument-hint` | Claude Code 用。他ツールでは無視される。内容はこれらに依存させない |
 
 書かないもの: `allowed-tools` 等に依存した内容。
@@ -130,8 +145,9 @@ Hermes Agent の導入のコマンドと導入先は `README.md` の「Hermes Ag
 - 本規約はスペシャリスト skill の書き方だけを中立にする。内容（ペルソナ・専門領域・誠実性の原則）は変えない。
 - 適用外のスキル（`init-claude-specialist`）へ本規約を機械的に広げない。
 - 姉妹リポジトリの実機確認結果を、本リポジトリで確認済みの事実として扱わない。
-- Hermes Agent で確かめたのは、スキルが一覧に出て enabled になるところまでである。会話の中でエージェントが skill 本文・references を実際に読み込んで回答するところは未確認であり、確認済みとして書かない。docs の要約（読み込み元の優先順・trust・スラッシュコマンド）も実測ではない。
-- Hermes Agent の sub-agent 生成（`init-claude-specialist` の対応）は本規約の範囲外である。
+- Hermes Agent・Gemini CLI で確かめたのは、スキルが一覧に出て enabled になるところまでである。Muse Code は未導入で何も確かめていない。会話の中でエージェントが skill 本文・references を実際に読み込んで回答するところは未確認であり、確認済みとして書かない。docs の要約（読み込み元の優先順・trust・スラッシュコマンド）も実測ではない。
+- Hermes Agent・Gemini CLI・Muse Code 用の sub-agent 生成（`init-claude-specialist` の対応）とセットアップスキルは本規約の範囲外である。
+- Hermes Agent は `-a hermes-agent` と `-a codex` を併用しない（同名重複で両方消える）。
 
 ## 関連ルール
 
