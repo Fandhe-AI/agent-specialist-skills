@@ -1,14 +1,16 @@
 ---
-description: 配布するスペシャリスト skill を Claude Code / Codex / OpenCode のどれで読まれても同じ内容で使える書き方にする規約
+description: 配布するスペシャリスト skill を Claude Code / Codex / OpenCode / Hermes Agent のどれで読まれても同じ内容で使える書き方にする規約
 paths:
   - "skills/**"
 ---
 
-# スキルの 3 ツール中立規約
+# スキルの 4 ツール中立規約
 
-配布するスペシャリスト skill（`skills/<name>/SKILL.md`）を、Claude Code・Codex・OpenCode のどれで読まれても同じ内容で使える書き方にする。ツール固有の名前・置換変数・固定表記を本文に持ち込まない。
+配布するスペシャリスト skill（`skills/<name>/SKILL.md`）を、Claude Code・Codex・OpenCode・Hermes Agent のどれで読まれても同じ内容で使える書き方にする。ツール固有の名前・置換変数・固定表記を本文に持ち込まない。
 
-本規約は姉妹リポジトリ（agent-cli-skills）の同名規約を、本リポジトリの実態に合わせて移植したものである。
+本規約は姉妹リポジトリ（agent-cli-skills）の同名規約を、本リポジトリの実態に合わせて移植したものである。Hermes Agent の項は本リポジトリで追加した。
+
+範囲は「スキルが Hermes Agent で読める」ことまでである。Hermes Agent 用の sub-agent の生成（`init-claude-specialist` の対応）は対象外とする。
 
 ## 適用範囲と例外
 
@@ -21,6 +23,7 @@ paths:
 スペシャリスト skill は相談用の知識文書であり、ツール呼び出しの手順を持たない（`./specialist-authoring.md`）。したがって主眼は、手順の中立化ではなく **ツール固有名を本文に書かないこと** である。次を本文に書かない。
 
 - 委譲ツール名・確認ツール名（`Agent ツール`・`subagent_type`・`AskUserQuestion`・`ExitPlanMode` 等）
+- Hermes Agent 固有のツール名（`skill_manage`・`skill_view`・`skills_list`・`delegate_task` 等）
 - 置換変数（`$ARGUMENTS`・`${CLAUDE_` で始まる変数）
 - Claude Code 固有の生成表記（`Co-Authored-By: Claude …`・`Generated with [Claude Code]`）
 - `.claude/agents/` の固有名（sub-agent 名）や、`.claude/rules/X.md` だけを根拠にした断定（配布先に無いことがある）
@@ -28,15 +31,19 @@ paths:
 
 ## 決定: 本文はツール固有の機構に依存させない
 
-**Why:** 下記の仕様差は姉妹リポジトリで Codex 0.164.0 と OpenCode v2.2.7 を実機確認した結果である。ツール固有の名前や置換変数は、他ツールでは解釈されずそのまま文字列として渡る。本リポジトリでは実機確認していないため、以下の表は姉妹リポジトリの確認結果の引用であり、本リポジトリの実測ではない。
+**Why:** 下記の仕様差のうち、Codex 0.164.0 と OpenCode v2.2.7 は姉妹リポジトリで実機確認した結果である。ツール固有の名前や置換変数は、他ツールでは解釈されずそのまま文字列として渡る。Codex と OpenCode の列は姉妹リポジトリの確認結果の引用であり、本リポジトリの実測ではない。Hermes Agent（v1.0.3）の列は根拠が異なり、本リポジトリでの実測と公式 docs の要約が混在する。セルごとに「（実測）」「（docs）」を付けて区別する。
 
-## 3 ツールの仕様差（要点・姉妹リポジトリでの実機確認）
+## 4 ツールの仕様差（要点）
 
-| 項目 | Claude Code | Codex（0.164.0） | OpenCode（v2.2.7） |
-|------|-------------|------------------|--------------------|
-| スキルの配置場所 | `.claude/skills`（`.agents/skills` は読まない） | `.agents/skills`（`.claude/skills` は読まない） | `.opencode/skills`・`.claude/skills`・`.agents/skills`（同名は `.agents` が勝つ） |
-| 引数 | `$ARGUMENTS` が置換される | 置換されない。起動時のプロンプトの文字列として渡る | 置換されない。起動時のプロンプトの文字列として渡る |
-| frontmatter の未知キー | `model`・`argument-hint` 等が効く | 無視（警告なし） | 無視（警告なし） |
+Codex・OpenCode は姉妹リポジトリでの実機確認の引用。Hermes Agent は本リポジトリでの実測（2026-12-14、Hermes Agent v1.0.3 stable、vercel-labs/skills CLI 1.10.1、macOS）と docs（実測ではない）による。
+
+| 項目 | Claude Code | Codex（0.164.0） | OpenCode（v2.2.7） | Hermes Agent（v1.0.3） |
+|------|-------------|------------------|--------------------|------------------------|
+| スキルの配置場所 | `.claude/skills`（`.agents/skills` は読まない） | `.agents/skills`（`.claude/skills` は読まない） | `.opencode/skills`・`.claude/skills`・`.agents/skills`（同名は `.agents` が勝つ） | （docs）`~/.hermes/skills/`・プロジェクトの `.hermes/skills/` と `.agents/skills/`・読み取り専用の `skills.external_dirs`。プロジェクトのスキルはリポジトリごとの `hermes skills trust` が要り、未 trust なら読まれない。同名は project → local → `skills.create_dir` → external_dirs の順で解決。（実測）`skills.external_dirs` に本リポジトリの `skills/` を指定すると 21 件すべてが Source=external・enabled で一覧に出た。`npx skills add <本リポジトリ> --skill designer-web -a hermes-agent` で `./.hermes/skills/designer-web` に置かれ、`hermes skills trust` の後に Source=project・enabled で一覧に出た |
+| 引数 | `$ARGUMENTS` が置換される | 置換されない。起動時のプロンプトの文字列として渡る | 置換されない。起動時のプロンプトの文字列として渡る | （docs）スキル名がスラッシュコマンドになり、`/designer-web 相談文` のように続く文字列が依頼として渡る。`$ARGUMENTS` のような置換の記述は docs に無い |
+| frontmatter の未知キー | `model`・`argument-hint` 等が効く | 無視（警告なし） | 無視（警告なし） | （実測）`specialist`・`specialist-model`・`specialist-effort` を持っていても、一覧の出力にエラー・警告は出なかった。（docs）既知のキーは `name`・`description`・`version`・`platforms`・`tags`・`category`・条件付き表示の項目・`required_environment_variables`・`metadata.hermes` |
+
+Hermes Agent の導入手順（コマンド）は `README.md` に書く。本規約は読み込み元の要点だけを持つ。`hermes-agent` は skills CLI 1.10.1 の agent ID で、導入先はプロジェクトの `.hermes/skills/`、グローバルは `~/.hermes/skills/` である（skills CLI の docs）。グローバル（`-g`）でも、`~/.hermes/skills/<name>` に入り、`hermes skills list` に local・enabled で出た（本リポジトリでの実測。2026-12-14、HOME を一時ディレクトリに向けて確認）。
 
 上記以外（委譲・非対話時の確認・既定 sandbox の差）は、スペシャリスト skill がそれらの機構を使わないため本規約では扱わない。必要になった場合は姉妹リポジトリの規約を参照し、本リポジトリで確認した上で追記する。
 
@@ -78,7 +85,7 @@ paths:
 |------|------|
 | `name` | 必須。ディレクトリ名と一致する kebab-case |
 | `description` | 必須。`./description-style.md` に従う |
-| `specialist`・`specialist-model`・`specialist-effort` | 本リポジトリ固有。Codex / OpenCode は未知キーを警告なしで無視する（姉妹リポジトリでの確認）ので残してよい。skill 本文はこれらに依存させない |
+| `specialist`・`specialist-model`・`specialist-effort` | 本リポジトリ固有。Codex / OpenCode は未知キーを警告なしで無視する（姉妹リポジトリでの確認）。Hermes Agent は一覧にエラー・警告なく出た（本リポジトリでの実測。会話での動作は未確認）。いずれも残してよい。skill 本文はこれらに依存させない |
 | `model`・`user-invocable`・`argument-hint` | Claude Code 用。他ツールでは無視される。内容はこれらに依存させない |
 
 書かないもの: `allowed-tools` 等に依存した内容。
@@ -102,6 +109,8 @@ paths:
 - 本規約はスペシャリスト skill の書き方だけを中立にする。内容（ペルソナ・専門領域・誠実性の原則）は変えない。
 - 適用外のスキル（`init-claude-specialist`）へ本規約を機械的に広げない。
 - 姉妹リポジトリの実機確認結果を、本リポジトリで確認済みの事実として扱わない。
+- Hermes Agent で確かめたのは、スキルが一覧に出て enabled になるところまでである。会話の中でエージェントが skill 本文・references を実際に読み込んで回答するところは未確認であり、確認済みとして書かない。docs の要約（読み込み元の優先順・trust・スラッシュコマンド）も実測ではない。
+- Hermes Agent の sub-agent 生成（`init-claude-specialist` の対応）は本規約の範囲外である。
 
 ## 関連ルール
 

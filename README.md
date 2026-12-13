@@ -21,6 +21,27 @@ npx skills add Fandhe-AI/agent-specialist-skills --all
 
 導入後、downstream リポジトリのルートで `init-claude-specialist` を実行すると、導入済みのスペシャリスト skill ごとに `.claude/agents/specialists/<name>.md` が生成され、委譲 rule（`.claude/rules/specialist-delegation.md`）が整備されます。
 
+### Hermes Agent で使う
+
+スペシャリスト skill は Hermes Agent でもそのまま読み込めます。`-a hermes-agent` を付けると、プロジェクトでは `.hermes/skills/`、`-g` を付けると `~/.hermes/skills/` に入ります。
+
+```bash
+# プロジェクトに追加（例: designer-web）
+npx skills add Fandhe-AI/agent-specialist-skills --skill designer-web -a hermes-agent
+
+# Hermes はリポジトリ内のスキルを、そのリポジトリを信頼するまで読み込まない
+hermes skills trust
+
+# 読み込まれたか確かめる（Source が project と出る）
+hermes skills list
+```
+
+Hermes の docs によれば、導入済みのスキルは `/designer-web 相談文` のようにスキル名のスラッシュコマンドで呼べます（会話の中での動作は未確認です）。既に別の場所へ導入したスキルを読ませたい場合は、`~/.hermes/config.yaml` の `skills.external_dirs` にそのディレクトリを足す方法もあります（読み取り専用で読み込まれます）。
+
+`init-claude-specialist` は Claude Code の sub-agent（`.claude/agents/specialists/`）を生成するスキルのため、Hermes Agent では使いません。Hermes Agent ではスペシャリスト skill を直接呼び出してください。
+
+2026-12-14 に Hermes Agent v1.0.3・skills CLI 1.10.1 で、`-a hermes-agent` での導入（プロジェクト・`-g` の両方）と `skills.external_dirs` のいずれでも、`hermes skills list` に読み込まれることを確認しています。
+
 ## リポジトリ構成
 
 Claude Code の Claude Skills として使用するスキルは、原則として `skills/` 配下に実体があり、`.claude/skills/` からシンボリックリンクで参照されます。加えて本リポジトリでは開発用に、姉妹リポジトリの CLI ワークフロースキル（create-commit / create-pr 等）や参照スキル（github-docs / anthropic-claude-code 等）を `npx skills add` で `.agents/skills/` に vendor し、`.claude/skills/` からシンボリックリンクしています（台帳は `skills-lock.json`）。これらは本リポジトリの配布対象ではありません。加えて `.claude/skills/` には本リポジトリ専用の管理スキル（create-skill / update-skill / create-agent）を実ディレクトリとして置いており、これも配布対象ではありません。vercel-labs/skills CLI は `skills/` に加えて `.claude/skills/` なども走査します。vendored スキルは、symlink を辿らないことと `skills-lock.json` による除外により、`--list` にも `--all` にも出ません。管理スキル 3 件は frontmatter の `metadata.internal: "true"` により、既定の一覧と `--all` から外しています（名指しの `--skill` か `INSTALL_INTERNAL_SKILLS=1` では表示されます）。結果として、`--list` に出るのは `skills/` 配下のスキルだけになります（2026-11-15 確認、skills CLI 1.8.1）。開発用スキルを使いたい場合は、配布元の Fandhe-AI/agent-cli-skills / agent-reference-skills から導入してください。Agents・Rules・その他ディレクトリツリーの詳細は [CLAUDE.md](./CLAUDE.md) を参照してください（構成ツリーの正は CLAUDE.md に一本化し、本 README には置きません）。
