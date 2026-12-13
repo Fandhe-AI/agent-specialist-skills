@@ -21,26 +21,29 @@ npx skills add Fandhe-AI/agent-specialist-skills --all
 
 導入後、downstream リポジトリのルートで `init-claude-specialist` を実行すると、導入済みのスペシャリスト skill ごとに `.claude/agents/specialists/<name>.md` が生成され、委譲 rule（`.claude/rules/specialist-delegation.md`）が整備されます。
 
-### Hermes Agent で使う
+### Codex・OpenCode・Hermes Agent・Gemini CLI・Muse Code で使う
 
-スペシャリスト skill は Hermes Agent でもそのまま読み込めます。`-a hermes-agent` を付けると、プロジェクトでは `.hermes/skills/`、`-g` を付けると `~/.hermes/skills/` に入ります。
+スペシャリスト skill は、Claude Code に加えて 5 ツール（Codex・OpenCode・Hermes Agent・Gemini CLI・Muse Code）でもそのまま読み込めます（規約は [tool-neutral-skills.md](./.claude/rules/tool-neutral-skills.md)）。`-a codex` を付けて `.agents/skills/` に入れれば、5 ツールとも同じ場所から読みます。
 
 ```bash
-# プロジェクトに追加（例: designer-web）
-npx skills add Fandhe-AI/agent-specialist-skills --skill designer-web -a hermes-agent
-
-# Hermes はリポジトリ内のスキルを、そのリポジトリを信頼するまで読み込まない
-hermes skills trust
-
-# 読み込まれたか確かめる（Source が project と出る）
-hermes skills list
+# 1 回で Codex・OpenCode・Hermes Agent・Gemini CLI・Muse Code に入れる（project の .agents/skills）
+npx skills add Fandhe-AI/agent-specialist-skills --skill designer-web -a codex -y
 ```
 
-Hermes の docs によれば、導入済みのスキルは `/designer-web 相談文` のようにスキル名のスラッシュコマンドで呼べます（会話の中での動作は未確認です）。既に別の場所へ導入したスキルを読ませたい場合は、`~/.hermes/config.yaml` の `skills.external_dirs` にそのディレクトリを足す方法もあります（読み取り専用で読み込まれます）。
+| ツール | 導入後に必要なこと | 根拠 |
+|--------|--------------------|------|
+| Codex | 追加の操作は要りません。`.agents/skills` の一覧に載ります | 姉妹リポジトリの確認と、codex-cli 0.170.0 での一覧の確認 |
+| OpenCode | 追加の操作は要りません。`.agents/skills` も読みます | 姉妹リポジトリでの確認（本リポジトリでは未実測） |
+| Gemini CLI | フォルダを trust します（未 trust だと project のスキルは 0 件）。`gemini skills list` で確認します | trust と一覧は実測（0.41.2） |
+| Hermes Agent | `hermes skills trust` を実行します（実行前は 0 件）。`hermes skills list` で確認します。`-a hermes-agent`（`.hermes/skills`）と併用しないでください。同名が両方にあると、警告なしで両方とも一覧から消えます | 実測（v1.0.3） |
+| Muse Code | workspace を trust したときだけ project のスキルが読まれます。skills CLI に agent ID が無いので `-a codex` で入れます。`.claude/skills` も走査するため、同名を両方に置くと重複し得ます。`muse skills list` で確認します | docs のみ（未導入・未実測） |
 
-`init-claude-specialist` は Claude Code の sub-agent（`.claude/agents/specialists/`）を生成するスキルのため、Hermes Agent では使いません。Hermes Agent ではスペシャリスト skill を直接呼び出してください。
+- global に入れるとき、`-a codex -g` の `~/.agents/skills` は Codex・Gemini CLI・Muse Code が読みます（出典は skills CLI と各ツールの docs で、実測ではありません）。Hermes Agent は `-a hermes-agent -g`（`~/.hermes/skills`）で入れます。
+- 起動は、Hermes の docs によればスキル名のスラッシュコマンド（`/designer-web 相談文`）で呼べます。引数は `$ARGUMENTS` 置換に頼れないため、相談文を依頼として渡します（いずれも会話の中での動作は未確認です）。
+- Hermes Agent は `skills.external_dirs`（`~/.hermes/config.yaml`）にディレクトリを足す方法でも読み込めます（読み取り専用）。2026-12-14 に Hermes Agent v1.0.3・skills CLI 1.10.1 で、`-a hermes-agent` の導入（プロジェクト・`-g`）と `skills.external_dirs` が一覧に出ることを確認しています。同日の同名重複の実測で、導入は `-a codex` に統一する方針に改めました。
+- Gemini CLI で `AGENTS.md` を読ませるには、設定の `context.fileName` に `["AGENTS.md","GEMINI.md"]` を置きます（docs）。
 
-2026-12-14 に Hermes Agent v1.0.3・skills CLI 1.10.1 で、`-a hermes-agent` での導入（プロジェクト・`-g` の両方）と `skills.external_dirs` のいずれでも、`hermes skills list` に読み込まれることを確認しています。
+`init-claude-specialist` は Claude Code の sub-agent（`.claude/agents/specialists/`）を生成するスキルのため、他の 5 ツールでは使いません。Codex・OpenCode・Hermes Agent・Gemini CLI・Muse Code ではスペシャリスト skill を直接呼び出してください。
 
 ## リポジトリ構成
 
