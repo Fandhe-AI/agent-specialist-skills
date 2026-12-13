@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# trim-verify.sh <TARGET> [BASE]: 整理の差分がコメントだけであることを検証する（読み取り専用）。
-# - TARGET: リポジトリルート相対のパス。BASE: 作業前のコミット（既定 HEAD。形式と存在を確かめる）
+# trim-verify.sh <TARGET>... [--base BASE] / <TARGET> [BASE]: 整理の差分がコメントだけであることを検証する（読み取り専用）。
+# - TARGET: リポジトリルート相対のパス（複数可）。BASE: 作業前のコミット（既定 HEAD。形式と存在を確かめる）
+# - 引数: --base があれば位置引数はすべて TARGET。無ければ 1 個は TARGET、2 個は旧形式の `TARGET BASE`、3 個以上は誤り
 # - 見ること: TARGET 外・未追跡・追加削除改名がないこと、コメントと空行を除いたコードが BASE と一致すること、
 #   変更ファイルの構文（py・sh・bash・js・mjs・cjs・rb・php）、削除行のディレクティブ・doctest・保護語
 # - 要目視に数えるもの: ソース以外の変更・構文検査の未実行・全行コメントのファイル・複数行文字列の疑い・削除行のセキュリティ語
 #   （行は `ファイル:行: 検出語` で列挙し、本文は出さない）・Ruby の % リテラル・
-#   .jsx/.tsx で JSX らしい行があるファイルの // 行の変更・C 系の行末 \ の // 行
+#   .jsx/.tsx で JSX らしい行があるファイルの // 行の変更・C 系の行末 \ の // 行・
+#   __doc__・typer・click・clap の印があるファイルの doc の変更
 # - 終了コード: 0 OK / 1 NG / 2 使い方の誤り・検査失敗 / 3 NG なし・要目視あり（OK とは言わない）。優先は 2 > 1 > 3 > 0
 # 限界: 照合は行頭記法による近似で、構文解析ではない。OK でも全差分を目視する。保証しないこと: references/trim-mode.md の一覧
 set -u
@@ -15,10 +17,22 @@ AWK="${HERE}/comment-scan.awk"
 # shellcheck source=trim-lib.sh
 source "${HERE}/trim-lib.sh" || { echo "エラー: trim-lib.sh を読めない" >&2; exit 2; }
 
-{ [ "$#" -eq 1 ] || [ "$#" -eq 2 ]; } || { echo "使い方: trim-verify.sh <TARGET> [BASE]" >&2; exit 2; }
-TARGET="$1"; BASE="HEAD"
-[ "$#" -eq 2 ] && BASE="$2"
-trim_validate_target "${TARGET}" || exit 2
+USAGE="使い方: trim-verify.sh <TARGET>... [--base BASE]（旧形式: <TARGET> [BASE]）"
+TARGETS=(); nt=0; BASE="HEAD"; have_base=0
+while [ "$#" -gt 0 ]; do
+  if [ "$1" = "--base" ]; then
+    { [ "${have_base}" -eq 0 ] && [ "$#" -ge 2 ]; } || { echo "${USAGE}" >&2; exit 2; }
+    BASE="$2"; have_base=1; shift 2
+  else
+    TARGETS[nt]="$1"; nt=$((nt + 1)); shift
+  fi
+done
+if [ "${have_base}" -eq 0 ]; then
+  [ "${nt}" -le 2 ] || { echo "${USAGE}。TARGET を複数渡すときは --base を付ける" >&2; exit 2; }
+  if [ "${nt}" -eq 2 ]; then BASE="${TARGETS[1]}"; TARGETS=("${TARGETS[0]}"); nt=1; fi
+fi
+[ "${nt}" -ge 1 ] || { echo "${USAGE}" >&2; exit 2; }
+for t in "${TARGETS[@]}"; do trim_validate_target "${t}" || exit 2; done
 trim_validate_base "${BASE}" || exit 2
 [ -r "${AWK}" ] || { echo "エラー: ${AWK} が読めない" >&2; exit 2; }
 trim_awk_selftest "${AWK}" || { echo "エラー: 補助 awk の自己テストに失敗。停止する" >&2; exit 2; }
@@ -52,7 +66,7 @@ change_list() {
   done < "${tmp}/un.raw"
 }
 change_list "${tmp}/all" 0 || { echo "検査失敗: git diff か git ls-files が異常終了" >&2; exit 2; }
-change_list "${tmp}/in" 1 "${TARGET}" || { echo "検査失敗: git diff か git ls-files（TARGET 内）が異常終了" >&2; exit 2; }
+change_list "${tmp}/in" 1 "${TARGETS[@]}" || { echo "検査失敗: git diff か git ls-files（TARGET 内）が異常終了" >&2; exit 2; }
 LC_ALL=C sort "${tmp}/all" > "${tmp}/all.s" && LC_ALL=C sort "${tmp}/in" > "${tmp}/in.s" \
   && LC_ALL=C comm -23 "${tmp}/all.s" "${tmp}/in.s" > "${tmp}/out" || { echo "検査失敗: 状態の比較が異常終了" >&2; exit 2; }
 while IFS="$(printf '\t')" read -r xy p; do note_ng "TARGET 外か除外対象の変更・未追跡: ${p}"; done < "${tmp}/out"
@@ -89,16 +103,24 @@ syntax() {
 }
 # 要目視にする疑い（awk が追わないもの）。0 疑いあり（理由は hint_why）/ 1 なし / 2 以上 検査失敗
 # 全言語で awk の hint（引用符の内側で終わる行・追えないヒアドキュメント・Ruby の % リテラル・C 系の行末 \ の //）を見て、
-# 言語別の文法のパターンも足す。
+# 言語別の文法のパターンも足す。hint の 1:行,… は BASE の物理行で、読めない形は行番号なしの文面にする（要目視なのは同じ）。
 hint_why=""
 multiline_hint() {
-  local h r
+  local h r l at="" re='^1:([0-9]+(,[0-9]+)*)(;([0-9]+))?$'
   hint_why=""
   h="$(LC_ALL=C awk -v mode=hint -v name="x.$1" -f "${AWK}" "$2")" || return 2
   case "${h}" in *pct*) hint_why="${hint_why}Ruby の % リテラルの疑い（行をまたぐ文字列。中のコメント風の行の変更を差分で確かめる）。" ;; esac
   case "${h}" in *bs*) hint_why="${hint_why}行末が \\ の // コメントの疑い（次の行を巻き込む。消すと次の行が有効になる）。" ;; esac
   case "${h}" in
-    1*|*$'\n'1*) hint_why="${hint_why}複数行文字列・ヒアドキュメントの疑い。コメント風の行の変更を差分で確かめる。" ;;
+    1*|*$'\n'1*)
+      while IFS= read -r l; do
+        if [[ "${l}" =~ ${re} ]]; then
+          at="（BASE の行: ${BASH_REMATCH[1]}"
+          [ -z "${BASH_REMATCH[4]:-}" ] || at="${at} ほか ${BASH_REMATCH[4]} 行"
+          at="${at}）"
+        fi
+      done <<< "${h}"
+      hint_why="${hint_why}複数行文字列・ヒアドキュメントの疑い${at}。コメント風の行の変更を差分で確かめる。" ;;
   esac
   [ -z "${hint_why}" ] || return 0
   r=0
@@ -142,6 +164,11 @@ for f in "${mods[@]}"; do
     note_rev "${f}（構文検査が変更前でも失敗。検査不能）"; continue
   elif [ "${rn}" -eq 9 ]; then note_rev "${f}（構文検査を未実行。検査器が無い）"; continue
   fi
+  LC_ALL=C awk -v mode=rtdoc -v name="${f}" -f "${AWK}" "${base}" > "${tmp}/rb" || { note_fail "awk（rtdoc）が失敗: ${f}"; continue; }
+  LC_ALL=C awk -v mode=rtdoc -v name="${f}" -f "${AWK}" -- "${wf}" > "${tmp}/rn" || { note_fail "awk（rtdoc）が失敗: ${f}"; continue; }
+  cmp -s "${tmp}/rb" "${tmp}/rn"; rc=$?
+  if [ "${rc}" -gt 1 ]; then note_fail "cmp が失敗（rtdoc）: ${f}"; continue; fi
+  if [ "${rc}" -eq 1 ]; then note_rev "${f}（実行時に読まれる doc の変更。__doc__・typer・click・clap の印があるファイル。help・usage の出力が変わらないか確かめる）"; continue; fi
   multiline_hint "${ext}" "${base}"; rc=$?
   if [ "${rc}" -eq 0 ]; then note_rev "${f}（${hint_why}）"; continue
   elif [ "${rc}" -gt 1 ]; then note_fail "grep か awk が失敗: ${f}"; continue

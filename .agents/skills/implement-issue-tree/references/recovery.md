@@ -30,7 +30,7 @@ cat _/issue-trees/42.json
 
 **対象外ラベル待ちの `blocked`**（`args.skipLabels`。Issue #720）: ラベルが付いた open ノードは Plan / Implement を起動せず `blocked`（halt 非カウント。note は「対象外ラベル（<label>）のため未着手（close するかラベルを外して再実行すると着手する）」）で記録され、それを `dependsOn` に持つ後続・子の完了を待つ親も連鎖して `blocked` になる。ラベルは状態ファイルに保存せず毎ランの Tree フェーズで取得し直すため、**そのイシューを close するか、ラベルを外してから同じ `args` で再実行する**と、close は「すでに closed」として前提が満たされ、ラベルを外したイシューは通常どおり着手される。ラベルの一覧を取得できなかった場合（gh の認証・レート制限等）は、どのノードに付いているか分からないため、ノードごとの処理の前にランを停止する（fail-closed。Issue #1021。以前は全 open ノードを 1 件ずつ blocked にするために数百のエージェントを動かしていた）。原因が API 上限と確認できれば復帰まで待って取り直し（依存宣言の抽出と同じ規則）、待てない・なお取れないときは返却の `stoppedBeforeStart: true`・`reason: 'skip-labels-unavailable'`・`retry`（`resetAt`・`waitSeconds`）で止めた理由と再実行できる時刻を示す。状態ファイルへは何も書かないので、一過性要因を解消（`resetAt` の後）して同じ `args` で再実行する。ラン中に対象外ノードが外部で close された場合は、ラン中の前提完了プローブが検知して後続を再判定する。
 
-`monitoring` 中断、および `pr` 保存済みの `blocked` からの再開では、保存された `pr`（PR 番号）・`branch`・`fixCount`（修正済み回数）・`baseMergeCount`（base 取り込み済み回数）を引き継いで monitor ループから再開する。`fixCount` の上限（6 回）・`baseMergeCount` の上限（`args.maxBaseMerges`。既定 3）は、いずれも引き継いだ値に基づいて判定される（独立した 2 つの予算軸）。opt-in テスト宣言があるイシューでは `optinFixState`（`{ attempted: boolean, runs: [...], headSha }`。post-push fix が `pushed: true` を報告したラウンドごとに更新）も引き継ぎ、`restoreOptinFixState` がマージ前ゲート（`combineOptinRecordGate`）の判定材料 `lastFixOptin`（`{ runs, headSha }`）の初期値として復元する。`attempted: true` なのに `runs` を復元できない場合は宣言コマンド全件を `not-run` とみなし fail-closed で不合格にする。`headSha` が現在の HEAD の headRefOid と一致する場合のみ `runs` の非 pass がマージ前ゲートを不合格にする（PR 本文のマーカー自体が HEAD sha に束縛されているため、これは多層防御であり主防御ではない）。
+`monitoring` 中断、および `pr` 保存済みの `blocked` からの再開では、保存された `pr`（PR 番号）・`branch`・`fixCount`（修正済み回数）・`baseMergeCount`（base 取り込み済み回数）を引き継いで monitor ループから再開する。`fixCount` の上限（`args.maxFixes`。既定 6 回）・`baseMergeCount` の上限（`args.maxBaseMerges`。既定 3）は、いずれも引き継いだ値に基づいて判定される（独立した 2 つの予算軸）。opt-in テスト宣言があるイシューでは `optinFixState`（`{ attempted: boolean, runs: [...], headSha }`。post-push fix が `pushed: true` を報告したラウンドごとに更新）も引き継ぎ、`restoreOptinFixState` がマージ前ゲート（`combineOptinRecordGate`）の判定材料 `lastFixOptin`（`{ runs, headSha }`）の初期値として復元する。`attempted: true` なのに `runs` を復元できない場合は宣言コマンド全件を `not-run` とみなし fail-closed で不合格にする。`headSha` が現在の HEAD の headRefOid と一致する場合のみ `runs` の非 pass がマージ前ゲートを不合格にする（PR 本文のマーカー自体が HEAD sha に束縛されているため、これは多層防御であり主防御ではない）。
 
 `planning` / `implementing` / `reviewing` からの再開では、まず Recover phase が残骸 worktree / branch の有無を確認する。**残骸がある場合**は Recover が「途中作業を継続できるか」を判断し、continue なら既存 branch を checkout して Implement で継続、discard なら worktree と branch を掃除して Plan から新規実行する。**残骸がない場合**は通常の Plan → Implement から再実行する。いずれの経路でも push 前 review フローのため PR 未作成の状態で中断している。impl 手順 0b-a が既存 open PR のブランチを検出して続きから作業し、その PR 番号は PR Create フェーズが `--head <branch>` の再検出で引き継ぐ（重複 PR も `gh pr create` の失敗も起こさない）。「push 成功・PR 作成失敗」のケース（状態 `failed`・`branch` 保存済み）は `branch` が残骸として Recover phase を起動するため impl 手順 0b には到達しない。continue の回復 Implement は手順 2 で既存 branch を checkout した後、`git fetch origin <branch>:refs/remotes/origin/<branch>` → `git merge --ff-only refs/remotes/origin/<branch>` でローカルをリモート tip へ追従させ、push 済みの base 取り込みコミット（PR Create が detached HEAD から push しローカル ref を更新しないもの）を保持したまま回復する。ff 不能（分岐）なら `git merge --no-edit refs/remotes/origin/<branch>` でリモート tip を取り込み、force なしの通常 push で反映できる形に戻す。push 済みコミットは rebase・amend・reset・squash で書き換えない。それでも次の PR 作成が diverged で止まると、ローカルとリモートの sha を note に残して `blocked`（halt を数えない）になる。この状態は次ランでも Recover → continue に入る。人が止めるときは、どちらを正とするか確かめ、リモートを正とするならローカルの `refs/heads/<branch>` をリモートへ合わせてから再実行する（強制 push は人の判断でのみ行う）。
 
@@ -50,7 +50,7 @@ StructuredOutput を返さず終了した（呼び出し先が `null` / `undefin
 対象は「PR が既に存在する Merge ループ内」に限る。**Plan / Implement / Review / Recover /
 PR Create（PR 作成前。`pr: 0`）の失敗分類には一切触れない**。これらは `failed`
 （halt カウント対象）のままであり、システミックなモデル障害は依然として「3 イシュー連続失敗で
-新規着手停止」に到達する（halt 防御はこの fail-safe の影響を受けない）。monitor に限り、null・例外のとき 1 回だけ即時再試行する（Issue #531）。monitor は `gh run rerun --failed` や `@cursor review` 投稿といった副作用を実行し得るため、再試行は書き込みを禁止する観測専用の指示を付けた同一プロンプトで行い、flaky 再実行 1 回・催促 1 回の上限を超えないようにする（副作用が必要なら `blocked` / `quality` で返す）。書き込みを伴う fix は 1 回目が push 済みの可能性があり、再実行すると pushed:false の no-op でホストが push と thread resolve を把握できなくなるため再試行せず従来どおり `blocked` へ倒す。再試行後も失敗した場合の `blocked` と、それ以外の経路では
+新規着手停止」に到達する（halt 防御はこの fail-safe の影響を受けない）。monitor に限り、null・例外のとき 1 回だけ即時再試行する（Issue #531）。monitor は `gh run rerun --failed` や `gh pr comment` 投稿といった副作用を実行し得るため、再試行は書き込みを禁止する観測専用の指示を付けた同一プロンプトで行い、flaky 再実行 1 回の上限を超えないようにする（副作用が必要なら `blocked` / `quality` で返す）。書き込みを伴う fix は 1 回目が push 済みの可能性があり、再実行すると pushed:false の no-op でホストが push と thread resolve を把握できなくなるため再試行せず従来どおり `blocked` へ倒す。再試行後も失敗した場合の `blocked` と、それ以外の経路では
 このランの中で自動リトライを一切行わない（`monitorsLeft` の消費は起こるが、ただちに終端する）。効果は「次回実行が
 Recover→再実装ではなく monitoring 再開に入れるようになる」ことだけであり、実行者（人間）の
 トリガーなしに勝手に再試行され続けるものではない。
@@ -129,7 +129,7 @@ state 系呼び出しは共通ヘルパー `runStateAgent` を経由する。hai
   要求したキーの項目だけを受理し、取得分も同じハッシュ照合を通す。2 巡後も採用できない
   キーは従来どおり `state-unverified` で止め、ログに残存キーを出す
 - 照合自体が成立しない（`state:load-verify` が haiku / sonnet とも不成立、既存のはずのファイルを
-  検証側が見つけられない、またはキー一覧の sha256 が一致しない）場合はランを停止する（新規着手 0 件）。そのまま再実行し、
+  検証側が見つけられない、またはキー一覧の sha256 が一致しない）場合はランを停止する（着手 0 件）。そのまま再実行し、
   解消しなければ状態ファイルを退避して内容を確認する。ファイルが無く新規作成した場合だけは
   状態なしで続行する
 - 照合が成立し、読込側・検証側のキー集合の和のうち採用できなかった issue（不一致・検証側の
@@ -342,6 +342,18 @@ jq '{hw: .perWorktreeByteReserveHighWater, v: .perWorktreeByteReserveHighWaterVe
 
 **0b-b（リモートブランチ再利用）**: open PR が見つからない場合、`git ls-remote --heads origin` でイシュー番号を含むリモートブランチ（命名規約 `<type>/<N>-<short-name>`）が残っていないか確認する。「push 成功・PR 作成失敗」で残ったブランチを検出し、`git fetch origin <branch> && git checkout -B <branch> origin/<branch>` でそのブランチを取得して push 済みコミットを保持したまま続きを実装する。`origin/<base>` から新規作成し直さないため、push 済みコミットが孤児化しない。このブランチ名を branch として返し、prNumber は 0 のまま（PR は後続の PR Create フェーズが作成する）。
 
+### 止まった PR（`strandedPrs`）の分類ごとの対処
+
+ランの終了時に返却値 `strandedPrs` が空でなければ、PR 番号を持ったまま issue が merged / closed にならなかったものがある（PR 自体が open かは確かめていない。このランで MERGED・CLOSED を観測した PR は一覧に入らない）。分類（`kind`。状態ファイルの項目の `strandedKind` にも書かれる）ごとに次を行ってから、同じ args で再実行する。`blocked` の PR は次のランで monitoring から再開する。
+
+| `kind` | 状況 | 対処 |
+|--------|------|------|
+| `base-red` | PR の HEAD で落ちたチェックが、base ブランチの最新コミットでも落ちていた（観測した証拠がある。または控えている名前が base の成功をまだ観測できていない）。fix を呼ばずに止め、新規着手も控えた | base の CI を直す（依存の更新など、承認が要る変更を含む）。直したら同じ args で再実行する（ラン開始時に base で確かめ、成功していれば控えない）。base の失敗とは別の原因だと分かっているなら `args.baseRedGate` を `false`（既定）にして再実行する（このゲートは `true` を指定したランだけで働く opt-in） |
+| `out-of-scope-threads` | 未解決スレッドが、fix が対象外と記録したものだけになった | `threads` の URL と理由を読み、対象外でよければ返信して resolve する。直すなら直して push する（一覧が上限の 20 件で切れていた場合は、一覧の外の未解決スレッドも確かめる） |
+| `fix-budget-exhausted` | fix の回数が上限（`args.maxFixes`）に届いた | 状態で分かれる。`blocked`（未解決スレッドが残っていた `unresolved-comments` 起点）は PR を確かめ、人がスレッドを解決するか、`args.maxFixes` を上げて再実行する（monitoring から再開し、保存済みの `fixCount` は引き継がれる）。`failed`（`needs-fix` = CI の失敗が上限に届いた起点）は monitoring の対象外で、`maxFixes` を上げても監視は再開しない。再実行は Recover から始まり、既存の open PR を再利用して `fixCount` は 0 から数え直す。先に人が PR を直してから再実行する |
+| `observe-failed` | 監視が観測の失敗（gh の取得失敗）で止まり、`args.observeRetryWaitSeconds` 待って 2 回監視し直しても解消しなかった | GitHub の障害・API の残量・認証を確かめ、解消してから再実行する |
+| `other` | 上のどれでもない（監視の中断・halt・照合不成立など） | `done` の note と終了ログで理由を確かめる |
+
 ### 状態ファイルが壊れている場合
 
 状態ファイルが存在するが JSON パースに失敗している場合、**ワークフローはエラー停止する**（壊れたファイルを無視してフレッシュスタートすると重複 PR・重複実装が発生する危険があるため）。
@@ -449,7 +461,7 @@ fail-closed で停止する」節を参照）。latch が原因で `blocked` の
 | ページ P: ツリー取得のページの封筒の欄が合わない: ページの封筒に無い欄が足された（…）／ページの封筒に <欄> が無い（転記漏れ） | ページ読みが `dir`・`pages` など 7 欄以外を足した、または欄を落とした。1 回だけ取り直し、2 回目も同じなら停止する（Issue #1020） |
 | ツリー取得の封筒が不正（封筒の 1 行 JSON（envelopeJson）が…） | `envelopeJson` が空・JSON でない・形が違う（取得の返却を `envelopeJson` で受ける版から出る） |
 | （試行 N）ツリー取得の検査値が一致しない（<理由>） | ルート取得の検査失敗。ページ読みは「（ページ P・試行 N）」が付く。1 回だけ取り直し、2 回目も落ちたら停止する |
-| ツリー取得のページを連結した結果が取得時の検査値と一致しない（<理由>） | 各ページの照合を通ったあとの全体照合での失敗。取り直さない |
+| ツリー取得のページを連結した結果が検査値と一致しない（<理由>） | 各ページの照合を通ったあとの全体照合での失敗。取り直さない |
 | fetch-tree.sh が失敗（exit N: …） | スクリプト自身の失敗。終了コードは `script-trust-model.md` の「ツリー取得」節を参照 |
 | fetch-tree.sh が失敗（exit 4: …）で標準エラーに「--dir に tree.tsv 以外の項目が N 件ある」 | ページ取得役が `--dir` の一時ディレクトリへ作業ファイルを書いた（Issue #1019）。検証は緩めず、そのディレクトリは `--release` でも片づかない。同じ `args` で `treeFetchEpoch` を前回より大きくして再開する（新しいディレクトリが作られる）。残ったディレクトリは OS の一時領域の掃除に任せる。ホストのログに「片づけられず残った（<dir>）」の警告が出る |
 

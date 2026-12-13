@@ -2,16 +2,18 @@
 # observe-pr.sh — PR の CI・レビュー・スレッドの観測と有界の待機を行う読み取り専用スクリプト
 # 使い方（通常は run-verified.sh 経由。ホストが nonce 入りのコマンドを組み立てる）:
 #   bash observe-pr.sh --nonce N --mode MODE --pr NUM [--repo OWNER/REPO] [--base BRANCH] [--branch BRANCH] [--issue NUM] [--slug APP] [--until review|settled|started]
-#                      [--thread-id ID] [--peers N,N,…] [--allow P,P,…] [--from SHA] [--optin-cmd CMD …] [--wait --attempt K]
+#                      [--thread-id ID] [--peers N,N,…] [--allow P,P,…] [--from SHA] [--optin-cmd CMD …] [--covered JSON] [--all-names] [--wait --attempt K]
 # 役割: monitor エージェントの gh / jq の観測コマンド列と分類規則を持つ。「ready にしてよいか」の判断は呼び出し側（monitor）に残る。出力は助言的判定の材料で、マージ・クローズ・push・削除の可否には使われない（マージ可否は merge-exec が再取得して判定する。references/script-trust-model.md）
 # モード（--mode）。どれも --wait を取れるのは明記したものだけ:
 #   pr          PR の state・HEAD sha・mergeable と、想定した PR かどうか（bound。--base --branch --issue が必須）。--wait は mergeable が UNKNOWN の間だけ有界に再取得する
-#   checks      HEAD sha のチェック総数 = check-run の total_count + combined status の件数（gh pr checks・merge-exec と同じ集計）。--wait は 1 件以上になるまで。
-#               --until settled は check-run と commit status を全件読み、合格・未完了・不合格に分類し（lib/observe-checks-lib.sh: check-run は success / neutral / skipped が合格・queued 系が未完了・それ以外は不合格、commit status は success が合格・pending が未完了・それ以外は不合格）、--wait は未完了が 0 件になるまで待つ。
+#   checks      HEAD sha のチェック総数 = rollup の check-run の件数（重複込み）+ commit status の件数（gh pr checks・merge-exec と同じ集計）。--wait は 1 件以上になるまで。
+#               --until settled は check-run と commit status を全件（rollup の全ページ）読み、合格・未完了・不合格に分類し（lib/observe-checks-lib.sh: check-run は success / neutral / skipped が合格・queued 系が未完了・それ以外は不合格、commit status は success が合格・pending が未完了・それ以外は不合格）、--wait は未完了が 0 件になるまで待つ。
 #               総数 0 件でも未完了は 0 なので met（total 0。0 件の扱いは呼び出し側）。待機の既定は 25 秒間隔・1 起動 4 回観測・--attempt 最大 30 回（約 40 分）
+#               --covered（args.coveredChecks の宣言。lib/covered-checks-lib.sh）があれば、gate と同名の check-run の最新 attempt が全件 gate の App（slug で照合）の success のときだけ、
+#               covers に一致する同じ App・同じ suite の check-run を分類の前に除く（件数・総数にも入れない）。gate が未完了・失敗なら除かない。required・App ID は見ない助言的な除外で、マージ可否は merge-gate.sh が検証する
 #   required    --base の ruleset の required context のうち HEAD sha 上に無いものの件数（context 名は出さない）。--wait は不足 0 になるまで
 #   reviews     --slug の App（<slug>[bot]）の HEAD sha に対するレビュー件数と、その App の check-run の状態別件数。--wait は --until の条件（review = レビュー 1 件以上 / settled = 未完了の check-run が 0 件 / started = check-run かレビューが 1 件以上）まで
-#   threads     未解決のレビュースレッド数（GraphQL を全ページ走査）
+#   threads     未解決のレビュースレッド数（共通のスナップショットを全ページ走査）
 #   push        push 直後の確認。--base --branch が必須で、cwd は push した HEAD の worktree。PR の head がローカルの HEAD と一致するまで待ち、一致してから HEAD のチェック総数と mergeable を読む（checksStarted = 一致したうえでチェック 1 件以上、mergeable は一致するまで UNKNOWN）。
 #               待機の既定は 30 秒間隔・1 起動 3 回観測・--attempt 最大 4 回（約 5 分）。met は一致 + チェック 1 件以上 + mergeable 確定のほか、待っても変わらない状態（CONFLICTING に確定 = チェックは構造的に 0 件のまま・想定外の PR・OPEN でない）。診断・分岐ヒント専用で、ホストは値を採用しない
 #   threads-detail  未解決スレッドの内容を 1 行 1 件の JSON（threadId・path・url・author・bodyLength・truncated・body）で出す。封筒ではなく外部由来の自由文を含む非信頼データなので、nonce 入りの BEGIN / END UNTRUSTED の行で囲む（書き手は nonce を知らず区切りを偽装できない）。body は 1 スレッド 6000 文字まで（超えたら truncated:true と元の長さ bodyLength）。--thread-id ID でそのスレッド 1 件の全文。件数の判断には使わない
@@ -25,9 +27,21 @@
 #   fix-overlap  直前の fix が追加した行に、fix より後のコミットで新しい未解決スレッドが付いたかを数える（同じ行へ句を足し続ける fix の連鎖をホストが止める観測）。--from（fix の直前の HEAD。40 桁 16 進）が必須。GraphQL で PR の state・headRefOid・未解決スレッド（path・line・startLine・diffSide・最初のコメントの originalCommit）を取り、REST compare/<from>...<headRefOid> の commits と files（patch）を取って、
 #               lib/fix-overlap-lib.sh が判定する（新しいスレッド = originalCommit が compare のコミットに含まれる右側のスレッド。重なり = スレッドの範囲と patch の追加行の交差）。state が OPEN でない・compare の status が ahead でないときは数えず compare に語彙だけ返す。取得失敗・形の崩れ・from が見つからない（HTTP エラー）は err:1。
 #               重要度は本文にあり非信頼データなので読まず、本文は payload に入れない。payload は整数・固定語彙・40 桁 16 進と、重なったスレッドの ID（[A-Za-z0-9_-]{1,100}・20 件まで）だけ。--wait は取らない
+#   failed-checks  HEAD sha の不合格のチェックの名前と、その名前の base 上の結論（base 側の失敗のゲート。PR の HEAD で不合格かつ base の最新コミットでも不合格のチェックだけを、ホストが base 側の失敗とみて fix を呼ばずに止める）。--base が必須。
+#               checks --until settled と同じく check-run と commit status を全件読み、同じ分類で不合格のものの名前（check-run の name・commit status の context）を集める（lib/observe-checks-lib.sh の checks_failed_names）。
+#               names が 1 件以上のときだけ、--base の最新コミットの check-run と commit status を GraphQL 1 回（100 件を超えるときだけ追いページ。lib/base-checks-lib.sh）で読み、names と同じ順に base 上の結論を baseVerdict に入れる（3 不合格 / 2 未完了 / 1 合格 / 0 base の最新コミットにその名前が無い）。
+#               --covered は checks --until settled と同じ（下記。除いた check-run は names にも base の照会にも入れない）。payload は headSha・failed（不合格の件数）・names（安全な文字集合〔先頭が英数字・英数字と空白 . _ : / ( ) + , = @ # [ ] - だけ・100 文字以内〕に合う名前。重複なし・昇順・20 件まで）・unsafe（names に入らなかった件数）・
+#               baseErr（base の取得失敗 = 1。PR 側の err とは別で、names は残る。names が空のときは 0）・baseSha（base の最新コミット。names が空か baseErr が 1 なら空）・baseVerdict（names と同じ長さの整数の配列。baseErr が 1 なら全部 0）。
+#               チェック名は外部由来の文字列だが、形を絞ったうえでこのモードの payload にだけ入れる（ホストは名前の一致と base の結論を読むだけで、プロンプトの指示としては使わない）。--wait は取らない
+#   base-checks  --base の最新コミットの check-run と commit status にある名前すべての結論（base 側の失敗の控えを解く再観測とラン開始時の確認。PR は読まない）。--base と --all-names が必須で、名前は引数で受け取らない。
+#               --pr は入力の束縛にだけ使い、PR は読まない。結論の語彙は failed-checks の baseVerdict と同じ（ある名前だけを出すので 0 は出ない。ホストは payload に無い名前を 0 = 無いと読む）。全ページを読み（failed-checks と同じ 50 ページ上限）、lib/base-checks-lib.sh の base_checks_all で分類する。
+#               payload は baseSha（base の最新コミット）・names（failed-checks の names と同じ安全な形の名前。重複なし・昇順）・verdict（names と同じ長さ・同じ順の 1〜3）・unsafe（形に合わず names に入れなかった名前の件数）。
+#               取得失敗（ref が無い・Commit でない・形の崩れ・追いページの上限・ページ中の oid の変化・重複なしの名前の総数が BASE_ALL_NAMES_MAX〔1000〕超）は err:1 で names・verdict は空（全部を「無い」へ畳まない）。--wait は取らない
 #   optin-record  マージ前の opt-in テスト記録ゲートの観測。PR 本文の記録節のマーカー行 `<!-- optin-test-record: <sha> <pass|fail|not-run> <コマンド> -->` を、PR の現在の HEAD sha に対して、--optin-cmd の宣言コマンドごとに数える（pass の件数と fail + not-run の件数）。--optin-cmd は繰り返し指定（1〜10 個・重複不可・先頭が英数字で [A-Za-z0-9 _./:=@+,-] だけ・200 文字以内。順序が payload の配列の添字）。
 #               gh pr view 1 回で body と headRefOid を取り、本文を lib/optin-record-lib.sh で正規化して固定文字列で数える（pass は行全体の一致、fail と not-run は行内の部分一致 = LC_ALL=C が削らない Unicode の空白が付いた行も数える）。payload は headSha と pass / nonPass（コマンドごとの整数の配列）だけ。取得失敗・headRefOid の形式不正・本文が文字列でも null でもない・grep の異常終了は err:1（0 件へ畳まない）。判定はホストの classifyOptinRecordGate。--wait は取らない
-# 出力: 標準出力に 1 行の封筒 {nonce, payload, sha256}（lib/signed-output.sh）。payload は整数・ASCII の固定語彙・40 桁 16 進だけで、外部由来の文字列（コメント本文・チェック名・context 名）は含めない。共通キー:
+# 取得元: checks・required・reviews・threads・push・failed-checks は、PR の状態・HEAD・mergeable・最新コミットの statusCheckRollup（check-run と commit status）・レビュー・スレッドを
+#   GraphQL の 1 問い合わせ（PrObserveSnapshot。lib/observe-snapshot-lib.sh）で取る（観測 1 回あたり REST は 0 回。100 件を超える接続だけ after カーソルで追いページ）。required の rules/branches だけは REST（起動内で 1 回だけ取り、gh --cache で OBSERVE_PR_RULES_CACHE_SEC 秒〔既定 600・最大 3600・0 で無効〕再利用する。キャッシュ経由が失敗したらキャッシュなしで 1 回取り直す。助言的な観測のみ。merge-gate.sh は毎回取り直す。references/api-rate-limit.md）。応答の検証と REST 形への写像は lib が持ち、分類は lib/observe-checks-lib.sh のまま
+# 出力: 標準出力に 1 行の封筒 {nonce, payload, sha256}（lib/signed-output.sh）。payload は整数・ASCII の固定語彙・40 桁 16 進だけで、外部由来の文字列（コメント本文・チェック名・context 名）は含めない（例外は failed-checks と base-checks の names だけ。形を絞ったチェック名）。共通キー:
 #   mode / inputSha256（mode・pr・repo・base・branch・issue・slug・until を改行で連ねたものの SHA-256。ホストが同じ値を再計算して照合する）/ err（取得失敗 = 1。「0 件」「不足 0」へ畳まない。件数は 0 を入れるので err を先に見る。gh の制限超過・非 0 終了・HTTP エラー・出力サイズ超過が取得失敗。pr の bound は取得失敗のとき -1 で、想定外の PR（0）と区別できる）/
 #   outcome（observed = 待機なしで取得 / met / pending = 条件未成立または壁時計でこの起動では結論が出なかった（--attempt を持つモードは --attempt を 1 増やして同じコマンドを再実行。pr の --wait は --attempt を持たず pending は mergeable が UNKNOWN のまま）/ exhausted = --attempt が上限でも未成立 / error。pending・exhausted の件数は結論ではない。壁時計で打ち切った封筒は headSha が空）/ attempt・maxAttempts（--wait の何回目か・上限。待機なしは 0）
 # 時間の上限（遅い・ハングする gh を含めて保証する）:
@@ -56,6 +70,9 @@ script_dir=$(cd "$(dirname "$0")" && pwd -P) || exit 2
 # checks_classify（checks --until settled の分類。純関数）
 # shellcheck source=lib/observe-checks-lib.sh
 . "${script_dir}/lib/observe-checks-lib.sh" || exit 3
+# SNAPSHOT_QUERY / snapshot_page ほか（PR の状態・チェック・レビュー・スレッドを GraphQL 1 回で取る問い合わせと応答の写像。純関数）
+# shellcheck source=lib/observe-snapshot-lib.sh
+. "${script_dir}/lib/observe-snapshot-lib.sh" || exit 3
 # added_files_numbered_dirs / added_files_classify（added-files の判定。純関数）
 # shellcheck source=lib/added-files-lib.sh
 . "${script_dir}/lib/added-files-lib.sh" || exit 3
@@ -71,9 +88,15 @@ script_dir=$(cd "$(dirname "$0")" && pwd -P) || exit 2
 # optin_cmd_valid / optin_record_normalize / optin_record_counts（optin-record の判定。純関数）
 # shellcheck source=lib/optin-record-lib.sh
 . "${script_dir}/lib/optin-record-lib.sh" || exit 3
+# cov_valid / cov_gate_suites / cov_drop（--covered の受理条件と除外。merge-gate.sh と共有する純関数）
+# shellcheck source=lib/covered-checks-lib.sh
+. "${script_dir}/lib/covered-checks-lib.sh" || exit 3
+# BASE_CHECKS_QUERY / base_checks_page / base_checks_verdict / base_checks_all（failed-checks の base 上の結論と base-checks。純関数。observe-checks-lib.sh の後に source する）
+# shellcheck source=lib/base-checks-lib.sh
+. "${script_dir}/lib/base-checks-lib.sh" || exit 3
 
 usage() {
-  echo "使い方: observe-pr.sh --nonce N --mode pr|checks|required|reviews|threads|threads-detail|review-history|push|added-files|policy-paths|fix-overlap|optin-record --pr NUM [--repo O/R] [--base B] [--branch B] [--issue N] [--slug S] [--until review|settled|started] [--thread-id ID] [--peers N,N,…] [--allow P,P,…] [--from SHA] [--optin-cmd CMD …] [--wait --attempt K]" >&2
+  echo "使い方: observe-pr.sh --nonce N --mode pr|checks|required|reviews|threads|threads-detail|review-history|push|added-files|policy-paths|fix-overlap|failed-checks|base-checks|optin-record --pr NUM [--repo O/R] [--base B] [--branch B] [--issue N] [--slug S] [--until review|settled|started] [--thread-id ID] [--peers N,N,…] [--allow P,P,…] [--from SHA] [--optin-cmd CMD …] [--covered JSON] [--all-names] [--wait --attempt K]" >&2
   [ $# -eq 0 ] || echo "observe-pr: $1" >&2
   exit 2
 }
@@ -133,13 +156,17 @@ from_sha=""
 from_set=0
 optin_cmds=""
 optin_input=""
+covered=""
+covered_set=0
 optin_count=0
+all_names=0
 wait=0
 attempt=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --wait) wait=1; shift ;;
-    --nonce | --mode | --pr | --repo | --base | --branch | --issue | --slug | --until | --thread-id | --peers | --allow | --from | --optin-cmd | --attempt)
+    --all-names) all_names=1; shift ;;
+    --nonce | --mode | --pr | --repo | --base | --branch | --issue | --slug | --until | --thread-id | --peers | --allow | --from | --optin-cmd | --covered | --attempt)
       [ $# -ge 2 ] || usage "$1 に値が無い"
       case "$1" in
         --nonce) nonce=$2 ;;
@@ -155,6 +182,7 @@ while [ $# -gt 0 ]; do
         --peers) peers=$2; peers_set=1 ;;
         --allow) allow=$2; allow_set=1 ;;
         --from) from_sha=$2; from_set=1 ;;
+        --covered) covered=$2; covered_set=1 ;;
         --optin-cmd)
           # 値は 1 件ずつ検証し（改行・許可外の文字・長さ・重複は拒否）、改行区切りで貯める（検証済みの値は改行を含まない）
           optin_cmd_valid "$2" || usage "--optin-cmd の形式が不正"
@@ -173,7 +201,7 @@ done
 
 so_valid_nonce "${nonce}" || usage "--nonce は小文字英数字 1〜64 文字で指定する"
 case "${mode}" in
-  pr | checks | required | reviews | threads | threads-detail | review-history | push | added-files | policy-paths | fix-overlap | optin-record) ;;
+  pr | checks | required | reviews | threads | threads-detail | review-history | push | added-files | policy-paths | fix-overlap | failed-checks | base-checks | optin-record) ;;
   *) usage "--mode が不正: ${mode}" ;;
 esac
 is_uint "${pr}" || usage "--pr は正の整数で指定する"
@@ -240,16 +268,27 @@ if [ "${optin_count}" -gt 0 ] && [ "${mode}" != optin-record ]; then usage "--op
 if [ "${mode}" = optin-record ]; then
   [ "${optin_count}" -ge 1 ] && [ "${optin_count}" -le 10 ] || usage "optin-record には --optin-cmd が 1〜10 個必要"
 fi
+# --all-names: base-checks だけが取り、base-checks には必須（名前は引数で受け取らない）
+if [ "${all_names}" -eq 1 ] && [ "${mode}" != base-checks ]; then usage "--all-names は base-checks だけが取る"; fi
+if [ "${mode}" = base-checks ] && [ "${all_names}" -ne 1 ]; then usage "base-checks には --all-names が必要"; fi
 case "${until_cond}" in
   '' | review | settled | started) ;;
   *) usage "--until が不正: ${until_cond}" ;;
 esac
+# --covered: checks --until settled と failed-checks だけが取る。受理条件は merge-gate.sh の --covered-checks と同じ（lib の cov_valid）。空配列は宣言なしと同じ（入力の束縛にも含めない）
+if [ "${covered_set}" -eq 1 ]; then
+  { [ "${mode}" = checks ] && [ "${until_cond}" = settled ]; } || [ "${mode}" = failed-checks ] || usage "--covered は checks --until settled と failed-checks だけが取る"
+  cov_valid "${covered}" '[]' || usage "--covered の形式が不正"
+  [ "$(printf '%s' "${covered}" | jq 'length')" -ne 0 ] || covered=""
+fi
 [ "${mode}" != checks ] || [ -z "${until_cond}" ] || [ "${until_cond}" = settled ] || usage "checks の --until は settled だけを取る"
 case "${mode}" in
   pr) [ -n "${base}" ] && [ -n "${branch}" ] && [ -n "${issue}" ] || usage "pr には --base --branch --issue が必要" ;;
   required) [ -n "${base}" ] || usage "required には --base が必要" ;;
   push) [ -n "${base}" ] && [ -n "${branch}" ] || usage "push には --base --branch が必要" ;;
   added-files) [ -n "${base}" ] || usage "added-files には --base が必要" ;;
+  failed-checks) [ -n "${base}" ] || usage "failed-checks には --base が必要" ;;
+  base-checks) [ -n "${base}" ] || usage "base-checks には --base が必要" ;;
   reviews)
     [ -n "${slug}" ] || usage "reviews には --slug が必要"
     [ "${wait}" -eq 0 ] || [ -n "${until_cond}" ] || usage "reviews の --wait には --until が必要"
@@ -282,6 +321,8 @@ if [ "${mode}" = checks ] && [ "${until_cond}" = settled ]; then
 fi
 wall=$(env_int "${OBSERVE_PR_WALL_SEC:-}" 90 100 1)
 gh_timeout=$(env_int "${OBSERVE_PR_GH_TIMEOUT_SEC:-}" 25 60 1)
+# required の rules/branches を gh のディスクキャッシュに置く秒数（0 で使わない）。助言的な観測だけが使い、merge-gate.sh は使わない
+rules_cache_sec=$(env_int "${OBSERVE_PR_RULES_CACHE_SEC:-}" 600 3600 0)
 # gh 1 回の出力サイズの上限（バイト）。超えたら取得失敗。出力し続ける gh が一時ファイルを際限なく育てるのを防ぐ
 max_out=16777216
 case "${OBSERVE_PR_MAX_OUT_BYTES:-}" in
@@ -303,6 +344,10 @@ input_text="observe-pr${nl}${mode}${nl}${pr}${nl}${repo}${nl}${base}${nl}${branc
 [ "${mode}" != fix-overlap ] || input_text="${input_text}${nl}${from_sha}"
 # optin-record だけ --optin-cmd の個数と、各コマンド（渡した順）を 1 行ずつ最後に足す（コマンドは改行を含まない検証済みの値）
 [ "${mode}" != optin-record ] || input_text="${input_text}${nl}${optin_count}${optin_input}"
+# base-checks だけ固定の 1 行 all-names を最後に足す（名前を引数で渡していた旧形式の入力とは一致しない）
+[ "${mode}" != base-checks ] || input_text="${input_text}${nl}all-names"
+# --covered があるときだけ宣言（引数の文字列そのもの）を最後の行に足す（checks --until settled と failed-checks だけ。宣言なしは従来とバイト一致）
+[ -z "${covered}" ] || input_text="${input_text}${nl}${covered}"
 input_sha=$(printf '%s' "${input_text}" | so_sha256) || {
   echo "observe-pr: 入力のハッシュを計算できなかった（sha256sum / shasum が無い等）" >&2
   exit 3
@@ -411,16 +456,65 @@ fail() {
   return 1
 }
 
-# HEAD sha（40 桁小文字 16 進）を HEAD に入れる
+# GraphQL の owner / name（--repo が無ければ gh が {owner} / {repo} をカレントのリポジトリで置き換える）
+gql_owner_name() {
+  if [ -n "${repo}" ]; then
+    G_OWNER=${repo%%/*}
+    G_NAME=${repo#*/}
+  else
+    G_OWNER='{owner}'
+    G_NAME='{repo}'
+  fi
+}
+
+# PR の状態・HEAD・チェック・レビュー・スレッドを GraphQL 1 回（接続が 100 件を超えるときだけ追いページ）で取る。
+# 引数は要る接続のフラグ（WITH_CHECKS WITH_REVIEWS WITH_THREADS。0 か 1）。結果:
+#   HEAD / SNAP_STATE / SNAP_MERGEABLE / SNAP_BOUND   PR の head・state・mergeable・想定どおりの PR か（--branch --base と照合）
+#   SNAP_RUNS / SNAP_STS / SNAP_REVIEWS / SNAP_THREADS   REST 形に写したチェック（rollup の全件。重複は畳まない）・commit status・レビュー・スレッドの配列
+# 形の崩れ・errors・最新コミットと headRefOid の不一致・ページ中の head の変化・ページ数の超過は取得失敗（return 1）。切り詰めたまま数えない
 HEAD=""
-resolve_head() {
-  HEAD=""
-  gh_pr_view --json headRefOid --jq '.headRefOid' || { fail "gh pr view headRefOid"; return 1; }
-  case "${OUT}" in
-    '' | *[!0-9a-f]*) fail "headRefOid の形式"; return 1 ;;
-  esac
-  [ "${#OUT}" -eq 40 ] || { fail "headRefOid の桁数"; return 1; }
-  HEAD=${OUT}
+SNAP_STATE=""; SNAP_MERGEABLE=""; SNAP_BOUND=-1
+SNAP_RUNS='[]'; SNAP_STS='[]'; SNAP_REVIEWS='[]'; SNAP_THREADS='[]'
+fetch_snapshot() {
+  HEAD=""; SNAP_STATE=""; SNAP_MERGEABLE=""; SNAP_BOUND=-1
+  SNAP_RUNS='[]'; SNAP_STS='[]'; SNAP_REVIEWS='[]'; SNAP_THREADS='[]'
+  local wc=$1 wr=$2 wt=$3 cc="" rc="" tc="" pages=0 page head0="" row
+  gql_owner_name
+  while :; do
+    pages=$((pages + 1))
+    # 100 件ずつ 50 ページ（5000 件）を超える接続は想定外。無限ループを避けて失敗として扱う
+    [ "${pages}" -le 50 ] || { fail "スナップショットのページ数が多すぎる"; return 1; }
+    set -- -f query="${SNAPSHOT_QUERY}" -F owner="${G_OWNER}" -F name="${G_NAME}" -F number="${pr}" -F withChecks="$([ "${wc}" -eq 1 ] && echo true || echo false)" \
+      -F withReviews="$([ "${wr}" -eq 1 ] && echo true || echo false)" -F withThreads="$([ "${wt}" -eq 1 ] && echo true || echo false)"
+    [ -z "${cc}" ] || set -- "$@" -F cc="${cc}"
+    [ -z "${rc}" ] || set -- "$@" -F rc="${rc}"
+    [ -z "${tc}" ] || set -- "$@" -F tc="${tc}"
+    gh_api graphql "$@" || { fail "PR のスナップショット"; return 1; }
+    page=$(printf '%s' "${OUT}" | snapshot_page "${branch}" "${base}" "${wc}" "${wr}" "${wt}") || { fail "PR のスナップショットの形式"; return 1; }
+    if [ "${pages}" -eq 1 ]; then
+      row=$(printf '%s' "${page}" | jq -r '[.state, .head, .mergeable, .bound] | join(" ")') || { fail "スナップショットの先頭行"; return 1; }
+      # shellcheck disable=SC2086
+      set -- ${row}
+      [ $# -eq 4 ] || { fail "スナップショットの先頭行の形式"; return 1; }
+      SNAP_STATE=$1; HEAD=$2; SNAP_MERGEABLE=$3; SNAP_BOUND=$4
+      head0=$2
+    else
+      [ "$(printf '%s' "${page}" | jq -r '.head')" = "${head0}" ] || { fail "ページ取得中に head が変わった"; return 1; }
+    fi
+    SNAP_RUNS=$(printf '%s\n%s\n' "${SNAP_RUNS}" "$(printf '%s' "${page}" | jq -c '.runs')" | jq -sc 'add') || { fail "チェックの結合"; return 1; }
+    SNAP_STS=$(printf '%s\n%s\n' "${SNAP_STS}" "$(printf '%s' "${page}" | jq -c '.sts')" | jq -sc 'add') || { fail "commit status の結合"; return 1; }
+    SNAP_REVIEWS=$(printf '%s\n%s\n' "${SNAP_REVIEWS}" "$(printf '%s' "${page}" | jq -c '.reviews')" | jq -sc 'add') || { fail "レビューの結合"; return 1; }
+    SNAP_THREADS=$(printf '%s\n%s\n' "${SNAP_THREADS}" "$(printf '%s' "${page}" | jq -c '.threads')" | jq -sc 'add') || { fail "スレッドの結合"; return 1; }
+    cc=$(printf '%s' "${page}" | jq -r '.next.c // empty'); rc=$(printf '%s' "${page}" | jq -r '.next.r // empty'); tc=$(printf '%s' "${page}" | jq -r '.next.t // empty')
+    [ -n "${cc}${rc}${tc}" ] || break
+    # 次のページは続きのある接続だけを取る
+    [ -n "${cc}" ] && wc=1 || wc=0
+    [ -n "${rc}" ] && wr=1 || wr=0
+    [ -n "${tc}" ] && wt=1 || wt=0
+  done
+  case "${SNAP_BOUND}" in 0 | 1) ;; *) fail "bound の形式"; return 1 ;; esac
+  SNAP_STS=$(printf '%s' "${SNAP_STS}" | snapshot_statuses_latest) || { fail "commit status の重複排除"; return 1; }
+  return 0
 }
 
 # ---- モードごとの 1 回分の観測。結果をグローバル変数へ入れ、失敗は return 1（err=1）----
@@ -455,25 +549,32 @@ observe_pr() {
 }
 met_pr() { [ "${O_MERGEABLE}" != UNKNOWN ] || [ "${O_STATE}" != OPEN ]; }
 
+# --covered: 宣言した gate の最新が全件 success（App は slug で照合）のときだけ、covers に一致する同じ App・同じ suite の check-run を
+# スナップショット全件（SNAP_RUNS。重複排除の前）から除いた配列を出す。重複排除（checks_latest は App と名前で suite をまたいで畳む）は
+# この後に行う（先に畳むと、除く run が同名の別 suite の古い失敗を隠したまま除かれる）。gate の成立も SNAP_RUNS 全件で見る。形の崩れは return 1
+cov_exclude() {
+  local gates res
+  gates=$(cov_gate_suites null "${SNAP_RUNS}" "${covered}") || return 1
+  res=$(cov_drop null "${SNAP_RUNS}" "${gates}") || return 1
+  printf '%s' "${res}" | jq -c '.runs'
+}
+
 O_RUNS=0; O_STATUSES=0; O_TOTAL=0
 O_PASSED=0; O_PENDING=0; O_FAILED=0
 observe_checks() {
   O_RUNS=0; O_STATUSES=0; O_TOTAL=0; O_PASSED=0; O_PENDING=0; O_FAILED=0
-  resolve_head || return 1
+  fetch_snapshot 1 0 0 || return 1
   if [ "${until_cond}" = settled ]; then count_settled; else count_checks; fi
 }
-# --until settled: HEAD の check-run と commit status を全件読み、合格・未完了・不合格に分類する（総数もこの全件の数）。
+# --until settled: HEAD の check-run と commit status（スナップショットの全件）を、合格・未完了・不合格に分類する（総数もこの全件の数）。
 # 取得・解析・分類のどれかが失敗したら件数を信用せず return 1（取得失敗を『未完了 0 = 完了』に畳まない）
 count_settled() {
   local runs sts cls nr ns
-  gh_api --paginate "${repo_path}/commits/${HEAD}/check-runs" || { fail "check-runs"; return 1; }
-  # 分類に必要なフィールドだけに射影する（output.text など巨大なフィールドを後段へ持ち込まない）
-  runs=$(printf '%s' "${OUT}" | jq -sec '[.[].check_runs[] | {id, name, status, conclusion, app: {id: (.app.id? // null)}}]' 2>/dev/null) || { fail "check-runs の形式"; return 1; }
-  gh_api --paginate "${repo_path}/commits/${HEAD}/status" || { fail "combined status"; return 1; }
-  sts=$(printf '%s' "${OUT}" | jq -sec '[.[].statuses[] | {id, context, state}]' 2>/dev/null) || { fail "combined status の statuses"; return 1; }
   # 同じ check-run・同じ context の重複は最新の 1 件だけにする（件数・総数もこの数）
+  runs=${SNAP_RUNS}
+  [ -z "${covered}" ] || runs=$(cov_exclude) || { fail "gate が代表する check-run の除外"; return 1; }
   runs=$(checks_latest runs "${runs}") || { fail "check-runs の重複排除"; return 1; }
-  sts=$(checks_latest statuses "${sts}") || { fail "combined status の重複排除"; return 1; }
+  sts=$(checks_latest statuses "${SNAP_STS}") || { fail "combined status の重複排除"; return 1; }
   cls=$(checks_classify "${runs}" "${sts}") || { fail "チェックの分類"; return 1; }
   nr=$(printf '%s' "${runs}" | jq 'length') || { fail "check-run 件数"; return 1; }
   ns=$(printf '%s' "${sts}" | jq 'length') || { fail "status 件数"; return 1; }
@@ -484,14 +585,101 @@ count_settled() {
   O_PASSED=$1; O_PENDING=$2; O_FAILED=$3
   O_RUNS=$nr; O_STATUSES=$ns; O_TOTAL=$((nr + ns))
 }
-# HEAD に対するチェック総数（check-run の total_count + combined status の件数）を O_RUNS / O_STATUSES / O_TOTAL に入れる
+# base（--base）の最新コミットの check-run と commit status を GraphQL（BASE_CHECKS_QUERY）で取る。100 件を超える接続だけ after カーソルで追いページする。結果:
+#   BASE_OID   base の最新コミット（40 桁 16 進）
+#   BASE_RUNS / BASE_STS   REST 形に写した check-run（重複は畳まない）・commit status（同じ context は最新の 1 件）の配列
+# errors・ref が無い・Commit でない・形の崩れ・ページ中の oid の変化・ページ数の超過は取得失敗（return 1）。切り詰めたまま数えない。ブランチ名は検証済みで、-f の変数で渡す（-F は値を型変換するので使わない）
+BASE_OID=""; BASE_RUNS='[]'; BASE_STS='[]'
+fetch_base_checks() {
+  BASE_OID=""; BASE_RUNS='[]'; BASE_STS='[]'
+  local cc="" pages=0 page oid0="" noid
+  gql_owner_name
+  while :; do
+    pages=$((pages + 1))
+    # 100 件ずつ 50 ページ（5000 件）を超える接続は想定外。無限ループを避けて失敗として扱う
+    [ "${pages}" -le 50 ] || { fail "base のチェックのページ数が多すぎる"; return 1; }
+    set -- -f query="${BASE_CHECKS_QUERY}" -F owner="${G_OWNER}" -F name="${G_NAME}" -f qn="refs/heads/${base}"
+    [ -z "${cc}" ] || set -- "$@" -f cc="${cc}"
+    gh_api graphql "$@" || { fail "base のチェック"; return 1; }
+    page=$(printf '%s' "${OUT}" | base_checks_page) || { fail "base のチェックの形式"; return 1; }
+    noid=$(printf '%s' "${page}" | jq -r '.oid') || { fail "base の最新コミット"; return 1; }
+    if [ "${pages}" -eq 1 ]; then
+      oid0=${noid}
+    else
+      [ "${noid}" = "${oid0}" ] || { fail "ページ取得中に base の最新コミットが変わった"; return 1; }
+    fi
+    BASE_RUNS=$(printf '%s\n%s\n' "${BASE_RUNS}" "$(printf '%s' "${page}" | jq -c '.runs')" | jq -sc 'add') || { fail "base のチェックの結合"; return 1; }
+    BASE_STS=$(printf '%s\n%s\n' "${BASE_STS}" "$(printf '%s' "${page}" | jq -c '.sts')" | jq -sc 'add') || { fail "base の commit status の結合"; return 1; }
+    cc=$(printf '%s' "${page}" | jq -r '.next // empty') || { fail "base のカーソル"; return 1; }
+    [ -n "${cc}" ] || break
+  done
+  BASE_OID=${oid0}
+  BASE_STS=$(printf '%s' "${BASE_STS}" | snapshot_statuses_latest) || { fail "base の commit status の重複排除"; return 1; }
+  return 0
+}
+
+# failed-checks: スナップショットの check-run と commit status を全件読み（count_settled と同じ重複排除）、不合格の名前を O_FC_* に入れる。
+# 取得・解析・分類のどれかが失敗したら return 1（『不合格 0 件』に畳まない）。names が 1 件以上のときだけ base の結論も取る
+# （O_FC_BASE*。base の取得失敗は baseErr に分け、PR 側の観測は失敗にしない）
+O_FC_FAILED=0; O_FC_UNSAFE=0; O_FC_NAMES='[]'
+O_FC_BASEERR=0; O_FC_BASESHA=''; O_FC_BASEVERDICT='[]'
+observe_failed_checks() {
+  O_FC_FAILED=0; O_FC_UNSAFE=0; O_FC_NAMES='[]'
+  O_FC_BASEERR=0; O_FC_BASESHA=''; O_FC_BASEVERDICT='[]'
+  local res row runs sts n verdict
+  fetch_snapshot 1 0 0 || return 1
+  runs=${SNAP_RUNS}
+  [ -z "${covered}" ] || runs=$(cov_exclude) || { fail "gate が代表する check-run の除外"; return 1; }
+  runs=$(checks_latest runs "${runs}") || { fail "check-runs の重複排除"; return 1; }
+  sts=$(checks_latest statuses "${SNAP_STS}") || { fail "combined status の重複排除"; return 1; }
+  res=$(checks_failed_names "${runs}" "${sts}") || { fail "不合格の名前の分類"; return 1; }
+  row=$(printf '%s' "${res}" | jq -r '"\(.failed) \(.unsafe)"') || { fail "分類結果の形式"; return 1; }
+  # shellcheck disable=SC2086
+  set -- ${row}
+  [ $# -eq 2 ] || { fail "分類結果の形式"; return 1; }
+  case "${1}${2}" in '' | *[!0-9]*) fail "件数の形式"; return 1 ;; esac
+  O_FC_FAILED=$1; O_FC_UNSAFE=$2
+  O_FC_NAMES=$(printf '%s' "${res}" | jq -c '.names') || { fail "名前の形式"; return 1; }
+  n=$(printf '%s' "${O_FC_NAMES}" | jq -r 'length') || { fail "名前の件数"; return 1; }
+  case "${n}" in '' | *[!0-9]*) fail "名前の件数の形式"; return 1 ;; esac
+  [ "${n}" -gt 0 ] || return 0
+  if fetch_base_checks && verdict=$(base_checks_verdict "${BASE_RUNS}" "${BASE_STS}" "${O_FC_NAMES}") \
+    && [ "$(printf '%s' "${verdict}" | jq -r 'length')" = "${n}" ]; then
+    O_FC_BASESHA=${BASE_OID}
+    O_FC_BASEVERDICT=${verdict}
+  else
+    O_FC_BASEERR=1
+    O_FC_BASEVERDICT=$(printf '%s' "${O_FC_NAMES}" | jq -c '[.[] | 0]') || O_FC_BASEVERDICT='[]'
+  fi
+}
+# base-checks: base の最新コミットにある名前すべての結論（3 不合格 / 2 未完了 / 1 合格）を O_BC_* に入れる。取得・解析の失敗と、重複なしの名前の総数が
+# BASE_ALL_NAMES_MAX を超えたときは return 1（切り詰めて返さない。payload の転記量を有界にするため。現実の CI の名前の数より十分大きい。
+# 1000 件 × 100 文字の names は、payload を組む jq の --argjson 1 引数でも Linux の 128 KiB の上限に収まる）
+BASE_ALL_NAMES_MAX=1000
+O_BC_SHA=''; O_BC_NAMES='[]'; O_BC_VERDICT='[]'; O_BC_UNSAFE=0
+observe_base_checks() {
+  O_BC_SHA=''; O_BC_NAMES='[]'; O_BC_VERDICT='[]'; O_BC_UNSAFE=0
+  local res row
+  fetch_base_checks || return 1
+  res=$(base_checks_all "${BASE_RUNS}" "${BASE_STS}") || { fail "base の結論の分類"; return 1; }
+  row=$(printf '%s' "${res}" | jq -r '"\(.total) \(.unsafe) \(.names | length) \(.verdict | length)"') || { fail "分類結果の形式"; return 1; }
+  # shellcheck disable=SC2086
+  set -- ${row}
+  [ $# -eq 4 ] || { fail "分類結果の形式"; return 1; }
+  case "${1}${2}${3}${4}" in '' | *[!0-9]*) fail "件数の形式"; return 1 ;; esac
+  [ "${1}" -le "${BASE_ALL_NAMES_MAX}" ] || { fail "base のチェック名が多すぎる（${1} 件。上限 ${BASE_ALL_NAMES_MAX}）"; return 1; }
+  [ "${3}" = "${4}" ] || { fail "結論の件数"; return 1; }
+  O_BC_NAMES=$(printf '%s' "${res}" | jq -c '.names') || { fail "名前の形式"; return 1; }
+  O_BC_VERDICT=$(printf '%s' "${res}" | jq -c '.verdict') || { fail "結論の形式"; return 1; }
+  O_BC_UNSAFE=$2
+  O_BC_SHA=${BASE_OID}
+}
+# HEAD に対するチェック総数（rollup の check-run の件数 + commit status の件数。重複は畳まない）を O_RUNS / O_STATUSES / O_TOTAL に入れる
 count_checks() {
-  gh_api "${repo_path}/commits/${HEAD}/check-runs?per_page=1" || { fail "check-runs"; return 1; }
   local runs sts
-  runs=$(printf '%s' "${OUT}" | jq -er '.total_count | numbers | floor' 2>/dev/null) || { fail "check-runs の total_count"; return 1; }
-  gh_api "${repo_path}/commits/${HEAD}/status" || { fail "combined status"; return 1; }
-  sts=$(printf '%s' "${OUT}" | jq -er '.statuses | arrays | length' 2>/dev/null) || { fail "combined status の statuses"; return 1; }
-  case "${runs}${sts}" in *[!0-9]*) fail "件数の形式"; return 1 ;; esac
+  runs=$(printf '%s' "${SNAP_RUNS}" | jq -er 'arrays | length' 2>/dev/null) || { fail "check-run 件数"; return 1; }
+  sts=$(printf '%s' "${SNAP_STS}" | jq -er 'arrays | length' 2>/dev/null) || { fail "status 件数"; return 1; }
+  case "${runs}${sts}" in '' | *[!0-9]*) fail "件数の形式"; return 1 ;; esac
   O_RUNS=$((10#${runs})); O_STATUSES=$((10#${sts})); O_TOTAL=$((O_RUNS + O_STATUSES))
 }
 # 通常は 1 件以上になったら。settled は未完了が 0 件になったら（総数 0 も未完了 0 = met。0 件の扱いは呼び出し側）
@@ -507,33 +695,36 @@ met_checks() {
 O_PUSH_OK=0
 observe_push() {
   O_STATE=""; O_MERGEABLE="UNKNOWN"; O_BOUND=-1; O_RUNS=0; O_STATUSES=0; O_TOTAL=0; O_PUSH_OK=0; HEAD=""
-  local lhead row
+  local lhead
   lhead=$(git rev-parse HEAD 2>/dev/null) || { fail "git rev-parse HEAD"; return 1; }
   case "${lhead}" in '' | *[!0-9a-f]*) fail "HEAD の形式"; return 1 ;; esac
   [ "${#lhead}" -eq 40 ] || { fail "HEAD の桁数"; return 1; }
-  gh_pr_view --json state,headRefOid,mergeable,headRefName,baseRefName,isCrossRepository || { fail "gh pr view"; return 1; }
-  row=$(printf '%s' "${OUT}" | jq -r --arg br "${branch}" --arg bs "${base}" '
-    if (type == "object" and (.headRefOid | type) == "string" and (.state | type) == "string") then
-      [ .state, .headRefOid, (.mergeable // "UNKNOWN"),
-        (if (.headRefName == $br and .baseRefName == $bs and .isCrossRepository == false) then "1" else "0" end) ]
-      | join(" ")
-    else empty end' 2>/dev/null) || { fail "gh pr view の JSON"; return 1; }
-  # shellcheck disable=SC2086
-  set -- ${row}
-  [ $# -eq 4 ] || { fail "gh pr view の形式"; return 1; }
-  case "$1" in OPEN | MERGED | CLOSED) O_STATE=$1 ;; *) fail "state の語彙"; return 1 ;; esac
-  case "$2" in '' | *[!0-9a-f]*) fail "headRefOid の形式"; return 1 ;; esac
-  [ "${#2}" -eq 40 ] || { fail "headRefOid の桁数"; return 1; }
-  HEAD=$2
-  case "$4" in 0 | 1) O_BOUND=$4 ;; *) fail "bound の形式"; return 1 ;; esac
+  # まず状態・mergeable・bound・head だけを取る（チェックの接続は読まない）。想定外の PR・OPEN でない・head 未更新・コンフリクトのときは
+  # チェックを使わないので、その接続の形の崩れで取得失敗にしない（head 未更新を pending で返せなくなる）
+  fetch_snapshot 0 0 0 || return 1
+  O_STATE=${SNAP_STATE}
+  O_BOUND=${SNAP_BOUND}
   # 想定外の PR・OPEN でない PR は待っても変わらない（呼び出し側が met として返す）。値は読まない
   if [ "${O_BOUND}" -ne 1 ] || [ "${O_STATE}" != OPEN ]; then
     return 0
   fi
   [ "${HEAD}" = "${lhead}" ] || return 0
-  O_PUSH_OK=1
-  case "$3" in MERGEABLE | CONFLICTING | UNKNOWN) O_MERGEABLE=$3 ;; *) O_MERGEABLE="UNKNOWN" ;; esac
   # コンフリクトのある PR は test merge commit が作られずチェックが構造的に 0 件のままなので、件数は待たない
+  if [ "${SNAP_MERGEABLE}" = CONFLICTING ]; then
+    O_PUSH_OK=1
+    O_MERGEABLE=${SNAP_MERGEABLE}
+    return 0
+  fi
+  # head が一致したのでチェックを読む。読み直した応答で判定し直す（間に head・状態が変わっていても古い値を返さない）
+  fetch_snapshot 1 0 0 || return 1
+  O_STATE=${SNAP_STATE}
+  O_BOUND=${SNAP_BOUND}
+  if [ "${O_BOUND}" -ne 1 ] || [ "${O_STATE}" != OPEN ]; then
+    return 0
+  fi
+  [ "${HEAD}" = "${lhead}" ] || return 0
+  O_PUSH_OK=1
+  O_MERGEABLE=${SNAP_MERGEABLE}
   if [ "${O_MERGEABLE}" = CONFLICTING ]; then
     return 0
   fi
@@ -549,18 +740,28 @@ met_push() {
 }
 
 O_MISSING=0; O_REQTOTAL=0
+# required context の集合（JSON 配列）。この起動の中で最初に取得・解析に成功した値だけを覚える（--wait の 2 回目以降は rules/branches を取り直さない）。失敗は覚えない
+REQ_MEMO=""
+REQ_JQ='[.[][] | select(.type == "required_status_checks") | .parameters.required_status_checks[].context] | unique'
 observe_required() {
   O_MISSING=0; O_REQTOTAL=0
-  resolve_head || return 1
-  local enc req cr st have
-  enc=$(jq -rn --arg b "${base}" '$b | @uri') || { fail "ブランチ名のエンコード"; return 1; }
-  gh_api --paginate "${repo_path}/rules/branches/${enc}" || { fail "rules/branches"; return 1; }
-  req=$(printf '%s' "${OUT}" | jq -sec '[.[][] | select(.type == "required_status_checks") | .parameters.required_status_checks[].context] | unique' 2>/dev/null) || { fail "required context の形式"; return 1; }
-  gh_api --paginate "${repo_path}/commits/${HEAD}/check-runs" || { fail "check-runs"; return 1; }
-  cr=$(printf '%s' "${OUT}" | jq -sec '[.[].check_runs[].name]' 2>/dev/null) || { fail "check-runs の形式"; return 1; }
-  gh_api --paginate "${repo_path}/commits/${HEAD}/statuses" || { fail "statuses"; return 1; }
-  st=$(printf '%s' "${OUT}" | jq -sec '[.[][].context]' 2>/dev/null) || { fail "statuses の形式"; return 1; }
-  have=$(jq -nc --argjson a "${cr}" --argjson b "${st}" '$a + $b') || { fail "context の結合"; return 1; }
+  fetch_snapshot 1 0 0 || return 1
+  local enc req have
+  if [ -z "${REQ_MEMO}" ]; then
+    enc=$(jq -rn --arg b "${base}" '$b | @uri') || { fail "ブランチ名のエンコード"; return 1; }
+    # gh のキャッシュは 404 などの失敗応答も TTL の間返すので、キャッシュ経由の取得か解析が失敗したら、キャッシュなしで 1 回だけ取り直す
+    req=""
+    if [ "${rules_cache_sec}" -gt 0 ] && gh_api --cache "${rules_cache_sec}s" --paginate "${repo_path}/rules/branches/${enc}" \
+      && req=$(printf '%s' "${OUT}" | jq -sec "${REQ_JQ}" 2>/dev/null); then
+      :
+    else
+      gh_api --paginate "${repo_path}/rules/branches/${enc}" || { fail "rules/branches"; return 1; }
+      req=$(printf '%s' "${OUT}" | jq -sec "${REQ_JQ}" 2>/dev/null) || { fail "required context の形式"; return 1; }
+    fi
+    REQ_MEMO=${req}
+  fi
+  req=${REQ_MEMO}
+  have=$(printf '{"runs":%s,"sts":%s}' "${SNAP_RUNS}" "${SNAP_STS}" | snapshot_context_names) || { fail "context の名前"; return 1; }
   O_MISSING=$(jq -n --argjson r "${req}" --argjson h "${have}" '[$r[] | select(. as $c | ($h | index($c)) | not)] | length') || { fail "不足件数の算出"; return 1; }
   O_REQTOTAL=$(printf '%s' "${req}" | jq 'length') || { fail "required 件数"; return 1; }
   case "${O_MISSING}${O_REQTOTAL}" in *[!0-9]*) fail "件数の形式"; return 1 ;; esac
@@ -572,29 +773,14 @@ O_CR_TOTAL=0; O_CR_PASSED=0; O_CR_RUNNING=0; O_CR_FAILED=0
 observe_reviews() {
   O_APPROVED=0; O_CHANGES=0; O_COMMENTED=0; O_PENDINGREV=0; O_DISMISSED=0; O_REVIEWS=0
   O_CR_TOTAL=0; O_CR_PASSED=0; O_CR_RUNNING=0; O_CR_FAILED=0
-  resolve_head || return 1
+  fetch_snapshot 1 1 0 || return 1
   local rv cr
-  gh_api --paginate "${repo_path}/pulls/${pr}/reviews" || { fail "pulls/reviews"; return 1; }
-  rv=$(printf '%s' "${OUT}" | jq -sr --arg l "${slug}[bot]" --arg h "${HEAD}" '
-    [.[][] | select(.user.login == $l and .commit_id == $h) | .state] as $s
-    | [ ($s | map(select(. != "DISMISSED")) | length),
-        ($s | map(select(. == "APPROVED")) | length),
-        ($s | map(select(. == "CHANGES_REQUESTED")) | length),
-        ($s | map(select(. == "COMMENTED")) | length),
-        ($s | map(select(. == "PENDING")) | length),
-        ($s | map(select(. == "DISMISSED")) | length) ] | join(" ")' 2>/dev/null) || { fail "レビューの形式"; return 1; }
+  rv=$(printf '%s' "${SNAP_REVIEWS}" | snapshot_reviews_counts "${slug}" "${HEAD}") || { fail "レビューの形式"; return 1; }
   # shellcheck disable=SC2086
   set -- ${rv}
   [ $# -eq 6 ] || { fail "レビュー件数の形式"; return 1; }
   O_REVIEWS=$1; O_APPROVED=$2; O_CHANGES=$3; O_COMMENTED=$4; O_PENDINGREV=$5; O_DISMISSED=$6
-  gh_api --paginate "${repo_path}/commits/${HEAD}/check-runs" || { fail "check-runs"; return 1; }
-  cr=$(printf '%s' "${OUT}" | jq -sr --arg s "${slug}" '
-    [.[].check_runs[] | select(.app.slug == $s) | (.conclusion // .status)] as $v
-    | [ ($v | length),
-        ($v | map(select(. == "success" or . == "neutral" or . == "skipped")) | length),
-        ($v | map(select(. == "queued" or . == "in_progress" or . == "waiting" or . == "pending" or . == "requested")) | length),
-        ($v | map(select(. != "success" and . != "neutral" and . != "skipped" and . != "queued" and . != "in_progress"
-                        and . != "waiting" and . != "pending" and . != "requested")) | length) ] | join(" ")' 2>/dev/null) || { fail "check-run の形式"; return 1; }
+  cr=$(printf '%s' "${SNAP_RUNS}" | snapshot_app_runs_counts "${slug}") || { fail "check-run の形式"; return 1; }
   # shellcheck disable=SC2086
   set -- ${cr}
   [ $# -eq 4 ] || { fail "check-run 件数の形式"; return 1; }
@@ -619,13 +805,19 @@ O_THREADS=0; O_UNRESOLVED=0; DETAIL_LINES=""
 observe_threads() {
   O_THREADS=0; O_UNRESOLVED=0; DETAIL_LINES=""
   local owner name cursor="" pages=0 page cnt has end piece
-  if [ -n "${repo}" ]; then
-    owner=${repo%%/*}
-    name=${repo#*/}
-  else
-    owner='{owner}'
-    name='{repo}'
+  if [ "${mode}" = threads ]; then
+    # 件数だけなら共通のスナップショットで取る（本文が要る threads-detail は下の THREADS_QUERY）
+    fetch_snapshot 0 0 1 || return 1
+    cnt=$(printf '%s' "${SNAP_THREADS}" | snapshot_threads_counts) || { fail "件数の算出"; return 1; }
+    # shellcheck disable=SC2086
+    set -- ${cnt}
+    case "${1:-}${2:-}" in '' | *[!0-9]*) fail "件数の形式"; return 1 ;; esac
+    O_THREADS=$1; O_UNRESOLVED=$2
+    return 0
   fi
+  gql_owner_name
+  owner=${G_OWNER}
+  name=${G_NAME}
   while :; do
     pages=$((pages + 1))
     # 5000 スレッドを超える PR は想定外。無限ループを避けて失敗として扱う
@@ -951,6 +1143,8 @@ run_observe() {
     added-files) observe_added_files ;;
     policy-paths) observe_policy_paths ;;
     fix-overlap) observe_fix_overlap ;;
+    failed-checks) observe_failed_checks ;;
+    base-checks) observe_base_checks ;;
     optin-record) observe_optin_record ;;
   esac
 }
@@ -1050,6 +1244,8 @@ if [ "${err}" -ne 0 ] || [ "${inconclusive}" -eq 1 ]; then
   O_PP_STATE=""; O_PP_FILES=0; O_PP_POLICY=0; O_PP_UNPLANNED=0; O_PP_TRUNC=0
   O_FO_STATE=""; O_FO_HEAD=""; O_FO_COMPARE="none"; O_FO_NEW=0; O_FO_OVERLAP=0; O_FO_TRUNC=0; O_FO_IDS='[]'
   O_OR_PASS='[]'; O_OR_NONPASS='[]'
+  O_FC_FAILED=0; O_FC_UNSAFE=0; O_FC_NAMES='[]'
+  O_FC_BASEERR=0; O_FC_BASESHA=''; O_FC_BASEVERDICT='[]'; O_BC_SHA=''; O_BC_VERDICT='[]'
   RH_JSON=""; O_RH_TOTAL=0; O_RH_FETCHED=0; O_RH_INCLUDED=0; O_RH_FILES=0; O_RH_TRUNC=0; O_RH_FTRUNC=0
 fi
 
@@ -1110,6 +1306,17 @@ case "${mode}" in
     payload=$(jq -cnS --arg m "${mode}" --arg is "${input_sha}" --arg oc "${outcome}" --arg st "${O_FO_STATE}" --arg hs "${O_FO_HEAD}" --arg cp "${O_FO_COMPARE}" \
       --argjson e "${err}" --argjson nt "${O_FO_NEW}" --argjson ov "${O_FO_OVERLAP}" --argjson tr "${O_FO_TRUNC}" --argjson ids "${O_FO_IDS}" \
       '{mode: $m, inputSha256: $is, outcome: $oc, err: $e, state: $st, headSha: $hs, compare: $cp, newThreads: $nt, overlap: $ov, truncated: $tr, threadIds: $ids}')
+    ;;
+  failed-checks)
+    payload=$(jq -cnS --arg m "${mode}" --arg is "${input_sha}" --arg oc "${outcome}" --arg hs "${HEAD}" --arg bs "${O_FC_BASESHA}" \
+      --argjson e "${err}" --argjson fa "${O_FC_FAILED}" --argjson un "${O_FC_UNSAFE}" --argjson nm "${O_FC_NAMES}" --argjson be "${O_FC_BASEERR}" --argjson bv "${O_FC_BASEVERDICT}" \
+      '{mode: $m, inputSha256: $is, outcome: $oc, err: $e, headSha: $hs, failed: $fa, unsafe: $un, names: $nm, baseErr: $be, baseSha: $bs, baseVerdict: $bv}')
+    ;;
+  base-checks)
+    # 取得失敗のときは names・verdict を空・unsafe を 0・baseSha を空にする（途中まで読んだ名前を出さない。ホストは err を先に見る）
+    payload=$(jq -cnS --arg m "${mode}" --arg is "${input_sha}" --arg oc "${outcome}" --arg bs "${O_BC_SHA}" \
+      --argjson e "${err}" --argjson nm "${O_BC_NAMES}" --argjson v "${O_BC_VERDICT}" --argjson un "${O_BC_UNSAFE}" \
+      '{mode: $m, inputSha256: $is, outcome: $oc, err: $e} + (if $e == 1 then {baseSha: "", names: [], verdict: [], unsafe: 0} else {baseSha: $bs, names: $nm, verdict: $v, unsafe: $un} end)')
     ;;
   review-history)
     payload=$(jq -cnS --arg m "${mode}" --arg is "${input_sha}" --arg oc "${outcome}" \
