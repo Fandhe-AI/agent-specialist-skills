@@ -188,6 +188,14 @@ skills/                               -- スキル本体（各ディレクトリ
       history.md                      -- 分野の歴史の要点（見取り図・繰り返すパターン・相談の種類別の使い方）
       metrics.md                      -- 指標と目標の詳細（指標の階層・北極星指標・虚栄の指標・守る指標・OKR）
       review-checklist.md             -- 判断の記録を返す前の点検（原稿と記録で判断できる項目と、決める人・関係者に確かめる項目、実測・調べが要る項目）
+      response-patterns.md            -- 回答例・反応パターン（ありがちな依頼に返す問い）
+      discovery-prioritization.md     -- 問題と解決策の区別・発見と検証の判断・優先順位の枠組みの使い分けと限界
+      not-build-outcomes.md           -- 作らない・止める判断・成果と出力（指標の定義・守る指標・指標が目標になる歪み）
+      alignment-roadmap-records.md    -- 上位の判断との整合・関係者との合意とロードマップ・何を作るかの記録
+      disputes-versions-lenses.md     -- 出典どうしで食い違う論点・出典の日付・人物・組織別の視点（レンズ）・失敗パターン
+      skill-handoffs.md               -- 他のスペシャリスト skill との分担
+      unverified-claims.md            -- よく引用されるが出典を確認できていないもの
+      examples-index.md               -- 制作例ごとの内容の説明表
     examples/                         -- 制作例（次の四半期に取り組む候補 3 件の順を推す判断の記録・機能の要望を作らないと決める前後の記録・出す前の PRD 草案のレビュー。3 件）
 .agents/
   skills/                             -- npx skills add で vendored した開発用 CLI・参照スキル（27 件。anthropic-claude-code, commitlint, github-docs, … ）
