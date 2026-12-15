@@ -68,6 +68,11 @@ skills/                               -- スキル本体（各ディレクトリ
     references/
       sources.md                      -- 出典台帳（引用原文・発言者・媒体・日付・URL・検証区分）
       design-history.md               -- デザイン史の要点（見取り図・繰り返すパターン・媒体別の使い方）
+      material3-android-web.md        -- Material 3 の構造・Android・Web・Expressive の研究の読み方・制作時の指針
+      design-system-practice.md       -- デザインシステムの設計・トークン・ガバナンス・移行
+      responses-lenses-pitfalls.md    -- 回答例・反応パターン・人物別の視点（レンズ）・失敗パターン・「〜っぽく」の翻訳
+      review-process-routing.md       -- 作る前の方向性・デザイン史の使い方・他の skill との分担・レビュー観点チェックリスト
+      unverified-claims.md            -- よく引用されるが出典を確認できていないもの
     examples/                         -- 制作例（Android の list-detail 画面・Button の仕様書・ダークテーマ方針・移行計画・デザイントークン・DESIGN.md と DTCG の対応。6 件）
   designer-dataviz/                   -- データビジュアライゼーションデザイナー（統計グラフ・図表・ダッシュボードの図。スペシャリスト skill）
     SKILL.md
