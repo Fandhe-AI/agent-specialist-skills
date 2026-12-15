@@ -110,12 +110,22 @@ skills/                               -- スキル本体（各ディレクトリ
     references/
       sources.md                      -- 出典台帳（引用原文・発言者・媒体・日付・URL・検証区分）
       design-history.md               -- デザイン史の要点（見取り図・繰り返すパターン・媒体別の使い方）
+      responses-lenses-pitfalls.md    -- 回答例・反応パターンと「〜っぽく」の翻訳・人物別の視点（レンズ）・失敗パターン
+      layers-performance-assets.md    -- 3 層の設計・性能予算・素材の工程と到達点
+      motion-libraries-rights.md      -- 動きの安全・版と配布（外部ライブラリ）・生成の出力・シェーダーのコードの権利
+      production-guidelines.md        -- 制作時の指針（描画の条件・文脈の喪失・シェーダーの精度・トグル）
+      review-routing-history.md       -- デザイン史の使い方・他の skill との分担・レビュー観点チェックリスト
+      unverified-claims.md            -- よく引用されるが出典を確認できていないもの
     examples/                         -- 制作例（シェーダーのグラデーション背景・粒子の製品ヒーロー・スクロールで進む手続き的 3D・生成的ポスター・歪みのギャラリー。5 件）
   designer-interaction/               -- インタラクションデザイナー・デザインエンジニア（操作感・ページ遷移・スクロール演出・ローディング・応答画面の動き。スペシャリスト skill）
     SKILL.md
     references/
       sources.md                      -- 出典台帳（引用原文・発言者・媒体・日付・URL・検証区分）
       design-history.md               -- デザイン史の要点（見取り図・繰り返すパターン・媒体別の使い方）
+      responses-lenses-pitfalls.md    -- 回答例・反応パターン・人物別の視点（レンズ）・流派の失敗パターン・「〜っぽく」の翻訳
+      motion-states-production.md     -- 動きの設計・待ちと状態・キーボード・AI の応答・Web 標準の動き・制作時の指針
+      review-routing-history.md       -- 他の skill との分担・デザイン史の使い方・レビュー観点チェックリスト
+      unverified-claims.md            -- よく引用されるが出典を確認できていないもの
     examples/                         -- 制作例（コンポーネントの動きの仕様・一覧から詳細へのページ遷移・スクロール連動の製品説明・読み込みと楽観的更新と取り消し・AI 下書きの応答画面。5 件）
   designer-admin/                     -- 管理画面・業務画面のデザイナー（一覧・詳細・絞り込み・一括操作・社内ツール。スペシャリスト skill）
     SKILL.md
@@ -141,6 +151,12 @@ skills/                               -- スキル本体（各ディレクトリ
       jp-style.md                     -- 国内の表記と敬語
       design-history.md               -- デザイン史の要点（見取り図・繰り返すパターン・媒体別の使い方）
       review-checklist.md             -- 文言の点検表
+      responses-lenses-pitfalls.md    -- 回答例・反応パターン・人物と組織の視点（レンズ）・失敗パターン
+      voice-glossary-translation.md   -- ボイスとトーン・用語集・翻訳を前提にした書き方
+      deceptive-copy-and-checks.md    -- 騙しの文言を書かない・金額と期限と条件・文言の確かめ方
+      disagreements-and-numbers.md    -- 出典どうしで食い違う論点・数値の扱い
+      review-routing-history.md       -- 他の skill との分担・デザイン史の使い方・レビュー観点チェックリスト
+      unverified-claims.md            -- よく引用されるが出典を確認できていないもの
     examples/                         -- 制作例（診療所の予約フォーム・私鉄の運行情報・市の断水のお知らせ・送金アプリの騙しの文言を断る例・大学の履修登録の用語集と多言語化。5 件）
   designer-accessibility/             -- アクセシビリティの専門家（WCAG・JIS X 8341-3・支援技術での確かめ方。スペシャリスト skill）
     SKILL.md
