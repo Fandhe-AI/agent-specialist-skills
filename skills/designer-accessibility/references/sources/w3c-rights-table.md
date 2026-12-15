@@ -69,4 +69,4 @@
 | S255 | [Disclosure (Show/Hide) Pattern \| APG \| WAI \| W3C](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
 | S256 | [Tree View Pattern \| APG \| WAI \| W3C](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/) | Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. See Permission to Use WAI Material. | ページに表示なし | W3C Software and Document License（2023 版）※ |
 
-※ ページの末尾は左のライセンスにリンクするが、[Permission to Use WAI Material](https://www.w3.org/WAI/about/using-wai-material/) は WAI のページに Document License が適用されると書く。どちらが効くかは確かめていないので、両方の全文を下に置く。
+※ ページの末尾は左のライセンスにリンクするが、[Permission to Use WAI Material](https://www.w3.org/WAI/about/using-wai-material/) は WAI のページに Document License が適用されると書く。どちらが効くかは確かめていないので、両方の全文を [w3c-license-texts.md](w3c-license-texts.md) に置く。

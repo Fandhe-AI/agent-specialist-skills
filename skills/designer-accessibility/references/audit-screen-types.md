@@ -54,7 +54,7 @@
 ### コンボボックス（候補の一覧つきの入力）
 
 - 確かめる操作（実測）: キーボードだけで、候補を開く・選ぶ・確定する・閉じる。ツリーの役割と状態。打った値が焦点移動で消えないか。候補の件数の通知
-- 出典のある指針: コンボボックスは Tab の順路に入り、Esc でポップアップを閉じ、役割 combobox に `aria-controls`・`aria-expanded` を持つ。ポップアップが listbox・grid・tree のときは、項目へ移っても DOM の焦点は combobox に残り、`aria-activedescendant` が項目を指す。dialog のポップアップでの焦点の扱い（実際の焦点を中へ移すか）は引用に無く、APG で確かめる（S254）。ライブラリの既定値は `library-defaults.md` の 5。通知は状態メッセージの形で（4.1.3。S031）
+- 出典のある指針: コンボボックスは Tab の順路に入り、Esc でポップアップを閉じ、役割 combobox に `aria-controls`・`aria-expanded` を持つ。ポップアップが listbox・grid・tree のときは、項目へ移っても DOM の焦点は combobox に残り、`aria-activedescendant` が項目を指す。dialog のポップアップでの焦点の扱い（実際の焦点を中へ移すか）は引用に無く、APG で確かめる（S254）。ライブラリの既定値は `library-defaults-tabs-toasts.md` の 5。通知は状態メッセージの形で（4.1.3。S031）
 - 本 skill の整理（推測）: 候補が開くことと、候補の件数が変わることは、焦点を奪わずに伝える（件数の通知は S254 の引用に無い）
 - 支援技術・人: 候補を移動したときの読み上げ、確定したときの読み上げ
 

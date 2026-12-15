@@ -320,4 +320,4 @@ render();
 - `hidden` 属性で出し入れする要素は、CSS の `display` の指定に負けないよう、全体の規則 `[hidden] { display: none !important; }` で隠す（`display: grid` や `display: flex` を持つ要素は、この規則が無いと `hidden` を付けても隠れない）
 - `CASES` は、次の期限（`due`）と、その種類（`dueKind`）を、工程から導いた値で持つ。DB の日付 6 列のうち、一覧に出す次の期限の元になる 4 列は省き、要約パネルに出す受付日（`received`）と契約日（`contracted`。契約前は `null`）だけを持つ。導出の規則は共有設定のとおり
 - 動きは使わない（`prefers-reduced-motion` の分岐は要らない）
-- UI ライブラリの表の部品を使う場合は、先に `../references/library-defaults.md` の「既定値の台帳」の 1（数字）・3（状態）・7（狭い画面）・10（並べ替え・支援技術）を確かめる。見た目やコードは写さず、列・状態・見出しの定義（このファイルの対応表）を先に作る
+- UI ライブラリの表の部品を使う場合は、先に `../references/library-defaults.md` の「既定値の台帳」の 1（数字）・3（状態）・7（狭い画面）・10（並べ替え・支援技術）を確かめる。見た目やコードは写さず、列・状態・見出しの定義（`list-from-db-columns.md` の「列の対応表」）を先に作る

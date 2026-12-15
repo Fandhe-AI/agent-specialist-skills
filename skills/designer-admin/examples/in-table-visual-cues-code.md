@@ -248,4 +248,4 @@ renderMonths();
 - 棒の幅は、`bar.style.setProperty('--p', …)` で CSS のカスタムプロパティに渡し、`calc(var(--p) * 1%)` で長さにする。データを属性やスタイルの文字列に連結しない
 - 新しい機能と、非対応のときの姿（対応状況は本 skill で照合していない）: `line-clamp`（工事名の 2 行切り。非対応なら全文）、`clip-path`（読み上げ専用の文字を隠す）、`calc()` と CSS カスタムプロパティの組み合わせ（棒の幅。非対応のときの姿は測っていない。未検証）、JavaScript の `replaceAll`・`replaceChildren`・`??`。新しい色の指定（`oklch()` など）は使わない。動きは使わない（`prefers-reduced-motion` の分岐は要らない）
 - `hidden` 属性で出し入れする要素は、CSS の `display` の指定に負けないよう、全体の規則 `[hidden] { display: none !important; }` で隠す（`display: grid` や `display: flex` を持つ要素は、この規則が無いと `hidden` を付けても隠れない）
-- UI ライブラリの表の部品を使う場合は、先に `../references/library-defaults.md` の「既定値の台帳」の 1（数字）・3（状態）・11（日付・時刻）を確かめる。見た目やコードは写さず、どの列に図を置くかの判断（上の表）を先に決める
+- UI ライブラリの表の部品を使う場合は、先に `../references/library-defaults.md` の「既定値の台帳」の 1（数字）・3（状態）・11（日付・時刻）を確かめる。見た目やコードは写さず、どの列に図を置くかの判断（`in-table-visual-cues.md` の「データバーを置く列・置かない列」の表）を先に決める

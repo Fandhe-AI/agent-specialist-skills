@@ -190,7 +190,7 @@ render();
 </html>
 ```
 
-- 表は `table`・`caption`・`th scope` で組み、一括操作と焦点の移動は上の仕様のとおり。選択は、行を作り直さずに状態だけを更新するので、チェックボックスの焦点が残る
+- 表は `table`・`caption`・`th scope` で組み、一括操作と焦点の移動は `filters-views-bulk-actions.md` の `## 仕様` のとおり。選択は、行を作り直さずに状態だけを更新するので、チェックボックスの焦点が残る
 - 新しい機能と、非対応のときの姿（対応状況は本 skill で照合していない）: `dialog` と `showModal`（非対応なら確認が出ず、削除が動かない。古いブラウザーでは使えない）、`line-clamp`（非対応なら全文）、`accent-color`、`clip-path`、`minmax(min(100%, 11rem), 1fr)`（古いブラウザーでは 1 列）、`replaceAll`・`replaceChildren`。`oklch()` などの新しい色の指定は使わない
 - `hidden` 属性で出し入れする要素は、CSS の `display` の指定に負けないよう、全体の規則 `[hidden] { display: none !important; }` で隠す（`display: grid` や `display: flex` を持つ要素は、この規則が無いと `hidden` を付けても隠れない）
 - 動きは使わない（`prefers-reduced-motion` の分岐は要らない）。取り消しの表示を消すタイマーも持たない。UI ライブラリの表の部品を使う場合は、先に `../references/library-defaults.md` の「既定値の台帳」の 10（並べ替え・支援技術）ほか、選択と一括操作に関わる項目を確かめる。見た目やコードは写さない
