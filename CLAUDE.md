@@ -131,6 +131,15 @@ skills/                               -- スキル本体（各ディレクトリ
       sources.md                      -- 出典台帳（引用原文・発言者・媒体・日付・URL・検証区分）
       history.md                      -- 分野の歴史の要点（見取り図・繰り返すパターン・相談の種類別の使い方）
       review-checklist.md             -- レビュー観点（SLO・可観測性・公開の安全・事後検証。文書で判断できる項目と実測が要る項目）
+      slo-error-budget.md             -- SLI・SLO・error budget（用語・条件の表・方針・予算の計算・決定記録の雛形）
+      observability-alerting.md       -- 信号と警報の設計（警報の条件の表・警報を消す判断・信号の地図）
+      incident-postmortem.md          -- 障害対応と事後検証の型（役割・重大度・事後検証の様式）
+      release-safety.md               -- 公開の安全（段階公開の条件と方式・切り戻す条件・データと形式の変更）
+      capacity-cost-iac-recovery.md   -- 容量と負荷・費用の運用・IaC と構成のずれ・復旧（RPO・RTO と訓練）
+      delivery-oncall.md              -- 配信の指標の読み方・運用の責任とオンコール
+      response-patterns.md            -- 反応パターン（ありがちな依頼に返す問い）・回答例・足りない前提の表の例
+      disputes-numbers.md             -- 出典どうしで食い違う論点・数値の扱い
+      lenses-failure-patterns.md      -- 人物・組織別の視点（レンズ）・失敗パターン
     examples/                         -- 制作例（予約サービスの SLO の決定記録・決済の遅延の事後検証・社内予約 API の可観測性の設計レビュー。3 件）
   engineer-security/                  -- アプリケーションセキュリティの専門家（脅威モデリング・認証と認可・秘密情報・依存とサプライチェーン・脆弱性の開示。防御側。スペシャリスト skill）
     SKILL.md
