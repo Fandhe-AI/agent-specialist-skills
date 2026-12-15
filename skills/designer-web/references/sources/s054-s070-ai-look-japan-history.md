@@ -52,7 +52,7 @@
 - URL: https://dev.to/alanwest/why-every-ai-built-website-looks-the-same-blame-tailwinds-indigo-500-3h2p
 - 取得日: 2026-11-15
 - 検証区分: C
-- 備考: 『AI 製サイトが似る』という体感を、紫グラデーション・Inter・角丸カード・3 列アイコンのグリッドで具体化した記事。原因を Tailwind UI の bg-indigo-500 に帰す説（Adam Wathan の 2025 年 8 月の投稿とされる）は、この記事の記述で、投稿本体は X が取得できず未確認（末尾の一覧）。体感の記述で、頻度の測定は無い
+- 備考: 『AI 製サイトが似る』という体感を、紫グラデーション・Inter・角丸カード・3 列アイコンのグリッドで具体化した記事。原因を Tailwind UI の bg-indigo-500 に帰す説（Adam Wathan の 2025 年 8 月の投稿とされる）は、この記事の記述で、投稿本体は X が取得できず未確認（[unverified-and-limits.md](unverified-and-limits.md) の一覧）。体感の記述で、頻度の測定は無い
 
 ### S57 prg.sh「Why Your AI Keeps Building the Same Purple Gradient Website」
 
@@ -72,7 +72,7 @@
 - URL: https://www.utsubo.com/blog/built-with-ai-trust-signals-2026
 - 取得日: 2026-11-15
 - 検証区分: C
-- 備考: 制作会社が自社の受注につなげる文脈で書いた、AI 製の見た目の指標 12 件。『似ていること』が最大の損失、という主張。利害（カスタム制作の営業）がある。本文は、訪問者が信頼を判断するまでの時間に関する研究を引くが、原典は取得できず未検証（末尾の一覧）
+- 備考: 制作会社が自社の受注につなげる文脈で書いた、AI 製の見た目の指標 12 件。『似ていること』が最大の損失、という主張。利害（カスタム制作の営業）がある。本文は、訪問者が信頼を判断するまでの時間に関する研究を引くが、原典は取得できず未検証（[unverified-and-limits.md](unverified-and-limits.md) の一覧）
 
 ### S59 Jeff Humble（The Fountain Institute）「7 Signs a UI Has Been Vibe Coded (And How to Avoid Them)」
 

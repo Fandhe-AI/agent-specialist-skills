@@ -90,4 +90,4 @@
 - URL: https://www.smashingmagazine.com/design-systems-book/
 - 取得日: 2026-11-15
 - 検証区分: R
-- 備考: 出版社の紹介文（Kholmatova 本人の文ではない）。書籍の逐語引用は載せない。要旨は「引用ではない参照」の節に別に書く。
+- 備考: 出版社の紹介文（Kholmatova 本人の文ではない）。書籍の逐語引用は載せない。要旨は [non-quotes-and-w3c-rights.md](non-quotes-and-w3c-rights.md) の「引用ではない参照」の節に別に書く。

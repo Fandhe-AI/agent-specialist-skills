@@ -192,8 +192,8 @@ void main() {
 
 本例は、ライブラリを使わないほうが小さく済む。2D の構成と SVG の書き出しが中心で、3D のシーンもカメラも要らない。
 
-- three.js（three@0.187.0。S147）を使っても、全面の板に網点のシェーダーを掛ける作りになり、`shader-gradient-background.md` の小節と同じになる。利点は小さい。版と完全性の扱い（S43、S49）は、その小節のとおり
-- 生成芸術の入口の道具には p5.js がある。公式は、コードで絵を作り、学ぶための親しみやすい道具と説明する（S15）。英語の原文（S15）: "p5.js is a friendly tool for learning to code and make art." 日本語は要旨。使うなら、`p5@2.4.0`（2026-11-16 に npm の latest として確認した版。出典なし）のように完全な版番号で固定する。`@latest`・範囲指定・版の省略・タグ名は使わない。完全性は、セルフホストか Subresource Integrity で確かめる（p5.js の配布ファイルとそのハッシュは、本例で確認していない。未実行）。CSP・nonce の扱いは `shader-gradient-background.md` の同名の小節のとおり
+- three.js（three@0.187.0。S147）を使っても、全面の板に網点のシェーダーを掛ける作りになり、`../shader-gradient-background/code.md` の小節と同じになる。利点は小さい。版と完全性の扱い（S43、S49）は、その小節のとおり
+- 生成芸術の入口の道具には p5.js がある。公式は、コードで絵を作り、学ぶための親しみやすい道具と説明する（S15）。英語の原文（S15）: "p5.js is a friendly tool for learning to code and make art." 日本語は要旨。使うなら、`p5@2.4.0`（2026-11-16 に npm の latest として確認した版。出典なし）のように完全な版番号で固定する。`@latest`・範囲指定・版の省略・タグ名は使わない。完全性は、セルフホストか Subresource Integrity で確かめる（p5.js の配布ファイルとそのハッシュは、本例で確認していない。未実行）。CSP・nonce の扱いは `../shader-gradient-background/code.md` の同名の小節のとおり
 - どちらを使っても、構成を作る `compose` を、描画から切り離しておく。書き出しの SVG と、画面の描画が、同じ元から出るため
 
 未実行（本節に、実行するコードは載せない）。

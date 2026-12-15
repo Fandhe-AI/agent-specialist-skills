@@ -176,7 +176,7 @@
 - URL: https://brutalistwebsites.com/
 - 取得日: 2026-11-15
 - 検証区分: R
-- 備考: ブルータリズム系サイトの集積サイトが自分の立場を述べる 1 文。『軽さ・楽観・軽薄さへの反動』という位置づけ。運営者・日付の記載が取得ページに無く、区分は R。ブルータリズムの命名の起点（Pascal Deville など）は確認していない（末尾の一覧）
+- 備考: ブルータリズム系サイトの集積サイトが自分の立場を述べる 1 文。『軽さ・楽観・軽薄さへの反動』という位置づけ。運営者・日付の記載が取得ページに無く、区分は R。ブルータリズムの命名の起点（Pascal Deville など）は確認していない（[unverified-and-limits.md](unverified-and-limits.md) の一覧）
 
 ### S50 Sam Goree・Bardia Doosti・David Crandall・Norman Su「Investigating the Homogenization of Web Design: A Mixed-Methods Approach」（プロジェクトページ）
 

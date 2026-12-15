@@ -24,7 +24,7 @@
 - URL: https://zeldman.com/2008/06/19/art-direction-on-the-web/
 - 取得日: 2026-11-15
 - 検証区分: B
-- 備考: Zeldman の記事内の引用で、本人サイトの原文との照合はしていない。『雑誌の設計と同じ考え方: 内容の扱い方の仕組みはひとつで、各記事の組みはその枠内で個別に変えられる』という構想。のちの Web のアートディレクション論（S03・S04）の出発点として使う。Jason Santa Maria の経歴は検索要約のみで未検証（末尾の一覧）
+- 備考: Zeldman の記事内の引用で、本人サイトの原文との照合はしていない。『雑誌の設計と同じ考え方: 内容の扱い方の仕組みはひとつで、各記事の組みはその枠内で個別に変えられる』という構想。のちの Web のアートディレクション論（S03・S04）の出発点として使う。Jason Santa Maria の経歴は検索要約のみで未検証（[unverified-and-limits.md](unverified-and-limits.md) の一覧）
 
 ### S03 Stephen Hay「Art Direction and the Web」
 

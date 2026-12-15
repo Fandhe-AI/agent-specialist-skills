@@ -211,7 +211,7 @@ void main() {
 
 three.js の `Points` と `ShaderMaterial` で、同じ構造を作れる。補間の重みは `uniform` で渡し、3 つの形は `BufferGeometry` の属性に持つ。
 
-- 版は three@0.187.0（r187。S147。S148 は区分 R）に固定する。`@latest`・範囲指定・版の省略・タグ名は使わない。import map で版を明示し（S43）、完全性は `integrity`（S49）。r187 の `three.module.js` は `./three.core.js` を読み込むので、両方の URL に付ける（2026-11-16 に取得したファイルで確認。出典なし）。ハッシュの値・別の経路での照合・`integrity` に対応しないブラウザの扱い・CSP は `shader-gradient-background.md` の同名の小節にある。版を変えたらハッシュも計算し直し、合わなくても `integrity` を外さない
+- 版は three@0.187.0（r187。S147。S148 は区分 R）に固定する。`@latest`・範囲指定・版の省略・タグ名は使わない。import map で版を明示し（S43）、完全性は `integrity`（S49）。r187 の `three.module.js` は `./three.core.js` を読み込むので、両方の URL に付ける（2026-11-16 に取得したファイルで確認。出典なし）。ハッシュの値・別の経路での照合・`integrity` に対応しないブラウザの扱い・CSP は `../shader-gradient-background/code.md` の同名の小節にある。版を変えたらハッシュも計算し直し、合わなくても `integrity` を外さない
 - 手書きの GLSL は `WebGLRenderer` に固定する（S40、S41）
 - スクロールのときだけ描く方針は、three.js でも同じである。常時のループを回さない（S61）。three.js のマニュアルは、連続して描くのは電力の無駄だと述べる（S61）
 - 使い終えた資源は自分で解放する（S60、S55）
@@ -240,7 +240,7 @@ const material = new THREE.ShaderMaterial({
   transparent: true, depthWrite: false, premultipliedAlpha: true,
   blending: dark ? THREE.AdditiveBlending : THREE.NormalBlending   // 本体と同じ
 });
-// scene・camera・Points の追加は `particle-product-hero.md` の同名の節と同じ。カメラ距離は章ごとに変える
+// scene・camera・Points の追加は `../particle-product-hero/code.md` の同名の節と同じ。カメラ距離は章ごとに変える
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg'), antialias: false, alpha: true, powerPreference: 'low-power' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 // スクロールのときに uW を更新して renderer.render(scene, camera) を 1 回呼ぶ。収束するまで rAF で回し、止める

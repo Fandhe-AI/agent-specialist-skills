@@ -204,8 +204,8 @@ void main() {
 
 three.js の `Points` と `ShaderMaterial` で同じ見た目を作れる。行列・カメラ・描画ループの枠組みを任せられる一方、版の固定と配布の扱いが増える。
 
-- 版は three@0.187.0（r187。S147。S148 は区分 R）に固定する。`@latest`・範囲指定・版の省略・タグ名は使わない。import map で版を明示し（S43）、完全性は `integrity` で確かめる（S49）。外部ホストの乗っ取りの危険は S48、実例は S50（three.js の CDN の事例ではない）。対応しないブラウザでは検証されないことがあるので、セルフホストを第一にする。版を変えたらハッシュも計算し直し、合わなくても `integrity` を外さない。詳細は `shader-gradient-background.md` の同名の小節にある
-- r187 の `three.module.js` は `./three.core.js` を読み込む（2026-11-16 に取得したファイルで確認。出典なし）。`integrity` には 2 つの URL を載せる。ハッシュの値・計算と、別の経路（`npm pack` の tarball）での照合は、同じ小節にある。値は `shader-gradient-background.md` の同名の小節にある。セルフホストなら、同じファイルを自分のサーバーから配る
+- 版は three@0.187.0（r187。S147。S148 は区分 R）に固定する。`@latest`・範囲指定・版の省略・タグ名は使わない。import map で版を明示し（S43）、完全性は `integrity` で確かめる（S49）。外部ホストの乗っ取りの危険は S48、実例は S50（three.js の CDN の事例ではない）。対応しないブラウザでは検証されないことがあるので、セルフホストを第一にする。版を変えたらハッシュも計算し直し、合わなくても `integrity` を外さない。詳細は `../shader-gradient-background/code.md` の同名の小節にある
+- r187 の `three.module.js` は `./three.core.js` を読み込む（2026-11-16 に取得したファイルで確認。出典なし）。`integrity` には 2 つの URL を載せる。ハッシュの値・計算と、別の経路（`npm pack` の tarball）での照合は、同じ小節にある。値は `../shader-gradient-background/code.md` の同名の小節にある。セルフホストなら、同じファイルを自分のサーバーから配る
 - 手書きの GLSL は `WebGLRenderer` で使う。`WebGLRenderer` は純粋な WebGL 2 の用途で推奨され（S41）、`WebGPURenderer` は `ShaderMaterial` に対応しない（S40）。`WebGPURenderer` は実験段階との記述もある（S39）
 - WebGL 2 を使えない端末やブラウザが、今もありうると three.js のマニュアルは述べる（S62）。使えないとき層 1 を見せる点は本体と同じ
 - 使い終えた資源は自分で解放する（`geometry.dispose()`・`material.dispose()`・`renderer.dispose()`。S60、S55）

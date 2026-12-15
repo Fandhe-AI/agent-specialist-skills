@@ -183,7 +183,7 @@
 - URL: https://blog.superhuman.com/superhuman-is-built-for-speed/
 - 取得日: 2026-11-15
 - 検証区分: A
-- 備考: 自社製品の速度方針の説明（自称）。同記事は 100 ms を Gmail の Paul Buchheit の発言とするが、出典は第三者のツイートの引用で、本人の一次発言は確認していない（未検証・伝聞）
+- 備考: 自社製品の速度方針の説明（自称）。同記事は 100 ms を Gmail の Paul Buchheit の発言とするが、出典は第三者のツイートの引用で、本人の一次発言は確認していない（[unverified-and-limits.md](unverified-and-limits.md) の「未検証・伝聞」）
 
 ### S19 Page Laubheimer（NN/g）
 

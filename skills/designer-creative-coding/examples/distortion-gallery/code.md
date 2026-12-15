@@ -197,7 +197,7 @@ void main() {
 
 three.js の `TextureLoader` と `PlaneGeometry`・`ShaderMaterial` でも作れる。ただし、本例は 1 枚の板に 1 本のシェーダーで、ライブラリが足すものは少ない。
 
-- 版は three@0.187.0（r187。S147。S148 は区分 R）に固定する。`@latest`・範囲指定・版の省略・タグ名は使わない。import map で版を明示し（S43）、完全性は `integrity`（S49）。r187 の `three.module.js` は `./three.core.js` を読み込むので、両方の URL に付ける（2026-11-16 に取得したファイルで確認。出典なし）。ハッシュの値・別の経路での照合・`integrity` に対応しないブラウザの扱い・CSP は `shader-gradient-background.md` の同名の小節にある。版を変えたらハッシュも計算し直し、合わなくても `integrity` を外さない
+- 版は three@0.187.0（r187。S147。S148 は区分 R）に固定する。`@latest`・範囲指定・版の省略・タグ名は使わない。import map で版を明示し（S43）、完全性は `integrity`（S49）。r187 の `three.module.js` は `./three.core.js` を読み込むので、両方の URL に付ける（2026-11-16 に取得したファイルで確認。出典なし）。ハッシュの値・別の経路での照合・`integrity` に対応しないブラウザの扱い・CSP は `../shader-gradient-background/code.md` の同名の小節にある。版を変えたらハッシュも計算し直し、合わなくても `integrity` を外さない
 - 手書きの GLSL は `WebGLRenderer` に固定する（S40、S41）
 - 写真のテクスチャは、`texture.dispose()` で解放する（S60）。本体は解放しないので、この点は本体より進んでいる。GPU 圧縮（KTX2。S59）は、写真では画質が落ちる（S54）
 - 別のオリジンの写真を使うときは、`TextureLoader` の `setCrossOrigin` と、配信側の CORS の許可が要る（出典なし）

@@ -11,9 +11,9 @@
   - B: 第三者の転載・翻訳、または他媒体経由の引用（原典との照合なし）。本人の発言である可能性は高いが、引用元や翻訳の誤りは排除できない。本人の発言として英語逐語で示さず、区分を明記した要旨にする
   - C: 批判・論評側の主張。引用が逐語であることのみを確認し、主張の因果は確認していない。本人の発言として英語逐語で示さず、区分を明記した要旨にする
   - R: 記者・機関・サイトの地の文。発言者本人の発言ではない（本人発言として引用しない）
-  - U: 未検証（末尾の一覧）。事実・引用として使わない
+  - U: 未検証（[unverified-and-limits.md](unverified-and-limits.md) の一覧）。事実・引用として使わない
 - 照合の方法（A の全件）
-  - 取得した本文（HTML は script・style・コメント・タグを除去し、HTML 実体参照を復号し、空白を 1 つに正規化したテキスト。PDF はテキストに変換したもの）に、引用文が逐語で含まれることを文字列の一致で確かめた。台帳の引用文は、取得したテキストから切り出した（手で打ち直していない）。作成後に全件を新規に再取得して再照合した（結果は末尾の「調査の限界」）
+  - 取得した本文（HTML は script・style・コメント・タグを除去し、HTML 実体参照を復号し、空白を 1 つに正規化したテキスト。PDF はテキストに変換したもの）に、引用文が逐語で含まれることを文字列の一致で確かめた。台帳の引用文は、取得したテキストから切り出した（手で打ち直していない）。作成後に全件を新規に再取得して再照合した（結果は[unverified-and-limits.md](unverified-and-limits.md) の「調査の限界」）
   - アポストロフィ・引用符・ダッシュは原文のまま。ページの装飾（太字・リンク・コード書式）は、文字として残らない。Apple の HIG は Apple が各ページに提供する本文データ（JSON）で、Material のトークンは Material Web のリポジトリの生成ファイル（SCSS）で照合した。Viget と Apple の「Thoughts on Flash」は、元の URL が直接取得できなかった（または 404 だった）ため、Wayback Machine の保存コピーの本文で照合した
   - JavaScript で描くページ（m3.material.io の本文・m2.material.io）と Apple のサポートの一部のページは、本文を取得できず、引用していない
 - 日本語の訳・要旨は本 skill の言葉であり、発言者本人の発言ではない
@@ -23,14 +23,14 @@
 
 ## 帰属上の注意
 
-- Nielsen の「0.1・1・10 秒」は、Nielsen 自身が Miller 1968 と Card ら 1991 から続く助言として述べている（S04）。Nielsen の実験結果として書かない。「Doherty の 400 ms」は、取得できた IBM の報告の本文には無く、第三者の要約（Dave Rupert・Laws of UX）にある値である。Rupert は図（the chart）を根拠とするが、図の出所は確認できていない（未検証・伝聞）
+- Nielsen の「0.1・1・10 秒」は、Nielsen 自身が Miller 1968 と Card ら 1991 から続く助言として述べている（S04）。Nielsen の実験結果として書かない。「Doherty の 400 ms」は、取得できた IBM の報告の本文には無く、第三者の要約（Dave Rupert・Laws of UX）にある値である。Rupert は図（the chart）を根拠とするが、図の出所は確認できていない（[unverified-and-limits.md](unverified-and-limits.md) の「未検証・伝聞」）
 - 自社の主張（Linear・Superhuman・Raycast・Vercel・Google）は、区分 A でも「自称」である。「速い」「感触が良い」を事実として書かない。performance.dev の Linear の分析（R）は第三者の推測で、Linear の発言ではない
 - Emil Kowalski・Rauno Freiberg・Jakub Krehel の記事は、個人の経験則・観察である。Rauno は自分の記事を「指針集ではない」と書く。数値（0.97・0.9 以上・300 ms）は経験則で、実験で検証された値ではない。記事のデモ部品の文言（"Great design is invisible…" など）は著者の主張ではないので引用しない。Emil の "You should never animate them"（キーボード起点の操作）は強い個人の主張で、Apple の HIG（頻繁な操作の動きを避ける）より強い。両者を混ぜない
 - Material のトークン（S27・S28・S29・S147）は Material Web の生成ファイル（v0.192・Platform: Web）で、Material 3 の仕様書の本文ではない。m3.material.io の本文は取得できていない
 - Apple の HIG の Motion のページには、所要時間（秒・ms）の推奨値が無い。Apple の動きの数値を HIG の値として書かない（designer-apple の台帳も同じ限界を記す）
 - 「prefers-reduced-motion」の規格（Media Queries Level 5）は Working Draft の版の記載（2026-02-19）で、MDN は全ブラウザーの対応を 2020 年 1 月からとする。WCAG 2.2 は 2024-12-12 の W3C 勧告。2.2.2 はレベル A、2.3.1 はレベル A、2.3.3 はレベル AAA、2.1.1 はレベル A、2.5.8・4.1.3・1.4.13（S167）はレベル AA。WCAG のコントラスト基準（4.5:1・3:1）の原文は本台帳に無い（未照合）
-- 区分 R の NN/g の記述（Saffer の書籍の刊行年）は、書籍の本文の照合ではない。Saffer の書籍の要旨は「引用ではない参照」に書籍・未照合として置いた
-- Lasseter（1987）は 3D コンピューターアニメーション、Chang & Ungar（1993）は Self という研究用の UI での試みである。ディズニーの 12 原則を UI に「転用した」のは、後者の著者の記述であって、業界の標準を示すものではない。12 原則という数の根拠は、取得した本文で確認していない（未検証・伝聞）
+- 区分 R の NN/g の記述（Saffer の書籍の刊行年）は、書籍の本文の照合ではない。Saffer の書籍の要旨は[non-quotes-and-w3c-rights.md](non-quotes-and-w3c-rights.md) の「引用ではない参照」に書籍・未照合として置いた
+- Lasseter（1987）は 3D コンピューターアニメーション、Chang & Ungar（1993）は Self という研究用の UI での試みである。ディズニーの 12 原則を UI に「転用した」のは、後者の著者の記述であって、業界の標準を示すものではない。12 原則という数の根拠は、取得した本文で確認していない（[unverified-and-limits.md](unverified-and-limits.md) の「未検証・伝聞」）
 - freee のガイドラインは CC BY 4.0、デジタル庁デザインシステムはサイトの利用条件による（引用は 1〜2 文）。Laws of UX は © Jon Yablonski で、ライセンスの全文は確認していない（引用は 1 文）
 - S150 以降の進め方の出典は、組織・個人の自己説明が中心である。Natasha Jen（S165）と Don Norman（S166）は、デザイン思考という進め方の型への批判で、批判の対象（概念・売り方・教育への導入）はそれぞれ違う。Norman の S166 は、前の稿の結論を本人が改めた文章である。まとめて「型は無効」とは書かない
 - Goodpatch の S157・S164 は 2026 年の生成 AI 時代の議論で、プロトタイプが速くなる前提の文脈である

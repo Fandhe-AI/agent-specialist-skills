@@ -188,4 +188,4 @@
 - URL: https://www.awwwards.com/sites/lando-norris
 - 取得日: 2026-11-15
 - 検証区分: A
-- 備考: Awwwards の作品ページの記載。SOTD は 2025-11-17、掲載された色は 2 色（蛍光の黄緑と黒に近い色）、タグは WebGL・GSAP・Webflow など。タグは応募者の自己申告で、『タグが無い＝使っていない』ではない。年間賞（Site of the Year）の受賞や得票は取得しておらず未検証（末尾の一覧）。『色数が少ない作品が評価される』という一般化の根拠にはならない（作品 1 件）
+- 備考: Awwwards の作品ページの記載。SOTD は 2025-11-17、掲載された色は 2 色（蛍光の黄緑と黒に近い色）、タグは WebGL・GSAP・Webflow など。タグは応募者の自己申告で、『タグが無い＝使っていない』ではない。年間賞（Site of the Year）の受賞や得票は取得しておらず未検証（[unverified-and-limits.md](unverified-and-limits.md) の一覧）。『色数が少ない作品が評価される』という一般化の根拠にはならない（作品 1 件）
