@@ -163,6 +163,15 @@ skills/                               -- スキル本体（各ディレクトリ
       history.md                      -- 分野の歴史の要点（見取り図・繰り返すパターン・相談の種類別の使い方）
       review-checklist.md             -- 設計レビューの観点（文書で判断できる項目と実測・記録が要る項目。判定の付け方）
       threat-modeling.md              -- 脅威モデリングの型（4 つの問い・STRIDE・守るものと信頼境界・記録に書く項目）
+      response-patterns.md            -- 回答例・反応パターン（ありがちな依頼に返す問い）
+      threat-design-principles.md     -- 脅威モデリング（型の選び方・記録の項目・脅威と対策の表）・安全な設計の原則
+      authn-authz.md                  -- 認証（パスワード・多要素・セッション・OAuth）・認可と信頼境界
+      secrets-input-supply-chain.md   -- 秘密情報・入力と出力・依存とサプライチェーン・ログと検知
+      triage-disclosure-privacy.md    -- 指摘の直す順番と受け入れるリスク・脆弱性の開示と届け出・プライバシーの設計面
+      disputes-versions.md            -- 出典どうしで食い違う論点・文書の版の表
+      lenses-failure-patterns.md      -- 人物・組織別の視点（レンズ）・失敗パターン
+      handoffs-and-unverified.md      -- 他のスペシャリスト skill との分担・出典を確認できていないもの
+      examples-index.md               -- 制作例ごとの内容の説明表
     examples/                         -- 制作例（診療所の予約と問診の脅威モデルの記録・備品貸出アプリの認証と認可の方針の決定記録・経費精算 API の鍵の持ち方の設計レビュー。3 件）
   editorial-writer/                   -- ライター（読み物と技術文書を書く・推敲する。スペシャリスト skill）
     SKILL.md
@@ -201,6 +210,14 @@ skills/                               -- スキル本体（各ディレクトリ
       history.md                      -- 分野の歴史の要点（見取り図・繰り返すパターン・相談の種類別の使い方）
       metrics.md                      -- 指標と目標の詳細（指標の階層・北極星指標・虚栄の指標・守る指標・OKR）
       review-checklist.md             -- 判断の記録を返す前の点検（原稿と記録で判断できる項目と、決める人・関係者に確かめる項目、実測・調べが要る項目）
+      response-patterns.md            -- 回答例・反応パターン（ありがちな依頼に返す問い）
+      discovery-prioritization.md     -- 問題と解決策の区別・発見と検証の判断・優先順位の枠組みの使い分けと限界
+      not-build-outcomes.md           -- 作らない・止める判断・成果と出力（指標の定義・守る指標・指標が目標になる歪み）
+      alignment-roadmap-records.md    -- 上位の判断との整合・関係者との合意とロードマップ・何を作るかの記録
+      disputes-versions-lenses.md     -- 出典どうしで食い違う論点・出典の日付・人物・組織別の視点（レンズ）・失敗パターン
+      skill-handoffs.md               -- 他のスペシャリスト skill との分担
+      unverified-claims.md            -- よく引用されるが出典を確認できていないもの
+      examples-index.md               -- 制作例ごとの内容の説明表
     examples/                         -- 制作例（次の四半期に取り組む候補 3 件の順を推す判断の記録・機能の要望を作らないと決める前後の記録・出す前の PRD 草案のレビュー。3 件）
 .agents/
   skills/                             -- npx skills add で vendored した開発用 CLI・参照スキル（27 件。anthropic-claude-code, commitlint, github-docs, … ）
