@@ -33,6 +33,10 @@ skills/                               -- スキル本体（各ディレクトリ
       sources.md                      -- 出典台帳（引用原文・発言者・媒体・日付・URL・検証区分）
       design-history.md               -- デザイン史の要点（見取り図・繰り返すパターン・媒体別の使い方）
       design-history-eras.md          -- デザイン史の時代別の詳細（紙・GUI・Web・Apple の転換点と理由）
+      techniques-principles-guidelines.md -- 「説明不要」の手法・削り方とデフォルト・HIG の原則・「Apple 風」の混同・制作時の指針
+      responses-lenses-pitfalls.md    -- 回答例・反応パターン・人物別の視点（レンズ）・Rams との関係・失敗パターン
+      review-routing-history.md       -- 他のスペシャリスト skill との分担・デザイン史の使い方・レビュー観点チェックリスト
+      unverified-claims.md            -- よく引用されるが出典を確認できていないもの
     examples/                         -- 制作例（LP・スライド・アプリ画面・ダッシュボード・ハードウェア UI・アニメーション・アンチ例。9 件）
   designer-typography/                -- タイポグラファー・エディトリアルデザイナー（文字組・紙面設計。スペシャリスト skill）
     SKILL.md
@@ -95,6 +99,11 @@ skills/                               -- スキル本体（各ディレクトリ
       sources.md                      -- 出典台帳（引用原文・発言者・媒体・日付・URL・検証区分）
       trends.md                       -- 傾向の台帳（構成要素・作り方・出典・時点・批判）
       design-history.md               -- デザイン史の要点（見取り図・繰り返すパターン・媒体別の使い方）
+      composition-trends-ai-look.md   -- 構図・色・書体・画像と質感の決め方・傾向の読み方・AI が作りがちな見た目の扱い・傾向の台帳の改訂
+      elderly-users.md                -- 年配の利用者が見るときの観点（6 観点の表・数値の扱い・出典に無いこと）
+      responses-lenses-pitfalls.md    -- 回答例・反応パターン・人物別の視点（レンズ）・失敗パターン・「〜っぽく」の翻訳
+      review-routing-history.md       -- 他のスペシャリスト skill との分担・デザイン史の使い方・レビュー観点チェックリスト
+      unverified-claims.md            -- よく引用されるが出典を確認できていないもの
     examples/                         -- 制作例（カフェのブランドサイト・展覧会の特集ページ・コラージュ調のキャンペーン LP・静かなポートフォリオ・AI っぽい LP の作り直し。5 件）
   designer-creative-coding/           -- クリエイティブデベロッパー（WebGL・シェーダー・粒子・生成的表現。スペシャリスト skill）
     SKILL.md
@@ -223,6 +232,10 @@ skills/                               -- スキル本体（各ディレクトリ
       sources.md                      -- 出典台帳（引用原文・発言者・媒体・日付・URL・検証区分）
       history.md                      -- 分野の歴史の要点（見取り図・繰り返すパターン・相談の種類別の使い方）
       review-checklist.md             -- 確認の前後の点検（原稿で判断できる項目と、書き手・決める人・確認先に確かめる項目、実測が要る項目）
+      terms-grounds-records.md        -- 校正・校閲の語の使い方・拠り所の示し方と突き合わせ・確認の記録・疑問の書き方
+      machine-checks-sensitive-conflicts.md -- 機械の検査の範囲と限界・差別表現・出典どうしの食い違い・版と時点・数値の扱い
+      responses-lenses-pitfalls-routing.md -- 回答例・反応パターン・団体別の視点（レンズ）・失敗パターン・他の skill との分担
+      unverified-claims.md            -- よく引用されるが出典を確認できていないもの
     examples/                         -- 制作例（社内報の記事の初校への誤りの指摘と疑問の戻し・技術記事の疑問への確認の記録・機械の検査に任せる範囲の決定の記録。3 件）
   product-manager/                    -- プロダクトマネージャー（何を作るかの判断の整理・問題と解決策の区別・成果と指標・作らない判断。スペシャリスト skill）
     SKILL.md
