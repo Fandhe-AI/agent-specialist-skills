@@ -2,7 +2,7 @@
 
 `CLAUDE.md` の Repository Structure から移したツリーの原文。前半は [design-skills.md](./design-skills.md)。
 
-> 出典台帳などの読み方: 各スペシャリスト skill の `references/` で分割済みのファイルは、同名ディレクトリへの索引になる（例: `sources.md` が索引、`sources/` が主題別の出典台帳）。下のツリーは移設時点の原文で、分割後のファイル名は載せない。実際の構成は各スキルの `references/` を確認する。
+> 出典台帳などの読み方: 各スペシャリスト skill の `references/sources.md` は索引（S 番号の範囲 → ファイルの表）、台帳の本文は `references/sources/<主題>.md`。`design-history.md` は要点で、大きい時代別は `design-history-eras.md`（さらに大きければ同名ディレクトリ）。examples/ の大きい例は、コード断片・点検・仕様を同階層の別ファイルへ分ける。下のツリーは移設時点の原文で、`sources.md`・`design-history*.md` の説明は分割前のまま、分割先のファイル名は載せない。実際の構成は各スキルの `references/` と `examples/` を確認する。
 
 ```
   engineer-architecture/              -- ソフトウェアアーキテクト（構造と品質特性のトレードオフ。スペシャリスト skill）

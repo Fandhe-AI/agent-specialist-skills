@@ -26,8 +26,8 @@ skills/                               -- 配布するスキル本体（各ディ
   init-claude-specialist/             -- 1 agent 1 skill のセットアップ。sample/ に agent・委譲 rule の雛形と skill 著作の見本
   designer-* / engineer-* / editorial-* / product-manager/
                                       -- スペシャリスト skill（一覧は下の Current Skills）。各 SKILL.md は概要と参照索引
-    references/                       -- 主題別の参照。出典台帳は references/sources.md が索引・references/sources/ が主題別の分割先
-    examples/                         -- 制作例（スキルごとに 3〜9 件）
+    references/                       -- 主題別の参照。sources.md は索引（S 番号の範囲→ファイル）、台帳の本文は sources/<主題>.md。design-history.md は要点で、大きい時代別は design-history-eras.md（さらに大きければ同名ディレクトリ）
+    examples/                         -- 制作例。本体は H2 の並びを保ち、大きい例だけコード断片・点検・仕様を同階層の別ファイルへ分ける（書式は .claude/rules/reference-template.md）
 .agents/skills/                       -- vendored した開発用 CLI・参照スキル（27 件。skills-lock.json が台帳）
 .claude/
   agents/{research,author,quality}/   -- サブエージェント 11 本（一覧は下の Sub-agents）
