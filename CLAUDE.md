@@ -94,6 +94,10 @@ skills/                               -- スキル本体（各ディレクトリ
     references/
       sources.md                      -- 出典台帳（引用原文・発言者・媒体・日付・URL・検証区分）
       design-history.md               -- デザイン史の要点（見取り図・繰り返すパターン・媒体別の使い方）
+      responses-lenses-pitfalls.md    -- 回答例・反応パターン・人物別の視点（レンズ）・流派の失敗パターン・「〜っぽく」の翻訳
+      motion-states-production.md     -- 動きの設計・待ちと状態・キーボード・AI の応答・Web 標準の動き・制作時の指針
+      review-routing-history.md       -- 他の skill との分担・デザイン史の使い方・レビュー観点チェックリスト
+      unverified-claims.md            -- よく引用されるが出典を確認できていないもの
     examples/                         -- 制作例（コンポーネントの動きの仕様・一覧から詳細へのページ遷移・スクロール連動の製品説明・読み込みと楽観的更新と取り消し・AI 下書きの応答画面。5 件）
   designer-admin/                     -- 管理画面・業務画面のデザイナー（一覧・詳細・絞り込み・一括操作・社内ツール。スペシャリスト skill）
     SKILL.md
