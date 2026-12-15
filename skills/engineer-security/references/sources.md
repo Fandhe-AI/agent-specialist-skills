@@ -29,7 +29,7 @@
 
 ## 帰属上の注意
 
-- 各社・各団体・各政府機関の指針（OWASP・NIST・CISA・OpenSSF・SLSA・FIDO Alliance・W3C・IETF・IPA・デジタル庁）は、自組織の利用者向けの考え方であり、普遍的な正解ではない。食い違うところは両論を並べる（`SKILL.md` の「出典どうしで食い違う論点」）。政府情報システム向けの指針（NIST SP 800-63B-4・デジタル庁の DS 系）は、民間の製品・国内の制度へそのまま当てはまる規範ではない
+- 各社・各団体・各政府機関の指針（OWASP・NIST・CISA・OpenSSF・SLSA・FIDO Alliance・W3C・IETF・IPA・デジタル庁）は、自組織の利用者向けの考え方であり、普遍的な正解ではない。食い違うところは両論を並べる（`references/disputes-versions.md` の「出典どうしで食い違う論点」）。政府情報システム向けの指針（NIST SP 800-63B-4・デジタル庁の DS 系）は、民間の製品・国内の制度へそのまま当てはまる規範ではない
 - 設計の原則と原典の文言は、本人の原語を引いた（Saltzer と Schroeder・Kerckhoffs・Shannon・Schneier・Anderson・Shostack）。訳や要旨をカギ括弧に入れて、本人の発言にしない。創作の一人称は書かない
 - Kerckhoffs の原典はフランス語で、引用は原語である。英訳は Petitcolas の「approximate」（本人が近似と書く）で、日本語化するときは原文から訳すか、近似と明記する。「鍵だけが秘密」という 1 文は原典の 6 項目には無く、本人の言葉として使わない。Shannon の「敵は系を知っている」は、動機と文脈が違う別の仮定で、混同しない（S005・S007・S008）
 - 「Schneier's law」の名前は、本人の説明では 2004 年に Cory Doctorow がつけたもので、本人の命名ではない。Doctorow・Kahn・Babbage の文は本人の頁を通した孫引きで、引用していない（S077）。「Security is a process, not a product」は、本人の頁の文で確かめた。初出は確かめていない（S075）

@@ -148,6 +148,15 @@ skills/                               -- スキル本体（各ディレクトリ
       history.md                      -- 分野の歴史の要点（見取り図・繰り返すパターン・相談の種類別の使い方）
       review-checklist.md             -- 設計レビューの観点（文書で判断できる項目と実測・記録が要る項目。判定の付け方）
       threat-modeling.md              -- 脅威モデリングの型（4 つの問い・STRIDE・守るものと信頼境界・記録に書く項目）
+      response-patterns.md            -- 回答例・反応パターン（ありがちな依頼に返す問い）
+      threat-design-principles.md     -- 脅威モデリング（型の選び方・記録の項目・脅威と対策の表）・安全な設計の原則
+      authn-authz.md                  -- 認証（パスワード・多要素・セッション・OAuth）・認可と信頼境界
+      secrets-input-supply-chain.md   -- 秘密情報・入力と出力・依存とサプライチェーン・ログと検知
+      triage-disclosure-privacy.md    -- 指摘の直す順番と受け入れるリスク・脆弱性の開示と届け出・プライバシーの設計面
+      disputes-versions.md            -- 出典どうしで食い違う論点・文書の版の表
+      lenses-failure-patterns.md      -- 人物・組織別の視点（レンズ）・失敗パターン
+      handoffs-and-unverified.md      -- 他のスペシャリスト skill との分担・出典を確認できていないもの
+      examples-index.md               -- 制作例ごとの内容の説明表
     examples/                         -- 制作例（診療所の予約と問診の脅威モデルの記録・備品貸出アプリの認証と認可の方針の決定記録・経費精算 API の鍵の持ち方の設計レビュー。3 件）
   editorial-writer/                   -- ライター（読み物と技術文書を書く・推敲する。スペシャリスト skill）
     SKILL.md
