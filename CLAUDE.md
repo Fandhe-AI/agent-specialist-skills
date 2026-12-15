@@ -51,6 +51,11 @@ skills/                               -- スキル本体（各ディレクトリ
     references/
       sources.md                      -- 出典台帳（引用原文・発言者・媒体・日付・URL・検証区分）
       design-history.md               -- デザイン史の要点（見取り図・繰り返すパターン・媒体別の使い方）
+      methods-numbers.md              -- 手法の選び方・数値基準・NN/g の 10 項目・領域別の制作時の指針
+      research-practice.md            -- 情報設計・倫理と同意・ペルソナ・AI 機能の評価観点・結果の共有
+      responses-lenses-pitfalls.md    -- 回答例・反応パターン・人物別の視点（レンズ）・失敗パターン
+      review-routing-history.md       -- デザイン史の使い方・他の skill との分担・レビュー観点チェックリスト
+      unverified-claims.md            -- よく引用されるが出典を確認できていないもの
     examples/                         -- 制作例（ヒューリスティック評価・情報設計の見直し・インタビューガイド・結果共有資料・テスト計画書。5 件）
   designer-industrial/                -- インダストリアルデザイナー（物理製品の形・素材・量産・修理。スペシャリスト skill）
     SKILL.md
