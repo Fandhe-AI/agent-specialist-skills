@@ -170,6 +170,13 @@ skills/                               -- スキル本体（各ディレクトリ
       history.md                      -- 分野の歴史の要点（見取り図・繰り返すパターン・相談の種類別の使い方）
       review-checklist.md             -- 書き手に戻す前の点検（原稿で判断できる項目と、書き手・承認する人に確かめる項目）
       feedback-types.md               -- 指摘・提案・判断の型と、戻しの文面の組み立て
+      triage-questions.md             -- 最初に立てる問い（振り分け・決める人・原稿の状態）・相談の種類の分け方
+      response-patterns.md            -- 回答例（寄稿の初稿を戻す前の整理）・反応パターン（ありがちな依頼に返す問い）
+      editing-stages-reading.md       -- 編集の段階（構成・文・校閲・校正）・原稿を読む順番
+      feedback-proposals-returning.md -- 指摘・提案・判断の区別・構成の組み替えと削る提案・戻す文面と合意
+      series-style-facts.md           -- 連載・一連の記事の通し・媒体の表記の決め方・事実の確認の依頼の出し方
+      disputes-versions.md            -- 出典どうしで食い違う論点・版と時点・数値の扱い
+      lenses-failure-patterns.md      -- 人物・組織別の視点（レンズ）・失敗パターン
     examples/                         -- 制作例（寄稿の解説記事への指摘・提案・判断の戻し・技術連載の通しの組み替えの記録・社内の技術ブログの表記の方針の決定の記録。3 件）
   editorial-proofreader/              -- 校正・校閲者（原稿・拠り所との突き合わせ、誤りの指摘と疑問の区別、確認の記録。スペシャリスト skill）
     SKILL.md
