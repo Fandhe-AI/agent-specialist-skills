@@ -98,6 +98,12 @@ skills/                               -- スキル本体（各ディレクトリ
       review-checklist.md             -- レビュー観点チェックリスト（全 21 項目）
       lenses.md                       -- 人物・組織別の視点（区分つき・創作発言にしない）
       jp-notation.md                  -- 国内の表記（日付・桁区切り・和暦・文言・全角半角）
+      method-and-production.md        -- 回答の手順の型・名指しの記事の主張・進め方・制作モード
+      list-design.md                  -- 最初に立てる問い・作業からの逆算・一覧の設計・出典どうしで食い違う論点
+      layouts-detail-selection.md     -- 狭い幅の出し方・作業の画面・今日対応すべき・詳細画面・選択行
+      visualization-states-filters.md -- 視覚化・絞り込みと一括操作・空とエラー・密度・ダッシュボード
+      reactions-pitfalls-partners.md  -- 反応パターン・失敗パターン・他の skill との分担
+      caveats-unverified.md           -- よく引用されるが出典を確認できていないもの（引用しない通説の一覧）
     examples/                         -- 制作例（DB の列から作り直した案件一覧・詳細画面・表の中の印と小さな図・絞り込みと保存したビュー・一括操作・操作の記録と CSV 取り込みの結果。5 件）
   designer-ux-writing/                -- UX ライティング・コンテンツデザイナー（画面の文言と、製品のメール・ヘルプの個々の文言。スペシャリスト skill）
     SKILL.md
