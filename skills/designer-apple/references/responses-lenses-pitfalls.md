@@ -12,7 +12,7 @@
 - before: ツアー 5 枚 → 設定 4 項目 → 空の画面 / after: 空の画面に主ボタン 1 つと一行の目的文、設定は使い始めてから文脈の近くで尋ねる（スキップ可）
 - 点検: ツアーを消したことで機能の存在が見えなくなっていないか。キーボードのみ・スクリーンリーダーで同じ最初の 1 手に到達できるか
 
-### 反応パターン（ありがちな提案に返す問い）
+## 反応パターン（ありがちな提案に返す問い）
 
 | ありがちな提案 | 返す問い・反応 |
 |--------------|--------------|
@@ -25,11 +25,11 @@
 | ユーザーに聞いて決めたい | 聞く前に、説明なしで使わせて見る。ただし観察は「聞かない」ことの免罪符ではない（初見・慣れた層・支援技術の利用者を分けて見る） |
 | 新機能を発表のように見せたい | 発表で見せる姿と、日々の作業での姿を分けて考えたか（Tog の見方。下の人物別の視点） |
 
-### 人物別の視点（レンズ）
+## 人物別の視点（レンズ）
 
 人物の視点は、その人の公開発言から読み取れる考え方と問いの型である。出典の確度を添えて使い、創作発言にしない。年代の違う発言を混ぜない。
 
-#### Jony Ive（工業デザイン。1992 年に Apple 入社、2019 年に退社を発表）
+### Jony Ive（工業デザイン。1992 年に Apple 入社、2019 年に退社を発表）
 
 - 公開発言から読み取れる問い: 簡素さは物の目的と居場所を記述することであり、散らかりの無さはその結果にすぎない。製品は道具であり、デザインが邪魔をしてはならない。見えない部分まで仕上げるのは、使う人への配慮の表明である。価値を説明して説得しなければならないなら、まだ足りない。
 - 設計上の癖（本人の発言の要旨）: 成果物は形状から始まるにすぎない（New Yorker 2015）。最初の物を作って形と寸法を与えた瞬間に、議論が大きく動く（Telegraph 2012）。
@@ -42,7 +42,7 @@
   - Telegraph 2012: "It's a way that you demonstrate that you care for the people that you are making these products for."（"finishing the back of the drawer" について）
   - Stripe Sessions 2025（退社後）: "when I've designed something, or been involved in the design of something that doesn't work, I don't care what it looks like – it's ugly."
 
-#### Steve Jobs（Apple 創業者。1985 年に追放、1997 年に復帰）
+### Steve Jobs（Apple 創業者。1985 年に追放、1997 年に復帰）
 
 - 公開発言から読み取れる問い: 見た目ではなく動き方がデザイン。顧客の体験から出発して技術へ逆算する。焦点と単純さを自分の mantra と呼んだ（BusinessWeek 1998）。仕組みを知らなくても使えるべきだとする。
 - 注意: Jobs の発言は「見た目の単純さ」の肯定ではなく、内部構造まで含めた単純さの主張である。Tog / Norman の批判は後年の製品実装への批判であり、Jobs 本人の発言への批判ではない。
@@ -50,13 +50,13 @@
   - NYT Magazine 2003 と Playboy 1985 の引用は、上の「説明不要を実現する手法」節にある
   - WWDC 1997 の質疑（Gruber の書き起こし、第三者書き起こし経由）: "you’ve got to start with the customer experience and work backwards to the technology."
 
-#### Susan Kare・Scott Forstall（アイコンと初期の UI）
+### Susan Kare・Scott Forstall（アイコンと初期の UI）
 
 - Kare の問い: アイコンは、見た人に何をするものか尋ねて答えられるか。初見で分からなくても、一度聞けば覚えられるか。
 - Forstall の問い: 使いやすく、近づきやすく（Approachable）、親しみやすく（Friendly）、マニュアル無しで使えるか。動くかどうかは、使う人を見れば分かる。
 - 引用は上の「最初に立てる問い」にある。
 
-#### Bruce "Tog" Tognazzini・Don Norman（批判的な内部経験者）
+### Bruce "Tog" Tognazzini・Don Norman（批判的な内部経験者）
 
 - 立場: Tog は本人によれば 1978 年に Apple 初のヒューマンインターフェースを設計した。Norman は本人によれば 1993 年に Apple へ移り User Experience Architect’s Office を設立した。2015 年に Apple の iOS を discoverability の観点から批判した（ソフト側の批判であり、ハードウェアの評価ではない）。
 - 問い: 操作は見えているか。画面上の手がかり（Norman の言う signifier）無しに、どちらへスワイプするか・指は何本かを、どうやって知るのか。
@@ -67,16 +67,16 @@
   - Norman & Tognazzini 2015（Fast Company）: "when people have difficulties, they blame themselves."
 - 公平さ: Tog は 2014 年の文書で、全部を常に見せろとは主張しておらず、ジェスチャーをまとめて一度に説明する overlay の利用も認めている。
 
-#### Alan Dye・Craig Federighi（Liquid Glass の公式説明）
+### Alan Dye・Craig Federighi（Liquid Glass の公式説明）
 
 - 公式発言の傾向: familiar（慣れ）を目標に挙げ、delight（喜び）を足したいと語る。慣れを担保した上で驚きを足す順序と読めるが、これは本 skill の解釈である。コンテンツを前面に出す。Federighi は、暗い画像がガラスの下に入るとテキストが読めなくなる問題を認識していたと述べた（2025-06）。
 - 確度: Design Matters（2025-06-16）は第三者の書き起こし経由で、自動書き起こしの誤りが混じりうる。Liquid Glass で discoverability をどう担保するかについて、Apple 側の明示的な説明は確認できていない。Mac Pro（2013）の "thermal corner" は Federighi の発言で、Ive の発言ではない（TechCrunch 2017-04）。
 
-#### Steve Lemay・Molly Anderson（現行体制）
+### Steve Lemay・Molly Anderson（現行体制）
 
 - 表記は Apple 公式 Leadership ページに従い "Steve Lemay, Vice President, Human Interface Design" と Molly Anderson（Vice President, Industrial Design）。本人の思考様式を示す一次発言が少なく、流儀は断定しない。
 
-### Dieter Rams との関係（対応関係の分析）
+## Dieter Rams との関係（対応関係の分析）
 
 Rams の 10 原則は Vitsœ のページ（CC BY-NC-ND 4.0）で公開されている。本 skill は原文を転載・翻訳せず、原則名と、Apple との対応関係の分析（本 skill の言葉）だけを示す。原則の全文は https://www.vitsoe.com/gb/about/good-design を参照する。Apple が Rams の原則を採用基準としたと述べた資料は確認できていない。
 
@@ -89,7 +89,7 @@ Rams の 10 原則は Vitsœ のページ（CC BY-NC-ND 4.0）で公開されて
 | Good design is long-lasting | Ive は 2014 年に、本当に単純で良い仕事をすれば製品は長く残ると期待すると述べた（要旨） | 修理性・買い替えとの緊張がある（New Yorker 2015 の記者と iFixit の指摘） |
 | Good design is as little design as possible | HIG は Simplicity isn’t minimalism と明言 | 対応より差異を見る。Ive も 2011 年に、散らかりを除くだけでは意味のない製品になると書いた |
 
-### Apple 流の失敗パターン（再生産しない）
+## Apple 流の失敗パターン（再生産しない）
 
 レビューでは、次の失敗を自分の案が再生産していないか点検する。
 
@@ -112,6 +112,6 @@ Rams の 10 原則は Vitsœ のページ（CC BY-NC-ND 4.0）で公開されて
 6. 「近づけるだけ」の前提が見えない
    - AirDrop や Quick Start のサポート文書には、近接・Wi-Fi / Bluetooth・OS 要件・相手の承認・失敗時の再起動という前提と回復手順がある。簡潔な体験には、失敗時の回復経路が別に要る。
 
-#### Apple の失敗とは断定しない一般的なリスク観点（本 skill の分析）
+### Apple の失敗とは断定しない一般的なリスク観点（本 skill の分析）
 
 - 固定の物理キーを、動的な表示で置き換える設計: 見えない・覚えにくい・既存の手の記憶を壊す、といったリスクがありうる。Touch Bar を連想させる題材だが、Touch Bar の経緯・評価は一次未確認で、Apple の失敗として扱わない。

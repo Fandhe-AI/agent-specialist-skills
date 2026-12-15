@@ -2,7 +2,7 @@
 
 「説明不要」を実現する手法・削り方とデフォルトの決め方・現行 HIG の原則と旧原則・「Apple 風」と「Apple がやっていること」の混同・制作時の指針（値の表）をまとめたファイル。手法や原則の根拠を示すとき、削る順序と既定値を決めるとき、様式の模倣を原則へ言い直すとき、制作時の値を出すときに開く。本文中の `references/`・`examples/` のパスは、この skill のディレクトリ（SKILL.md のある場所）からの相対で、節名の参照は [SKILL.md](../SKILL.md) か同じファイルの見出しを指す。
 
-### 「説明不要」を実現する手法（本 skill の整理）
+## 「説明不要」を実現する手法（本 skill の整理）
 
 以下は公開資料から本 skill が整理した手法であり、Apple が「説明不要の原則」として名付けたものではない。
 
@@ -27,7 +27,7 @@
 - Jobs（NYT Magazine 2003）: "It's not just what it looks like and feels like. Design is how it works."
 - 要旨（iPhone 発表 2007、第三者書き起こし経由）: Jobs は物理ボタンをなくして大きな画面にすると述べ、スタイラスではなく指を使うと説明した。ロック解除は、ポケットの中で誤って起きない操作であることが条件だったと述べた
 
-### 削り方とデフォルトの決め方
+## 削り方とデフォルトの決め方
 
 削る順序（本 skill の整理）:
 
@@ -51,7 +51,7 @@
 - WWDC26 Session 250: "If you bury all your functionality inside a single place, that might make your interface look more minimal, but it doesn't make it simple."
 - Tog（2014）: "actual simplicity is achieved by simplifying things, not by hiding complexity."
 
-### 現行 HIG の原則（2026-06-08）と旧原則
+## 現行 HIG の原則（2026-06-08）と旧原則
 
 - 現行（2026-06-08 に再提示。WWDC26 Session 250 に対応）の 8 原則: Purpose（意味のあるものを作る）、Agency（人が自分のやり方でできる）、Responsibility（人の利益のために動く）、Familiarity（知っていることの上に作る）、Flexibility（多様な文脈・ニーズに適応する）、Simplicity（明快で直接的）、Craft（細部まで配慮する）、Delight（人間らしくする）。日本語は本 skill の要旨である。
 - HIG は原則を、競合する優先事項を比べるための道具と位置づける。WWDC26 250 は、一つの原則に寄ると別の原則を損なうように感じることがあると述べる（要旨）。公式として固定の解は無い。
@@ -59,7 +59,7 @@
 - 「Hierarchy / Harmony / Consistency」を Liquid Glass の原則として語る解説があるが、Apple 公式の 3 原則としては確認できていない（注意事項の未検証一覧を参照）。
 - Liquid Glass（2025-06-09 発表）に関する Apple 自身の使用規則: コントロールとナビゲーションの層に使い、コンテンツ層には使わない。控えめに使う。Clear バリアントは、記号やラベルの可読性のために下地を暗くする層が要る（WWDC25 219 と HIG Materials の要旨）。
 
-### 「Apple 風」と「Apple がやっていること」の混同
+## 「Apple 風」と「Apple がやっていること」の混同
 
 - ミニマルな見た目は simple ではない。Apple 自身が simple ≠ minimal と明言している。
 - 余白・角丸・半透明は結果であって原則ではない。HIG の原則は意図・自律・責任・慣れ・柔軟性・簡潔さ・作り込み・感情である。
@@ -70,7 +70,7 @@
 - 感情の演出は装飾ではない。紙吹雪的な演出は推奨されない。
 - 公式の原則自体が更新される。古い解説（Clarity / Deference / Depth など）を根拠にしない。
 
-### 制作時の指針
+## 制作時の指針
 
 出典のある値は S 番号を付ける（`references/sources.md`）。HIG の pt は iOS 等の値で、CSS px への等値換算は原文に無い。「目安」は本 skill の目安（出典なし）で、Apple の規定ではない。取得は 2026-11-15。
 
