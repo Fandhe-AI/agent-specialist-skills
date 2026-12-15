@@ -55,7 +55,7 @@
 
 ### H. 付属ファイル（references / examples / sample）
 
-- ディレクトリの役割が `../../rules/reference-template.md` の規約どおりか
+- ディレクトリの役割が `.claude/rules/reference-template.md` の規約どおりか
 - 冒頭に H1 と概要があるか
 - SKILL.md の索引から届くか
 - 相対リンクが切れていないか
