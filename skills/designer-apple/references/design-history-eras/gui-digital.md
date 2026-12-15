@@ -1,6 +1,6 @@
 # デザイン史の時代別の節（GUI・デジタル）
 
-> `references/design-history-eras.md` から分けた。読み方と記法は [design-history-eras.md](../design-history-eras.md) の冒頭と `design-history.md` の「読み方と記法」にある。
+> `references/design-history-eras.md` から分けた。読み方と記法は [design-history-eras.md](../design-history-eras.md) の冒頭と `../design-history.md` の「読み方と記法」にある。
 
 ## GUI・デジタル
 

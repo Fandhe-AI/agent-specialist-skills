@@ -1,6 +1,6 @@
 # デザイン史の時代別の節（Web）
 
-> `references/design-history-eras.md` から分けた。読み方と記法は [design-history-eras.md](../design-history-eras.md) の冒頭と `design-history.md` の「読み方と記法」にある。
+> `references/design-history-eras.md` から分けた。読み方と記法は [design-history-eras.md](../design-history-eras.md) の冒頭と `../design-history.md` の「読み方と記法」にある。
 
 ## Web
 
@@ -26,7 +26,7 @@
 - 当時の制約: Web フォントの普及前は、見た目の表現のために文字を画像や Flash に閉じ込める必要があった（Typekit の告知。S141）。Flash の登場年と普及の時期は、一次資料で確認していない。
 - 応答と副作用: Nielsen は 2000-10-29 に、Flash は悪いデザインを招きやすく、Web の基本的な操作様式を壊し、サイトの核心の価値に使うべき資源を食うと批判した（C。S138）。Jobs の書簡は、iPhone・iPod・iPad で Flash を許さない理由として、独占的であること、映像、信頼性・セキュリティ・性能、電池、タッチ、サードパーティの開発層を挙げた（Apple の立場の表明。2010 年 4 月。S139）。Adobe は 2017-07-25 に、HTML5・WebGL・WebAssembly などの標準が成熟したとして、2020 年末に Flash Player の更新と配布をやめると発表した（S140）。
   - 引用（原文、S139）: "Flash was designed for PCs using mice, not for touch screens using fingers."
-- 因果の注意: Adobe の発表が終了の理由に挙げたのは標準の成熟で、Jobs の書簡との因果は Adobe の文書に書かれていない（S140）。書簡が終わりを早めたかどうかは、確認していない（`design-history.md` の末尾の一覧）。
+- 因果の注意: Adobe の発表が終了の理由に挙げたのは標準の成熟で、Jobs の書簡との因果は Adobe の文書に書かれていない（S140）。書簡が終わりを早めたかどうかは、確認していない（`../design-history.md` の末尾の一覧）。
 - 示唆（本 skill の整理）: Jobs の挙げた理由のうち、タッチにはホバーが無いことと電池は、今の LP でもそのまま効く。ホバーでしか出ない情報、重い動画の自動再生、スクロールを奪う演出は、Flash のイントロと同じ失敗を、プラットフォームを替えて繰り返すことになる。動きと表現は、標準の CSS・HTML の中で、止められる形（WCAG の 2.2.2 と 2.3.3。S72）で実装する。
 
 ### Web 2.0 の見た目からフラットへ

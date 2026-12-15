@@ -1,6 +1,6 @@
 # デザイン史の時代別の節（Apple の転換点 1984〜2012 年）
 
-> `references/design-history-eras.md` から分けた。読み方と記法は [design-history-eras.md](../design-history-eras.md) の冒頭と `design-history.md` の「読み方と記法」にある。
+> `references/design-history-eras.md` から分けた。読み方と記法は [design-history-eras.md](../design-history-eras.md) の冒頭と `../design-history.md` の「読み方と記法」にある。
 
 ## Apple の転換点
 
@@ -29,7 +29,7 @@
 - 事実: Apple は 1997-07-22 に Mac OS 8 を発表し、新しい platinum appearance を持つ、1984 年以来最大の Mac OS の更新と呼んだ（S161）。同年の HIG は、Mac OS が複数の見た目を提供し、Toolbox が生成する部品はどの見た目でも一貫して振る舞うと書く（OCR。S160）。
 - (a) Apple 自身が述べた理由: 新しい見た目を導入した理由を述べた文書は取得していない。取得できたのは、複数の見た目を許した結果についての HIG の説明である（S160）。
   - 引用（原文、S160。1997 年版 HIG。導入の理由ではなく、複数の見た目を許した結果の説明）: "since the Mac OS now provides for multiple appearances, there is no longer a direct correspondence between the appearance of Mac OS interface elements and their behavior."
-- (b) 記者・批評家の説明: 取得していない。Mac OS 8 と Copland の関係も確認していない（`design-history.md` の末尾の一覧）。
+- (b) 記者・批評家の説明: 取得していない。Mac OS 8 と Copland の関係も確認していない（`../design-history.md` の末尾の一覧）。
 - (c) 本 skill の整理（推測）: 見た目と振る舞いを切り離す決定は、以後の再デザイン（Aqua、iOS 7、Liquid Glass）で、標準部品を使うアプリが自動で新しい見た目になる土台になったと考えられる。Big Sur の開発者向けセッションも、多くの変更が自動で反映されると述べた（S182）。標準部品を使うことが、見た目の刷新に追従する条件である。
 
 ### Aqua と brushed metal（2000〜2008 年）

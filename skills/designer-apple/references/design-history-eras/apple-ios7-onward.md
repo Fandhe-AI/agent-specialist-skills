@@ -1,6 +1,6 @@
 # デザイン史の時代別の節（Apple の転換点 2013 年〜・早見表）
 
-> `references/design-history-eras.md` から分けた。読み方と記法は [design-history-eras.md](../design-history-eras.md) の冒頭と `design-history.md` の「読み方と記法」にある。
+> `references/design-history-eras.md` から分けた。読み方と記法は [design-history-eras.md](../design-history-eras.md) の冒頭と `../design-history.md` の「読み方と記法」にある。
 
 ## Apple の転換点（続き）
 
@@ -68,7 +68,7 @@
 
 ### 2026 年の HIG の 8 原則
 
-- 事実: HIG は 2026-06-08 に Design principles を再導入し、Purpose・Agency・Responsibility・Familiarity・Flexibility・Simplicity・Craft・Delight の 8 原則にした（S21、S22）。8 原則の内容と旧原則（Clarity / Deference / Depth）は、`../SKILL.md` の「現行 HIG の原則（2026-06-08）と旧原則」にあり、ここでは繰り返さない（旧原則は S44）。
+- 事実: HIG は 2026-06-08 に Design principles を再導入し、Purpose・Agency・Responsibility・Familiarity・Flexibility・Simplicity・Craft・Delight の 8 原則にした（S21、S22）。8 原則の内容と旧原則（Clarity / Deference / Depth）は、`../../SKILL.md` の「現行 HIG の原則（2026-06-08）と旧原則」にあり、ここでは繰り返さない（旧原則は S44）。
 - (a) Apple 自身が述べた理由:
   - 引用（原文、S21）: "There’s no one right way to apply these principles. Instead, they’re tools to help you weigh competing priorities and make key decisions on the path to a great design."
 - (b) 記者・批評家の説明: 取得していない。
