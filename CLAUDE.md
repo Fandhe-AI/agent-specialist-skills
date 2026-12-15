@@ -14,7 +14,7 @@ downstream リポジトリでは **1 agent 1 skill** の原則で、導入した
 回答させ、main 自身のトークン消費を抑える。この sub-agent 生成・委譲設定の初期セットアップを
 担うのが本リポジトリの中核スキル `init-claude-specialist` である。
 
-このリポジトリが配布する実スペシャリスト skill は 20 件（`designer-apple`・`designer-typography`・`designer-brand`・`designer-ux-research`・`designer-industrial`・`designer-material`・`designer-dataviz`・`designer-web`・`designer-creative-coding`・`designer-interaction`・`designer-admin`・`designer-ux-writing`・`designer-accessibility`・`engineer-architecture`・`engineer-infrastructure`・`engineer-security`・`editorial-writer`・`editorial-editor`・`editorial-proofreader`・`product-manager`）。箱
+このリポジトリが配布する実スペシャリスト skill は 20 件（一覧は下の「Current Skills」）。箱
 （`init-claude-specialist` と著作規約）を整備したうえで、スペシャリスト skill は今後も追加していく。
 
 ## Repository Structure
@@ -252,26 +252,7 @@ AGENTS.md                             -- レビュー観点集（ai-review が�
 
 main の役割は **対話・計画・委譲・報告** に徹する。token を消費する作業（調査・ファイル作成・編集・レビュー）は専門サブエージェントへ委譲する。
 
-### パスベースの目安
-
-| 操作対象パス | モード | 適用ルール |
-|------------|--------|-----------|
-| `_/`・`docs/`・`.claude/` の**閲覧のみ** | 調査・設計モード | `.claude/rules/delegation.md` |
-| `skills/`・`.claude/agents/`・`.claude/rules/`・`CLAUDE.md` の**作成・編集** | 作成・編集モード | `.claude/rules/delegation-impl.md` |
-
-### model 配分戦略
-
-| 用途 | model |
-|------|-------|
-| 判定・生成（スキル著作・レビュー・調査） | Sonnet |
-| 機械的・集計処理（frontmatter lint・ドキュメント更新） | Haiku |
-| 複雑な計画立案 | Opus |
-
-### 並列化
-
-独立タスクは**同一メッセージ内で複数 Agent を起動**して並列実行する。依存関係がある場合のみ逐次実行。
-
-例: 「skill-explorer で横断調査」と「reference-researcher で外部仕様確認」は並列起動可。
+パスの目安・model 配分・並列化の詳細は `.claude/rules/delegation.md`（調査・設計）と `.claude/rules/delegation-impl.md`（作成・編集）を参照。
 
 ## Sub-agents
 
@@ -384,52 +365,25 @@ downstream リポジトリの CLAUDE.md に記載される）。
 
 ## Conventions
 
-### Conventional Commits
-
-全スキルで `type(scope): subject` 形式を徹底。
-
-- **Types:** feat, fix, docs, refactor, test, chore, style, build, ci, perf
-- **Subject:** 72 文字以下、命令形/現在形、日本語可
-- **Breaking Changes:** `!` 接尾辞 or body に `BREAKING CHANGE:`
+コミット・セキュリティレビュー・日本語出力の規約は `.claude/rules/` の `conventional-commits.md` / `security.md` / `japanese-style.md` を参照（`--no-verify` 禁止）。
 
 ### .claude/ ディレクトリ操作
 
 `.claude/` 配下のファイル作成・編集は `_/dotclaude/` で一時作業し、完了後に `mv` で移動する。`rm -rf _/dotclaude` は禁止（共有ディレクトリのため `rmdir` で空ディレクトリのみ削除）。
 
-### セキュリティレビュー
-
-コミット・PR 作成・レビューを行うスキルで OWASP Top 10・ハードコードされた秘密情報・XSS・入力バリデーション・認証認可を必須チェック。セキュリティ問題がある場合はマージをブロック。
-
 ### スペシャリスト skill の誠実性原則
 
 全スペシャリスト skill は「skill に無い事実は推測と明示する」「個別の非公開データに基づく断定はできない」旨を注意事項に必ず含める（詳細は `.claude/rules/specialist-authoring.md`）。
 
-### 日本語出力
+## hooks
 
-全スキルの出力・レポートは日本語で記述する。
-
-## hooks（settings.json）
-
-`.claude/settings.json` に SessionStart hook を設定する。セッション開始時に以下のリマインダーを echo で出力する:
-
-- 日本語でやりとりする
-- 作業は subagent へ委譲し main の token 消費を抑える（delegation.md / delegation-impl.md）
-- `.claude/` 配下の編集は `_/dotclaude/` 経由（dotclaude-via-temp）
-- Conventional Commits 厳守（`--no-verify` 禁止）
-- スペシャリスト skill は specialist-authoring.md 準拠（誠実性の原則必須・新規は create-skill・改訂は update-skill）
+SessionStart のリマインダーは `.claude/settings.json` を参照。
 
 ## Skill Anatomy
 
 各スキルは `skills/<name>/SKILL.md` に YAML frontmatter + 手順を記述する。`.claude/skills/` からシンボリックリンクで参照される。ただし配布しないリポジトリ管理スキル（create-skill / update-skill / create-agent）は `.claude/skills/<name>/` に実ディレクトリとして置く。
 
-```yaml
----
-name: <skill-name>
-description: <one-line description>
----
-```
-
-スペシャリスト skill はこれに加え `specialist: true` を必須で持つ（`.claude/rules/specialist-authoring.md` 参照）。
+スペシャリスト skill は frontmatter（`name`・`description`）に加え `specialist: true` を必須で持つ（`.claude/rules/specialist-authoring.md` 参照）。
 
 ## Adding a New Skill
 
