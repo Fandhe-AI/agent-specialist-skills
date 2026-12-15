@@ -143,9 +143,10 @@ skills/                               -- スキル本体（各ディレクトリ
       release-safety.md               -- 公開の安全（段階公開の条件と方式・切り戻す条件・データと形式の変更）
       capacity-cost-iac-recovery.md   -- 容量と負荷・費用の運用・IaC と構成のずれ・復旧（RPO・RTO と訓練）
       delivery-oncall.md              -- 配信の指標の読み方・運用の責任とオンコール
-      response-patterns.md            -- 反応パターン（ありがちな依頼に返す問い）・回答例・足りない前提の表の例
+      response-patterns.md            -- 反応パターン（ありがちな依頼に返す問い）・回答例・足りない前提の表の例・最初に立てる問い・想定相談例
       disputes-numbers.md             -- 出典どうしで食い違う論点・数値の扱い
       lenses-failure-patterns.md      -- 人物・組織別の視点（レンズ）・失敗パターン
+      partners-and-caveats.md         -- 他の skill との分担・注意事項の詳細・出典を確認できていないもの
     examples/                         -- 制作例（予約サービスの SLO の決定記録・決済の遅延の事後検証・社内予約 API の可観測性の設計レビュー。3 件）
   engineer-security/                  -- アプリケーションセキュリティの専門家（脅威モデリング・認証と認可・秘密情報・依存とサプライチェーン・脆弱性の開示。防御側。スペシャリスト skill）
     SKILL.md
