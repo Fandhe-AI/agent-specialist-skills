@@ -37,6 +37,7 @@ tools:
 - `.claude/rules/conventional-commits.md` — コミットメッセージ形式（コミットを伴う場合）
 - `.claude/rules/security.md` — OWASP Top 10・秘密情報の混入防止
 - `.claude/rules/japanese-style.md` — 日本語出力スタイル
+- `.claude/rules/context-budget.md` — SKILL.md・references のサイズ上限
 
 ## 手順
 

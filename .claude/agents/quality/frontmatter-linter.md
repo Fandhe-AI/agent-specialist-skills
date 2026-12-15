@@ -35,54 +35,7 @@ tools:
 
 ## 検証項目
 
-### A. SKILL.md frontmatter 必須項目
-
-各 `skills/<name>/SKILL.md` について:
-
-| 必須項目 | 検証内容 |
-|--------|---------|
-| `name` | 存在すること / kebab-case（`^[a-z][a-z0-9-]+$`）であること |
-| `description` | 存在すること / 空でないこと |
-| frontmatter ブロック | `---` で始まり `---` で閉じられていること |
-
-### B. Agent 定義 frontmatter 必須項目
-
-各 `.claude/agents/**/*.md` について:
-
-| 必須項目 | 検証内容 |
-|--------|---------|
-| `name` | 存在すること / kebab-case であること |
-| `description` | 存在すること / 空でないこと |
-| `model` | `sonnet` / `haiku` / `opus` / `claude-*` のいずれかであること |
-| `tools` | YAML リスト形式であること（存在する場合） |
-
-### C. ディレクトリ名と `name` frontmatter の対応
-
-`skills/<name>/SKILL.md` の `name` 値がディレクトリ名と一致すること。
-
-例: `skills/create-commit/SKILL.md` の `name` は `create-commit` であること。
-
-### D. シンボリックリンクのリンク切れ検出
-
-`.claude/skills/*` の各シンボリックリンクについて:
-
-- リンクが実在するディレクトリ/ファイルを指しているか（リンク切れ検出）
-- リンク先の `SKILL.md` が存在するか
-
-### E. skills-lock.json の整合（存在する場合）
-
-`skills-lock.json` が存在する場合:
-
-- ファイルに列挙されたスキル名が `skills/<name>/` または `.agents/skills/<name>/` のいずれかに実在するか
-- `skills/` に存在するスキルが `skills-lock.json` に未登録でも NG としない（ローカル開発スキルは登録不要）
-
-### F. kebab-case 命名規則
-
-- `skills/` 直下のディレクトリ名
-- `name` frontmatter の値
-- `.claude/agents/` 配下のファイル名（`.md` を除く部分）
-
-すべて `^[a-z][a-z0-9-]+$` に適合すること。
+Step 2 の前に `docs/agents/frontmatter-linter/checklist.md` を **必ず Read** する。項目 A〜F（A SKILL.md frontmatter／B Agent frontmatter／C ディレクトリ名と `name` の対応／D シンボリックリンクのリンク切れ／E skills-lock.json の整合／F kebab-case 命名）の検証内容はそのファイルが正本。
 
 ## 手順
 
@@ -147,61 +100,7 @@ for name in d.get('skills', {}).keys():
 
 ## レポートフォーマット
 
-```markdown
-## Frontmatter Linter レポート
-
-### 総合判定: ✅ ALL PASS / ⚠️ WARN / ❌ FAIL
-
----
-
-### A. SKILL.md frontmatter 必須項目
-
-| スキル名 | name 存在 | kebab-case | description 存在 | frontmatter 閉じ |
-|--------|---------|-----------|----------------|----------------|
-| create-commit | ✅ | ✅ | ✅ | ✅ |
-| broken-skill  | ❌ | — | ✅ | ✅ |
-
-### B. Agent frontmatter 必須項目
-
-| Agent ファイル | name | kebab-case | description | model 値 | tools 形式 |
-|-------------|------|-----------|------------|---------|----------|
-| agents/quality/skill-reviewer.md | ✅ | ✅ | ✅ | ✅ sonnet | ✅ |
-
-### C. ディレクトリ名 ↔ name 対応
-
-| ディレクトリ名 | name 値 | 一致 |
-|-------------|--------|-----|
-| create-commit | create-commit | ✅ |
-| create_issue  | create-issue  | ❌ 不一致 |
-
-### D. シンボリックリンク（.claude/skills/*）
-
-| リンク名 | リンク先 | 実在 |
-|--------|--------|-----|
-| create-commit | ../../skills/create-commit | ✅ |
-| old-skill     | ../../skills/old-skill     | ❌ リンク切れ |
-
-### E. skills-lock.json 整合
-
-| スキル名 | lock に存在 | 実在場所 |
-|--------|-----------|--------|
-| create-commit | ✅ | skills/ |
-| github-docs   | ✅ | .agents/skills/ |
-| phantom-skill | ✅ | ❌ MISSING |
-
-### F. kebab-case 命名
-
-| 対象 | 値 | 適合 |
-|----|---|-----|
-| skills/Create_Commit/ | Create_Commit | ❌ |
-
-### NG 一覧（要対応）
-
-| # | 種別 | 対象 | 問題 | 修正方法 |
-|---|------|------|------|--------|
-| 1 | リンク切れ | `.claude/skills/old-skill` | リンク先が存在しない | `ln -s` で再作成または削除 |
-| 2 | 名前不一致 | `skills/create_issue/SKILL.md` | ディレクトリ名 `create_issue` ≠ name `create-issue` | ディレクトリ名を kebab-case に変更 |
-```
+Step 6 でこの節を実行する際は、先に `docs/agents/frontmatter-linter/report-format.md` を **必ず Read** し、その書式（総合判定 → 検証項目 A〜F の表 → NG 一覧）で出力する。
 
 ## 判定基準
 

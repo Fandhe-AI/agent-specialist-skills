@@ -47,7 +47,7 @@ npx skills add Fandhe-AI/agent-specialist-skills --skill designer-web -a codex -
 
 ## リポジトリ構成
 
-Claude Code の Claude Skills として使用するスキルは、原則として `skills/` 配下に実体があり、`.claude/skills/` からシンボリックリンクで参照されます。加えて本リポジトリでは開発用に、姉妹リポジトリの CLI ワークフロースキル（create-commit / create-pr 等）や参照スキル（github-docs / anthropic-claude-code 等）を `npx skills add` で `.agents/skills/` に vendor し、`.claude/skills/` からシンボリックリンクしています（台帳は `skills-lock.json`）。これらは本リポジトリの配布対象ではありません。加えて `.claude/skills/` には本リポジトリ専用の管理スキル（create-skill / update-skill / create-agent）を実ディレクトリとして置いており、これも配布対象ではありません。vercel-labs/skills CLI は `skills/` に加えて `.claude/skills/` なども走査します。vendored スキルは、symlink を辿らないことと `skills-lock.json` による除外により、`--list` にも `--all` にも出ません。管理スキル 3 件は frontmatter の `metadata.internal: "true"` により、既定の一覧と `--all` から外しています（名指しの `--skill` か `INSTALL_INTERNAL_SKILLS=1` では表示されます）。結果として、`--list` に出るのは `skills/` 配下のスキルだけになります（2026-11-15 確認、skills CLI 1.8.1）。開発用スキルを使いたい場合は、配布元の Fandhe-AI/agent-cli-skills / agent-reference-skills から導入してください。Agents・Rules・その他ディレクトリツリーの詳細は [CLAUDE.md](./CLAUDE.md) を参照してください（構成ツリーの正は CLAUDE.md に一本化し、本 README には置きません）。
+Claude Code の Claude Skills として使用するスキルは、原則として `skills/` 配下に実体があり、`.claude/skills/` からシンボリックリンクで参照されます。加えて本リポジトリでは開発用に、姉妹リポジトリの CLI ワークフロースキル（create-commit / create-pr 等）や参照スキル（github-docs / anthropic-claude-code 等）を `npx skills add` で `.agents/skills/` に vendor し、`.claude/skills/` からシンボリックリンクしています（台帳は `skills-lock.json`）。これらは本リポジトリの配布対象ではありません。加えて `.claude/skills/` には本リポジトリ専用の管理スキル（create-skill / update-skill / create-agent）を実ディレクトリとして置いており、これも配布対象ではありません。vercel-labs/skills CLI は `skills/` に加えて `.claude/skills/` なども走査します。vendored スキルは、symlink を辿らないことと `skills-lock.json` による除外により、`--list` にも `--all` にも出ません。管理スキル 3 件は frontmatter の `metadata.internal: "true"` により、既定の一覧と `--all` から外しています（名指しの `--skill` か `INSTALL_INTERNAL_SKILLS=1` では表示されます）。結果として、`--list` に出るのは `skills/` 配下のスキルだけになります（2026-11-15 確認、skills CLI 1.8.1）。開発用スキルを使いたい場合は、配布元の Fandhe-AI/agent-cli-skills / agent-reference-skills から導入してください。Agents・Rules・その他ディレクトリツリーは [CLAUDE.md](./CLAUDE.md) の要約と、ファイル単位の [docs/repo-structure/](./docs/repo-structure/) を参照してください（構成ツリーは CLAUDE.md と docs/ に一本化し、本 README には置きません）。
 
 ## スキル一覧
 
@@ -93,7 +93,7 @@ Claude Code の Claude Skills として使用するスキルは、原則とし�
 - **[Fandhe-AI/agent-util-skills](https://github.com/Fandhe-AI/agent-util-skills)** — ユーティリティスキル集（HTML レポート生成・Firebase Hosting デプロイ等）
 - **[Fandhe-AI/template-skills](https://github.com/Fandhe-AI/template-skills)** — 新規スキル配布リポの雛形。`gh repo create <org>/<name> --template Fandhe-AI/template-skills` で作成可能
 
-Agents・Rules・ディレクトリツリーの詳細は [CLAUDE.md](./CLAUDE.md) を参照してください。
+Agents・Rules・ディレクトリツリーは [CLAUDE.md](./CLAUDE.md) と [docs/repo-structure/](./docs/repo-structure/) を参照してください。
 
 ## 特徴
 

@@ -59,7 +59,7 @@ ls .claude/rules/
 | `paths:` | 特定のパスに限定して適用するルール（例: `.claude/**/*`） |
 | `description:` | ルールの目的を 1 文で記述（省略可） |
 
-適用範囲がリポジトリ全体の場合は frontmatter を省略しても良い。
+適用範囲がリポジトリ全体の場合は frontmatter を省略しても良い。ただし `paths:` 無しの rule は常時ロードされるため、サイズは `.claude/rules/context-budget.md` の予算（1 本 5 KB 以下・合計 30 KB 以下）に収める。
 
 ```yaml
 # パス限定ルールの例
