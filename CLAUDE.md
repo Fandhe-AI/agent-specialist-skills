@@ -124,6 +124,12 @@ skills/                               -- スキル本体（各ディレクトリ
       sources.md                      -- 出典台帳（引用原文・発言者・媒体・日付・URL・検証区分）
       history.md                      -- 分野の歴史の要点（見取り図・繰り返すパターン・相談の種類別の使い方）
       review-checklist.md             -- 設計レビューの観点（文書で判断できる項目と実測が要る項目）
+      response-patterns.md            -- 回答例（新規の構成選び）・反応パターン（ありがちな依頼に返す問い）
+      boundaries-composition.md       -- 境界の切り方・構成の選び方（分ける条件の表・分割の運用コストの見積もり）
+      quality-adr-diagrams.md         -- 品質特性とトレードオフ・決定の記録（ADR の型と雛形）・図の描き方
+      distribution-migration.md       -- 分散とデータ・段階的な移行（Strangler Fig・Branch by Abstraction・Parallel Change）
+      team-disputes-numbers.md        -- チームと構造・出典どうしで食い違う論点・数値の扱い
+      lenses-failure-patterns.md      -- 人物・組織別の視点（レンズ）・失敗パターン
     examples/                         -- 制作例（検索基盤の選定の ADR・荷物追跡サービスの C4 の図・設計案のレビュー。3 件）
   engineer-infrastructure/            -- SRE・プラットフォームエンジニア（SLO・可観測性・障害対応と事後検証・公開の安全・容量と費用。スペシャリスト skill）
     SKILL.md
