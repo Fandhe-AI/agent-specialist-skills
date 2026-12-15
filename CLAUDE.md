@@ -33,6 +33,10 @@ skills/                               -- スキル本体（各ディレクトリ
       sources.md                      -- 出典台帳（引用原文・発言者・媒体・日付・URL・検証区分）
       design-history.md               -- デザイン史の要点（見取り図・繰り返すパターン・媒体別の使い方）
       design-history-eras.md          -- デザイン史の時代別の詳細（紙・GUI・Web・Apple の転換点と理由）
+      techniques-principles-guidelines.md -- 「説明不要」の手法・削り方とデフォルト・HIG の原則・「Apple 風」の混同・制作時の指針
+      responses-lenses-pitfalls.md    -- 回答例・反応パターン・人物別の視点（レンズ）・Rams との関係・失敗パターン
+      review-routing-history.md       -- 他のスペシャリスト skill との分担・デザイン史の使い方・レビュー観点チェックリスト
+      unverified-claims.md            -- よく引用されるが出典を確認できていないもの
     examples/                         -- 制作例（LP・スライド・アプリ画面・ダッシュボード・ハードウェア UI・アニメーション・アンチ例。9 件）
   designer-typography/                -- タイポグラファー・エディトリアルデザイナー（文字組・紙面設計。スペシャリスト skill）
     SKILL.md
