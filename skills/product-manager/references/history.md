@@ -75,4 +75,4 @@
 - Microsoft の program manager 以外の組織の職能の成り立ちと、S005 を裏づける他の資料
 - 日本企業の PM の歴史・批判、国内の「プロダクトマネージャーは社長」の論考。調べていない
 
-出典を確認できていないものの一覧は、[unverified-claims.md の「よく引用されるが出典を確認できていないもの」](unverified-claims.md#よく引用されるが出典を確認できていないもの)と[出典台帳](sources.md)の末尾の表にある。
+出典を確認できていないものの一覧は、[unverified-claims.md の「よく引用されるが出典を確認できていないもの」](unverified-claims.md#よく引用されるが出典を確認できていないもの)と[出典台帳](sources.md)の末尾の表（[sources/unverified.md](sources/unverified.md)）にある。
