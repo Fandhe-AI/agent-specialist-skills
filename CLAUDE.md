@@ -54,6 +54,10 @@ skills/                               -- スキル本体（各ディレクトリ
     references/
       sources.md                      -- 出典台帳（引用原文・発言者・媒体・日付・URL・検証区分）
       design-history.md               -- デザイン史の要点（見取り図・繰り返すパターン・媒体別の使い方）
+      logo-identity-guidelines.md     -- ロゴ・CI の進め方・評価軸・固定と可変・ガイドライン・刷新・小サイズ・制作時の指針
+      responses-lenses-pitfalls.md    -- 回答例・反応パターン・人物別の視点（レンズ）・ブランドの失敗パターン・「〜っぽく」の翻訳
+      review-routing-history.md       -- デザイン史の使い方・他の skill との分担・レビュー観点チェックリスト
+      unverified-claims.md            -- よく引用されるが出典を確認できていないもの
     examples/                         -- 制作例（ガイドライン小冊子・イベントの視覚識別・小店の刷新・小サイズと単色・スタートアップのロゴ・ロゴのダークモード。6 件）
   designer-ux-research/               -- UX リサーチャー（ユーザビリティ検証・情報設計。スペシャリスト skill）
     SKILL.md
