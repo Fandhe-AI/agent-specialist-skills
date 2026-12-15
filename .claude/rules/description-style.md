@@ -1,5 +1,9 @@
 ---
 description: SKILL.md・Agent の description 著作スタイル。発火率・検索ヒット率を高めつつ管理可能な長さに収める書き方基準。
+paths:
+  - "skills/**"
+  - ".claude/skills/**"
+  - ".claude/agents/**"
 applies_to: skill-author, agent-author, skill-reviewer, reference-researcher
 ---
 

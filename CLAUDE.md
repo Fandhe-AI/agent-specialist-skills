@@ -89,7 +89,7 @@ downstream リポジトリの CLAUDE.md に記載される）。
 
 ## Rules
 
-各 rule の対象と概要の全文は [docs/claude-md/rules-table.md](./docs/claude-md/rules-table.md)。`paths:` 無しの rule は常時ロードされる。
+各 rule の対象と概要の全文は [docs/claude-md/rules-table.md](./docs/claude-md/rules-table.md)。`paths:` 無しの rule は常時ロードされ、サイズは `context-budget.md` の予算に収める。
 
 | ファイル | 対象 | 概要 |
 |---------|------|------|
@@ -110,6 +110,7 @@ downstream リポジトリの CLAUDE.md に記載される）。
 | `github-actions.md` | `.github/workflows/` を変更する作業 / `skills/` の lockfile を変更する作業 | GitHub Actions のキャッシュ方針（保存は main への push だけ・ルートの lockfile だけをハッシュ） |
 | `out-of-scope-tracking.md` | implement-issue / implement-issue-tree / implement-review / implement-review-pr / create-pr、実装・修正・レビューを行う全 Agent | 実装対象外の追跡規約（スコープ外事項を Issue で追跡し、現在の PR に混入させない） |
 | `tool-neutral-skills.md` | `skills/` のスペシャリスト skill（`init-claude-specialist` は適用外） | 6 ツール中立の書き方（ツール固有名・置換変数・固有表記を本文に書かない） |
+| `context-budget.md` | 全作業 | context 予算（SKILL.md・references・CLAUDE.md・rules・agents のサイズ上限。根拠は `docs/context-budget.md`） |
 
 ## Current Skills (21)
 

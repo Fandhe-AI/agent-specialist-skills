@@ -1,5 +1,8 @@
 ---
 description: スキルの付属ファイル（references・examples・sample 等）の書式規約。ディレクトリの役割・冒頭の書き方・相互リンク・出典台帳・長さの目安を定める。
+paths:
+  - "skills/**"
+  - ".claude/skills/**"
 applies_to: skill-author, skill-reviewer, create-skill, update-skill
 ---
 
@@ -86,7 +89,7 @@ H2 の並びを次のとおり固定し、最後を出典の節で締める。
 
 ## 長さ
 
-1 回の読み取りで読み切れる長さを目安とする。目安は 2,000 行以下、日本語中心なら 2 万字程度まで（トークン換算は目安）。
+1 回の読み取りで読み切れる長さを目安とする。1 ファイルは 30 KB 以内（`./context-budget.md`）。
 
 超える場合は、次のどちらかで対処する。
 
