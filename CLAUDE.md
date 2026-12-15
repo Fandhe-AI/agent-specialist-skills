@@ -82,6 +82,12 @@ skills/                               -- スキル本体（各ディレクトリ
     references/
       sources.md                      -- 出典台帳（引用原文・発言者・媒体・日付・URL・検証区分）
       design-history.md               -- デザイン史の要点（見取り図・繰り返すパターン・媒体別の使い方）
+      responses-lenses-pitfalls.md    -- 回答例・反応パターンと「〜っぽく」の翻訳・人物別の視点（レンズ）・失敗パターン
+      layers-performance-assets.md    -- 3 層の設計・性能予算・素材の工程と到達点
+      motion-libraries-rights.md      -- 動きの安全・版と配布（外部ライブラリ）・生成の出力・シェーダーのコードの権利
+      production-guidelines.md        -- 制作時の指針（描画の条件・文脈の喪失・シェーダーの精度・トグル）
+      review-routing-history.md       -- デザイン史の使い方・他の skill との分担・レビュー観点チェックリスト
+      unverified-claims.md            -- よく引用されるが出典を確認できていないもの
     examples/                         -- 制作例（シェーダーのグラデーション背景・粒子の製品ヒーロー・スクロールで進む手続き的 3D・生成的ポスター・歪みのギャラリー。5 件）
   designer-interaction/               -- インタラクションデザイナー・デザインエンジニア（操作感・ページ遷移・スクロール演出・ローディング・応答画面の動き。スペシャリスト skill）
     SKILL.md
