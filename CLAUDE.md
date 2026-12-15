@@ -122,6 +122,10 @@ skills/                               -- スキル本体（各ディレクトリ
       widget-patterns.md              -- 部品ごとの役割・状態・キー操作の型（APG。規範ではない）
       library-defaults.md             -- OSS・UI ライブラリの既定の a11y の台帳（版・取得日・既定値・弱い点）
       jp-law.md                       -- 国内の制度の位置づけ（合理的配慮の提供と環境の整備の区別。法的助言ではない）
+      judgment-patterns.md            -- 判断の型 12 項目と、出典どうしで食い違う論点（両論と選ぶ条件）
+      responses-lenses-pitfalls.md    -- 反応パターン・人物と組織の視点（レンズ）・失敗パターン
+      review-process-routing.md       -- 作る前の進め方・他の skill との分担・レビュー観点チェックリスト
+      unverified-claims.md            -- よく引用されるが出典を確認できていないもの
     examples/                         -- 制作例（鉄道の運行情報ページの監査報告書・薬局のナビのメニューとタブの作り直し・時間制限のある出願・公開講座の動画の字幕と音声解説・方針と試験結果の公開ページ。5 件）
   engineer-architecture/              -- ソフトウェアアーキテクト（構造と品質特性のトレードオフ。スペシャリスト skill）
     SKILL.md
