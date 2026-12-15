@@ -76,6 +76,11 @@ skills/                               -- スキル本体（各ディレクトリ
       sources.md                      -- 出典台帳（引用原文・発言者・媒体・日付・URL・検証区分）
       trends.md                       -- 傾向の台帳（構成要素・作り方・出典・時点・批判）
       design-history.md               -- デザイン史の要点（見取り図・繰り返すパターン・媒体別の使い方）
+      composition-trends-ai-look.md   -- 構図・色・書体・画像と質感の決め方・傾向の読み方・AI が作りがちな見た目の扱い・傾向の台帳の改訂
+      elderly-users.md                -- 年配の利用者が見るときの観点（6 観点の表・数値の扱い・出典に無いこと）
+      responses-lenses-pitfalls.md    -- 回答例・反応パターン・人物別の視点（レンズ）・失敗パターン・「〜っぽく」の翻訳
+      review-routing-history.md       -- 他のスペシャリスト skill との分担・デザイン史の使い方・レビュー観点チェックリスト
+      unverified-claims.md            -- よく引用されるが出典を確認できていないもの
     examples/                         -- 制作例（カフェのブランドサイト・展覧会の特集ページ・コラージュ調のキャンペーン LP・静かなポートフォリオ・AI っぽい LP の作り直し。5 件）
   designer-creative-coding/           -- クリエイティブデベロッパー（WebGL・シェーダー・粒子・生成的表現。スペシャリスト skill）
     SKILL.md
