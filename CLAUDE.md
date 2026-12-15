@@ -226,6 +226,13 @@ skills/                               -- スキル本体（各ディレクトリ
       history.md                      -- 分野の歴史の要点（見取り図・繰り返すパターン・相談の種類別の使い方）
       review-checklist.md             -- 推敲の観点（原稿だけで判断できる項目と読者に確かめる項目）
       document-types.md               -- 文書の種類の使い分け（解説・手順・参照・提案・報告）
+      response-patterns.md            -- 回答例・反応パターン（ありがちな依頼に返す問い）
+      reader-structure-sentences.md   -- 読者と目的・構成・段落と文・文書の種類（Diátaxis）
+      revision-notation-facts-reports.md -- 推敲の問い・基本の表記・事実と出典と引用・外向けの報告文
+      disputes-versions.md            -- 出典どうしで食い違う論点・各出典の版と時点・数値の扱い
+      lenses-failure-patterns.md      -- 人物・組織別の視点（レンズ）・失敗パターン
+      skill-handoffs.md               -- 他のスペシャリスト skill との分担
+      unverified-claims.md            -- よく引用されるが出典を確認できていないもの
     examples/                         -- 制作例（技術ブログの記事の推敲・社内の解説文書の書き直し・README を分けるかの判断の記録。3 件）
   editorial-editor/                   -- 編集者（他人の原稿・連載・媒体の側で、指摘と提案を整える。スペシャリスト skill）
     SKILL.md
