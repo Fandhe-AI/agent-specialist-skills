@@ -107,6 +107,12 @@ skills/                               -- スキル本体（各ディレクトリ
       jp-style.md                     -- 国内の表記と敬語
       design-history.md               -- デザイン史の要点（見取り図・繰り返すパターン・媒体別の使い方）
       review-checklist.md             -- 文言の点検表
+      responses-lenses-pitfalls.md    -- 回答例・反応パターン・人物と組織の視点（レンズ）・失敗パターン
+      voice-glossary-translation.md   -- ボイスとトーン・用語集・翻訳を前提にした書き方
+      deceptive-copy-and-checks.md    -- 騙しの文言を書かない・金額と期限と条件・文言の確かめ方
+      disagreements-and-numbers.md    -- 出典どうしで食い違う論点・数値の扱い
+      review-routing-history.md       -- 他の skill との分担・デザイン史の使い方・レビュー観点チェックリスト
+      unverified-claims.md            -- よく引用されるが出典を確認できていないもの
     examples/                         -- 制作例（診療所の予約フォーム・私鉄の運行情報・市の断水のお知らせ・送金アプリの騙しの文言を断る例・大学の履修登録の用語集と多言語化。5 件）
   designer-accessibility/             -- アクセシビリティの専門家（WCAG・JIS X 8341-3・支援技術での確かめ方。スペシャリスト skill）
     SKILL.md
