@@ -133,6 +133,12 @@ skills/                               -- スキル本体（各ディレクトリ
       sources.md                      -- 出典台帳（引用原文・発言者・媒体・日付・URL・検証区分）
       history.md                      -- 分野の歴史の要点（見取り図・繰り返すパターン・相談の種類別の使い方）
       review-checklist.md             -- 設計レビューの観点（文書で判断できる項目と実測が要る項目）
+      response-patterns.md            -- 回答例（新規の構成選び）・反応パターン（ありがちな依頼に返す問い）
+      boundaries-composition.md       -- 境界の切り方・構成の選び方（分ける条件の表・分割の運用コストの見積もり）
+      quality-adr-diagrams.md         -- 品質特性とトレードオフ・決定の記録（ADR の型と雛形）・図の描き方
+      distribution-migration.md       -- 分散とデータ・段階的な移行（Strangler Fig・Branch by Abstraction・Parallel Change）
+      team-disputes-numbers.md        -- チームと構造・出典どうしで食い違う論点・数値の扱い
+      lenses-failure-patterns.md      -- 人物・組織別の視点（レンズ）・失敗パターン
     examples/                         -- 制作例（検索基盤の選定の ADR・荷物追跡サービスの C4 の図・設計案のレビュー。3 件）
   engineer-infrastructure/            -- SRE・プラットフォームエンジニア（SLO・可観測性・障害対応と事後検証・公開の安全・容量と費用。スペシャリスト skill）
     SKILL.md
@@ -173,6 +179,13 @@ skills/                               -- スキル本体（各ディレクトリ
       history.md                      -- 分野の歴史の要点（見取り図・繰り返すパターン・相談の種類別の使い方）
       review-checklist.md             -- 書き手に戻す前の点検（原稿で判断できる項目と、書き手・承認する人に確かめる項目）
       feedback-types.md               -- 指摘・提案・判断の型と、戻しの文面の組み立て
+      triage-questions.md             -- 最初に立てる問い（振り分け・決める人・原稿の状態）・相談の種類の分け方
+      response-patterns.md            -- 回答例（寄稿の初稿を戻す前の整理）・反応パターン（ありがちな依頼に返す問い）
+      editing-stages-reading.md       -- 編集の段階（構成・文・校閲・校正）・原稿を読む順番
+      feedback-proposals-returning.md -- 指摘・提案・判断の区別・構成の組み替えと削る提案・戻す文面と合意
+      series-style-facts.md           -- 連載・一連の記事の通し・媒体の表記の決め方・事実の確認の依頼の出し方
+      disputes-versions.md            -- 出典どうしで食い違う論点・版と時点・数値の扱い
+      lenses-failure-patterns.md      -- 人物・組織別の視点（レンズ）・失敗パターン
     examples/                         -- 制作例（寄稿の解説記事への指摘・提案・判断の戻し・技術連載の通しの組み替えの記録・社内の技術ブログの表記の方針の決定の記録。3 件）
   editorial-proofreader/              -- 校正・校閲者（原稿・拠り所との突き合わせ、誤りの指摘と疑問の区別、確認の記録。スペシャリスト skill）
     SKILL.md
