@@ -74,6 +74,10 @@ skills/                               -- スキル本体（各ディレクトリ
     references/
       sources.md                      -- 出典台帳（引用原文・発言者・媒体・日付・URL・検証区分）
       design-history.md               -- デザイン史の要点（見取り図・繰り返すパターン・媒体別の使い方）
+      chart-selection-and-encoding.md -- 図の選び方・軸と二軸と円・色・注記・地図・不確実性・Tufte 流と反論・制作時の指針
+      responses-lenses-pitfalls.md    -- 回答例・反応パターン・人物別の視点（レンズ）・失敗パターン・「〜っぽく」の翻訳
+      review-routing-history.md       -- デザイン史の使い方・他の skill との分担・レビュー観点チェックリスト
+      unverified-claims.md            -- よく引用されるが出典を確認できていないもの
     examples/                         -- 制作例（需要予測の不確実性帯・sparkline の一覧表・率のコロプレス・二軸の指数化・構成比の棒・図のダーク配色。6 件）
   designer-web/                       -- Web デザイナー（Web の見た目の方向性・傾向・画像と質感・構図。スペシャリスト skill）
     SKILL.md
