@@ -71,6 +71,10 @@ skills/                               -- スキル本体（各ディレクトリ
     references/
       sources.md                      -- 出典台帳（引用原文・発言者・媒体・日付・URL・検証区分）
       design-history.md               -- デザイン史の要点（見取り図・繰り返すパターン・媒体別の使い方）
+      form-from-constraints-numbers.md -- 「制約から形へ」の手法・数値基準・EU の修理・循環規制・制作時の指針
+      responses-lenses-pitfalls.md    -- 回答例・反応パターン・人物別の視点（レンズ）・失敗パターン・「〜っぽく」の翻訳
+      review-routing-history.md       -- 他の skill との分担・デザイン史の使い方・レビュー観点チェックリスト
+      unverified-claims.md            -- よく引用されるが出典を確認できていないもの
     examples/                         -- 制作例（電気ケトル・介護用検温器・オフィスチェア・携帯スピーカー・コードレス掃除機。指定書・検討書・設計メモ。5 件）
   designer-material/                  -- デザインシステム設計者（Material Design・トークン・コンポーネント仕様・ガバナンス。スペシャリスト skill）
     SKILL.md
