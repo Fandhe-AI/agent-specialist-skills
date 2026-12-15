@@ -77,7 +77,7 @@
 - URL: https://www.producttalk.org/continuous-discovery/
 - 取得日: 2026-11-15
 - 検証区分: A
-- 備考: 継続的ディスカバリーの考え方。「少なくとも週に 1 回」は Torres の推奨で、実証研究の結果ではない（ページ内に根拠となる調査データは確認できなかった）。「知識の呪い」で、自分たちの専門知識を前提に毎日の判断をしてしまう、という説明。Teresa Torres の書籍『Continuous Discovery Habits』は「引用ではない参照」の節。
+- 備考: 継続的ディスカバリーの考え方。「少なくとも週に 1 回」は Torres の推奨で、実証研究の結果ではない（ページ内に根拠となる調査データは確認できなかった）。「知識の呪い」で、自分たちの専門知識を前提に毎日の判断をしてしまう、という説明。Teresa Torres の書籍『Continuous Discovery Habits』は `non-quote-refs.md` の「引用ではない参照」の節。
 
 ### S53 Indi Young
 
@@ -87,7 +87,7 @@
 - URL: https://indiyoung.com/
 - 取得日: 2026-11-15
 - 検証区分: A
-- 備考: 現在のサイトの記述（Thinking Styles の講座）。2008 年の書籍『Mental Models』のメンタルモデル図の定義は本ページに無く、書籍は「引用ではない参照」の節。NN/g の「メンタルモデル」（S32）とは別の用法なので混ぜない。
+- 備考: 現在のサイトの記述（Thinking Styles の講座）。2008 年の書籍『Mental Models』のメンタルモデル図の定義は本ページに無く、書籍は `non-quote-refs.md` の「引用ではない参照」の節。NN/g の「メンタルモデル」（S32）とは別の用法なので混ぜない。
 
 ### S54 Jared M. Spool
 

@@ -4,13 +4,13 @@
 
 ## 凡例
 
-検証区分（A・B・C・R・U など）の意味、照合の方法、帰属上の注意は [sources/legend.md](sources/legend.md) にある。引用の字形・文数の数え方もそこに書いた。
+検証区分の意味、照合の方法、引用の字形と文数の数え方、ライセンス欄の読み方、帰属、使うときの注意は [sources/legend.md](sources/legend.md) にある。
 
 ## 出典の置き場（番号からファイルを引く）
 
 | ファイル | 含む番号・節 | 主題（探すときに開く） |
 |---|---|---|
-| [legend.md](sources/legend.md) | 凡例・使うときの注意 | 検証区分の意味・ライセンス欄と引用の数え方・帰属上の注意を確かめるとき |
+| [legend.md](sources/legend.md) | 凡例・使うときの注意 | 検証区分の意味・照合の方法・引用の字形と文数の数え方・ライセンス欄の読み方・帰属・使うときの注意を確かめるとき |
 | [role-origins.md](sources/role-origins.md) | S001〜S003、S005〜S009 | PM の役割の来歴（P&G の覚え書き・Microsoft の program manager）と「CEO of the product」への批判を探すとき |
 | [discovery-prioritization.md](sources/discovery-prioritization.md) | S010・S011、S013、S017〜S026 | Cagan のディスカバリー・Lean Startup・Opportunity Solution Tree・JTBD とその批判・「速い馬」の帰属・RICE・Kano とその批判を探すとき |
 | [outcomes-metrics.md](sources/outcomes-metrics.md) | S027、S029・S030、S033〜S037、S039〜S041、S044 | 成果と出力・機能を作る工場への批判・HEART・北極星指標への批判・Goodhart の法則・目標の副作用を探すとき |

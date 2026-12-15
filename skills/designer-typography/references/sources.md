@@ -4,13 +4,13 @@
 
 ## 凡例
 
-検証区分（A・B・C・R・U など）の意味、照合の方法、帰属上の注意は [sources/legend.md](sources/legend.md) にある。引用の字形・文数の数え方もそこに書いた。
+検証区分の意味、照合の方法、帰属上の注意は [sources/legend.md](sources/legend.md) にある。
 
 ## 出典の置き場（番号からファイルを引く）
 
 | ファイル | 含む番号・節 | 主題（探すときに開く） |
 |---|---|---|
-| [legend.md](sources/legend.md) | 凡例・帰属上の注意 | 検証区分の意味・ライセンス欄と引用の数え方・帰属上の注意を確かめるとき |
+| [legend.md](sources/legend.md) | 凡例・帰属上の注意 | 検証区分の意味・照合の方法・帰属上の注意を確かめるとき |
 | [jlreq.md](sources/jlreq.md) | S01〜S11 | W3C の日本語組版処理の要件（行頭・行末の禁則、約物、段組、縦組）を探すとき |
 | [css-wcag-public-guidance.md](sources/css-wcag-public-guidance.md) | S12〜S29 | CSS Text・MDN・Chrome・Microsoft Learn の文字組の仕様、WCAG の文字サイズ・拡大、デジタル庁デザインシステムと文化庁の指針を探すとき |
 | [western-typography.md](sources/western-typography.md) | S30〜S50 | Warde・Butterick・Vignelli・Ruder・Müller-Brockmann・Tschichold・Kinross・Licko・Carson・Tufte と ISO 216（A 判の比率）を探すとき |

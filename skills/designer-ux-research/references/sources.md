@@ -4,13 +4,13 @@
 
 ## 凡例
 
-検証区分（A・B・C・R・U など）の意味、照合の方法、帰属上の注意は [sources/legend.md](sources/legend.md) にある。引用の字形・文数の数え方もそこに書いた。
+検証区分の意味、照合の方法、台帳から外した項目、帰属上の注意は [sources/legend.md](sources/legend.md) にある。
 
 ## 出典の置き場（番号からファイルを引く）
 
 | ファイル | 含む番号・節 | 主題（探すときに開く） |
 |---|---|---|
-| [legend.md](sources/legend.md) | 凡例・照合の方法・帰属上の注意 | 検証区分の意味・ライセンス欄と引用の数え方・帰属上の注意を確かめるとき |
+| [legend.md](sources/legend.md) | 凡例・照合の方法・帰属上の注意 | 検証区分の意味・照合の方法・台帳から外した項目・帰属上の注意を確かめるとき |
 | [foundations.md](sources/foundations.md) | S01〜S11（節: 利用者中心設計の成り立ちと中核概念（Norman・ISO・UX の定義）） | Norman（アフォーダンス・シグニファイア・デザイン思考への批判）・UX の定義・SUS（Brooke）・ISO 9241・JIS Z 8530 を探すとき |
 | [usability-evaluation.md](sources/usability-evaluation.md) | S12〜S19、S21〜S32（節: ユーザビリティ評価の方法（Nielsen・NN/g・Molich）） | 10 のヒューリスティクス・テストの人数（5 人）・CUE 研究・発話思考・ヒューリスティック評価・カードソート・ツリーテスト・手法の選び方・SUS・タスクシナリオ・ペルソナ・メンタルモデル（Nielsen・NN/g・Molich）を探すとき |
 | [uk-government-design.md](sources/uk-government-design.md) | S33〜S46（節: 英国のデザイン評議会・政府デジタルサービス） | Double Diamond・Framework for Innovation・GOV.UK の設計原則と Service Manual のユーザーリサーチ（同意・参加者の募集・データとプライバシー・障害のある人・デリケートな主題・アクセシビリティ）を探すとき |

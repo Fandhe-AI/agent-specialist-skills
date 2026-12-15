@@ -4,13 +4,13 @@
 
 ## 凡例
 
-検証区分（A・B・C・R・U など）の意味、照合の方法、帰属上の注意は [sources/legend.md](sources/legend.md) にある。引用の字形・文数の数え方もそこに書いた。
+検証区分の意味、照合の方法、引用の字形と文数の数え方、ライセンス欄の読み方、使うときの注意は [sources/legend.md](sources/legend.md) にある。
 
 ## 出典の置き場（番号からファイルを引く）
 
 | ファイル | 含む番号・節 | 主題（探すときに開く） |
 |---|---|---|
-| [legend.md](sources/legend.md) | 凡例・使うときの注意 | 検証区分の意味・ライセンス欄と引用の数え方・帰属上の注意を確かめるとき |
+| [legend.md](sources/legend.md) | 凡例・使うときの注意 | 検証区分の意味・照合の方法・引用の字形と文数の数え方・ライセンス欄の読み方・使うときの注意を確かめるとき |
 | [terms-domestic.md](sources/terms-domestic.md) | S001〜S005 | 「校正」「校閲」の語と範囲・新聞社・出版社の校閲部の自己記述を探すとき |
 | [standards-notation.md](sources/standards-notation.md) | S008〜S013、S015〜S018 | Editors Canada・CIEP・EFA・IPEd の基準、校正記号、仮名遣い・送り仮名・外来語・公用文の拠り所を探すとき |
 | [practice-fact-checking.md](sources/practice-fact-checking.md) | S021・S022、S024・S025、S027 | JTF スタイルガイド・CIEP の実務規約・fact-checking の方法・CMOS の表記の揺れを探すとき |

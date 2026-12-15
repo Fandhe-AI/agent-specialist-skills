@@ -4,13 +4,13 @@
 
 ## 凡例
 
-検証区分（A・B・C・R・U など）の意味、照合の方法、帰属上の注意は [sources/legend.md](sources/legend.md) にある。引用の字形・文数の数え方もそこに書いた。
+検証区分の意味、照合の方法、引用の字形、ライセンス欄の読み方、帰属上の注意は [sources/legend.md](sources/legend.md) にある。
 
 ## 出典の置き場（番号からファイルを引く）
 
 | ファイル | 含む番号・節 | 主題（探すときに開く） |
 |---|---|---|
-| [legend.md](sources/legend.md) | 凡例・帰属上の注意 | 検証区分の意味・ライセンス欄と引用の数え方・帰属上の注意を確かめるとき |
+| [legend.md](sources/legend.md) | 凡例・帰属上の注意 | 検証区分の意味・照合の方法・引用の字形・ライセンス欄の読み方・帰属上の注意を確かめるとき |
 | [definition-boundaries.md](sources/definition-boundaries.md) | S002、S006〜S008、S010・S011、S013、S016・S017（節: 定義と本質、境界とモジュール） | Brooks の No Silver Bullet・Fowler のアーキテクチャの定義・Parnas のモジュール分割・Dijkstra・Ousterhout・DDD・Clean Architecture・腐敗防止層を探すとき |
 | [composition-adr-diagrams.md](sources/composition-adr-diagrams.md) | S019〜S027、S029〜S031、S039（節: 構成の選択（モノリス・マイクロサービス）、決定の記録（ADR）、図と設計文書（C4・arc42・設計文書）） | Fowler の Microservices・Monolith First・Microservice Trade-Offs / Premium / Prerequisites・Tilkov の批判・Nygard と Fowler の ADR・C4 を探すとき |
 | [quality-cloud.md](sources/quality-cloud.md) | S047・S048、S051・S052、S055、S057〜S059、S061（節: 品質特性とトレードオフ、クラウド事業者の指針と配備の原則） | arc42 の品質要求・ATAM・進化的アーキテクチャ（fitness function）・Yagni・AWS Well-Architected Framework を探すとき |

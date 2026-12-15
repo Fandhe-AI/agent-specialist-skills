@@ -4,7 +4,7 @@
 
 ## 凡例
 
-検証区分（A・B・C・R・U など）の意味、照合の方法、帰属上の注意は [sources/legend.md](sources/legend.md) にある。引用の字形・文数の数え方もそこに書いた。
+検証区分の意味、照合の方法、帰属上の注意は [sources/legend.md](sources/legend.md) にある。
 
 ## 索引（論点から出典へ）
 
@@ -25,7 +25,7 @@
 
 | ファイル | 含む番号・節 | 主題（探すときに開く） |
 |---|---|---|
-| [legend.md](sources/legend.md) | 凡例・帰属上の注意 | 検証区分の意味・ライセンス欄と引用の数え方・帰属上の注意を確かめるとき |
+| [legend.md](sources/legend.md) | 凡例・帰属上の注意 | 検証区分の意味・照合の方法・帰属上の注意を確かめるとき |
 | [logo-theory-identity.md](sources/logo-theory-identity.md) | S01〜S08 | Rand・ID 誌・IBM のロゴ・Vignelli・NASA Graphics Standards Manual（識別とアイデンティティの理論）を探すとき |
 | [japan-guidelines-law.md](sources/japan-guidelines-law.md) | S09〜S21 | 無印良品・原研哉・佐藤可士和・Bierut・英国政府のアイデンティティ・USPTO の商標調査・東京 2020 の資料・CNCF と Python のブランド指針を探すとき |
 | [failures-critique-olins.md](sources/failures-critique-olins.md) | S22〜S32 | 亀倉雄策・Gap のロゴ撤回・London 2012 のロゴ批判・没個性化（blanding）と一貫性至上主義への批判・Olins・J-PlatPat（商標検索）を探すとき |

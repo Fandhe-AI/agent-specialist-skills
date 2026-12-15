@@ -4,13 +4,13 @@
 
 ## 凡例
 
-検証区分（A・B・C・R・U など）の意味、照合の方法、帰属上の注意は [sources/legend.md](sources/legend.md) にある。引用の字形・文数の数え方もそこに書いた。
+検証区分の意味、照合の方法、引用の字形、帰属上の注意は [sources/legend.md](sources/legend.md) にある。
 
 ## 出典の置き場（番号からファイルを引く）
 
 | ファイル | 含む番号・節 | 主題（探すときに開く） |
 |---|---|---|
-| [legend.md](sources/legend.md) | 凡例・帰属上の注意 | 検証区分の意味・ライセンス欄と引用の数え方・帰属上の注意を確かめるとき |
+| [legend.md](sources/legend.md) | 凡例・帰属上の注意 | 検証区分の意味・照合の方法・引用の字形・帰属上の注意を確かめるとき |
 | [rams-ulm.md](sources/rams-ulm.md) | S01〜S13 | Rams の 10 か条・Vitsœ・HfG ウルムの教育と製品を探すとき |
 | [craft-mingei-modern.md](sources/craft-mingei-modern.md) | S14〜S27 | Gropius・柳宗悦・日本民藝館・無印良品・原研哉・Jasper Morrison の Super Normal・深澤直人・Herman Miller・M+ の醤油卓上びんを探すとき |
 | [ergonomics-standards.md](sources/ergonomics-standards.md) | S28〜S37 | Eames・Loewy・Dreyfuss（IDSA）・AIST 人体寸法データベース・NASA-STD-3000・ユニバーサルデザインの 7 原則・FDA のヒューマンファクターの指針を探すとき |

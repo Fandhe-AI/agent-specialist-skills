@@ -4,13 +4,13 @@
 
 ## 凡例
 
-検証区分（A・B・C・R・U など）の意味、照合の方法、帰属上の注意は [sources/legend.md](sources/legend.md) にある。引用の字形・文数の数え方もそこに書いた。
+検証区分の意味、照合の方法、引用の字形、ライセンス欄の読み方、使うときの注意は [sources/legend.md](sources/legend.md) にある。
 
 ## 出典の置き場（番号からファイルを引く）
 
 | ファイル | 含む番号・節 | 主題（探すときに開く） |
 |---|---|---|
-| [legend.md](sources/legend.md) | 凡例・使うときの注意 | 検証区分の意味・ライセンス欄と引用の数え方・帰属上の注意を確かめるとき |
+| [legend.md](sources/legend.md) | 凡例・使うときの注意 | 検証区分の意味・照合の方法・引用の字形・ライセンス欄の読み方・使うときの注意を確かめるとき |
 | [plain-language-structure.md](sources/plain-language-structure.md) | S001〜S017 | 読み手の決め方・結論の位置・段落と文・一文の長さ・能動態・見出し（公的な plain language の指針と公用文の考え方）を探すとき |
 | [tech-docs-diataxis.md](sources/tech-docs-diataxis.md) | S018〜S022、S024〜S032 | Google・Microsoft の技術文書の指針・Diátaxis の 4 種類とその批判を探すとき |
 | [revision-ai-policy.md](sources/revision-ai-policy.md) | S033〜S045 | Orwell の規則と批判・受動態の論評・読みやすさの公式の限界・公用文の見直しの経緯・出版社の AI の方針を探すとき |

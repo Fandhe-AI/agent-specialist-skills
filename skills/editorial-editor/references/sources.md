@@ -4,13 +4,13 @@
 
 ## 凡例
 
-検証区分（A・B・C・R・U など）の意味、照合の方法、帰属上の注意は [sources/legend.md](sources/legend.md) にある。引用の字形・文数の数え方もそこに書いた。
+検証区分の意味、照合の方法、引用の字形と文数の数え方、ライセンス欄の読み方、使うときの注意は [sources/legend.md](sources/legend.md) にある。
 
 ## 出典の置き場（番号からファイルを引く）
 
 | ファイル | 含む番号・節 | 主題（探すときに開く） |
 |---|---|---|
-| [legend.md](sources/legend.md) | 凡例・使うときの注意 | 検証区分の意味・ライセンス欄と引用の数え方・帰属上の注意を確かめるとき |
+| [legend.md](sources/legend.md) | 凡例・使うときの注意 | 検証区分の意味・照合の方法・引用の字形と文数の数え方・ライセンス欄の読み方・使うときの注意を確かめるとき |
 | [editing-stages.md](sources/editing-stages.md) | S001〜S011 | Editors Canada・CIEP・EFA・IPEd の基準、Levels of Edit（構造・文体・コピー・校正の段階）を探すとき |
 | [editor-practice-reviews.md](sources/editor-practice-reviews.md) | S012〜S022 | Gottlieb の発言・prescriptivist editor・介入の度合い・GOV.UK と GOV.WALES のレビュー・「編集とは何か。」の語りを探すとき |
 | [style-decisions.md](sources/style-decisions.md) | S023〜S034 | スタイルガイドとスタイルシート（CMOS・Google・Write the Docs・GPO）・公用文・常用漢字表・記者ハンドブック・「編集とは何か。」08 を探すとき |

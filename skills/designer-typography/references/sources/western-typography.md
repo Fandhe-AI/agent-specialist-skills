@@ -11,7 +11,7 @@
 > because everything about it is calculated to reveal rather than to hide the beautiful thing that it was meant to contain.
 
 
-- 媒体・日付: 書籍『Graphic Design Theory』（章「Creating the Field」）の再録を、CUNY City Tech の授業サイトが PDF で掲載。再録は「1930」と表記し、講演は 1930 年 10 月と書く。他の資料は 1932 年の小冊子、1955 年の論集を挙げる（年の食い違いは本台帳末尾）
+- 媒体・日付: 書籍『Graphic Design Theory』（章「Creating the Field」）の再録を、CUNY City Tech の授業サイトが PDF で掲載。再録は「1930」と表記し、講演は 1930 年 10 月と書く。他の資料は 1932 年の小冊子、1955 年の論集を挙げる（年の食い違いは本台帳末尾の `unverified.md`）
 - URL: https://openlab.citytech.cuny.edu/langecomd3504fa2019/files/2018/10/Warde_CrystalGoblet.pdf
 - 取得日: 2026-11-15
 - 検証区分: B
@@ -208,7 +208,7 @@
 - URL: https://www.emigre.com/Essays/ZuzanaLicko/Emigre15
 - 取得日: 2026-11-15
 - 検証区分: A
-- 備考: 可読性の「慣れ」説（本人の言葉）。この発言は研究結果ではなく、書体デザイナーの観察。Beier の実験（S55）が一部を裏づけるが、「慣れた書体ほど速く読める」の全面的な証明ではない。別の形（We read best what we read most / People read best what we read most）の誤引用が流通する（末尾の未検証の節）
+- 備考: 可読性の「慣れ」説（本人の言葉）。この発言は研究結果ではなく、書体デザイナーの観察。Beier の実験（S55）が一部を裏づけるが、「慣れた書体ほど速く読める」の全面的な証明ではない。別の形（We read best what we read most / People read best what we read most）の誤引用が流通する（`unverified.md` の未検証の節）
 
 ### S44 David Carson に帰される「Don’t mistake legibility for communication」（Hans Kleefeld の評）
 

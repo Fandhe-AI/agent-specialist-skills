@@ -149,7 +149,7 @@
 - URL: https://learn.microsoft.com/en-us/typography/opentype/spec/otvaroverview
 - 取得日: 2026-11-15
 - 検証区分: A
-- 備考: 可変フォントの技術的な出自（Apple の TrueType GX）。OpenType 1.8 で OpenType Font Variations として規定されたことは本文の別箇所にあるが、年は本文から確認していない（2016 年と言われるが未検証。末尾の「未検証・伝聞」を参照）
+- 備考: 可変フォントの技術的な出自（Apple の TrueType GX）。OpenType 1.8 で OpenType Font Variations として規定されたことは本文の別箇所にあるが、年は本文から確認していない（2016 年と言われるが未検証。`unverified.md` の「未検証・伝聞」を参照）
 
 ### S23 W3C WCAG 2.2 達成基準 1.4.8 視覚的提示（Level AAA）
 
