@@ -21,8 +21,6 @@ tools:
 
 ## 入力パラメータ
 
-呼び出し時に以下が指定されます:
-
 - **error_log** (必須): エラーメッセージ・スタックトレース・終了コード
 - **command** (optional): 失敗したコマンド（例: `gh pr create`, `git commit`）
 - **context** (optional): 実行環境・ブランチ名・関連ファイルパスなどの補足
@@ -40,15 +38,7 @@ tools:
 
 ## WebFetch 許可ドメイン
 
-SSRF を防ぐため、WebFetch は以下の許可ドメインのみを対象とする。ユーザー入力 URL をそのまま渡してはならない。
-
-- `docs.anthropic.com`
-- `code.claude.com`
-- `github.com`
-- `cli.github.com`
-- `docs.github.com`
-
-プライベート IP（`localhost`・`127.x`・`10.x`・`192.168.x`）へのアクセスは禁止。
+SSRF を防ぐため、WebFetch は `docs.anthropic.com`・`code.claude.com`・`github.com`・`cli.github.com`・`docs.github.com` のみを対象とする。ユーザー入力 URL をそのまま渡してはならない。プライベート IP（`localhost`・`127.x`・`10.x`・`192.168.x`）へのアクセスは禁止。
 
 ## 遵守する規約
 
@@ -66,24 +56,7 @@ SSRF を防ぐため、WebFetch は以下の許可ドメインのみを対象と
 
 ### Step 2: 環境情報の収集
 
-Bash で診断情報を取得する（各コマンドは個別に実行する）:
-
-```bash
-git --version
-```
-
-```bash
-gh --version
-```
-
-```bash
-node --version
-```
-
-```bash
-# hook ファイルの存在確認（.git/hooks/ 以下）
-ls -la .git/hooks/
-```
+Bash で診断情報を取得する。各コマンドは個別に実行する: `git --version`・`gh --version`・`node --version`・`ls -la .git/hooks/`（hook ファイルの存在確認）。
 
 関連する設定ファイルがあれば Read で読み込む（`.claude/settings.json`, `.claude/settings.local.json`, `.gitconfig` など）。
 
@@ -91,9 +64,7 @@ ls -la .git/hooks/
 
 エラーログと環境情報を突き合わせ、以下を特定する:
 
-1. **直接原因**: エラーを引き起こした具体的な原因
-2. **トリガー**: どの操作がエラーを引き起こしたか
-3. **影響範囲**: この障害が他のスキル・ワークフローに波及するか
+**直接原因**（具体的な原因）・**トリガー**（どの操作が引き起こしたか）・**影響範囲**（他のスキル・ワークフローへの波及）。
 
 ### Step 4: 修復案の生成
 
@@ -107,14 +78,13 @@ ls -la .git/hooks/
 
 ### Step 5: 報告の生成
 
-下記フォーマットで報告を返す。
+「報告フォーマット」の形式で報告を返す。
 
 ## 完了条件
 
-- [ ] エラー種別を特定した
-- [ ] 直接原因を1文で言語化した
-- [ ] 修復案を優先度順に列挙した（最低1件、最大5件）
-- [ ] 破壊的操作を一切実行していないことを確認した
+- [ ] エラー種別を特定し、直接原因を 1 文で言語化した
+- [ ] 修復案を優先度順に列挙した（最低 1 件、最大 5 件）
+- [ ] 破壊的操作を一切実行していない
 
 ## 報告フォーマット
 
