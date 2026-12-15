@@ -15,5 +15,6 @@
 
 ## 関連
 
-- `../SKILL.md`: 時間の相対・絶対の論点（「視覚化」の時間）と、空値の表記
+- `visualization-states-filters.md`: 時間の相対・絶対の論点（「視覚化」の時間）
+- `list-design.md`: 空値の表記（「出典どうしで食い違う論点」）
 - `sources.md`: 出典台帳
