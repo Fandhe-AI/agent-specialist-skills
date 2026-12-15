@@ -19,7 +19,8 @@ tools:
 
 ## 対象スコープ
 
-- `skills/<name>/SKILL.md`（指定されたスキル、または変更差分に含まれる全スキル）と、その付属ファイル（`references/`・`examples/`・`sample/`。`.claude/skills/<name>/` も同じ）
+- `skills/<name>/SKILL.md`（指定されたスキル、または変更差分に含まれる全スキル）
+- 指定スキルの付属ファイル（`skills/<name>/references/`・`examples/`・`sample/`。`.claude/skills/<name>/` の場合も同じ）
 - 比較参照として既存スキルの frontmatter・構成を読み込む
 
 ## 行動原則
@@ -28,23 +29,34 @@ tools:
 2. **判定基準は `../../rules/skill-authoring.md` とする** — ルールファイルが存在する場合は必ず先に読み込む
    - 付属ファイルを判定するときは `../../rules/reference-template.md` も先に読み込む
    - スペシャリスト skill なら `../../rules/specialist-authoring.md` と `../../rules/tool-neutral-skills.md` も先に読み込む
-3. **曖昧な判定は ⚠️ WARNING とする** — PASS / FAIL の二択で判断できない場合
-4. **既存スキルとの比較を根拠にする** — 不一致は具体的なスキル名で示す
+3. **曖昧な判定は ⚠️ WARNING とする** — PASS / FAIL の二択で判断できない場合は WARNING として報告
+4. **既存スキルとの比較を根拠にする** — 「他のスキルとの不一致」は具体的なスキル名で示す
 5. **日本語でレポートを記述する**
 
 ## 検証観点
 
-Step 3 の前に `docs/agents/skill-reviewer/checklist.md` を Read する。観点は A frontmatter／B 発見可能性／C model 選定／D 手順の品質／E 日本語スタイル／F 規約整合／G 既存スキルとの一貫性／H 付属ファイル（references / examples / sample）。各観点の合否基準（❌ / ⚠️）はそのファイルに従う。
+Step 3 の前に `docs/agents/skill-reviewer/checklist.md` を **必ず Read** する。観点 A〜H の検証内容と合否基準（❌ / ⚠️）はそのファイルが正本で、Step 3 ではそれに従って判定する。観点は A frontmatter／B 発見可能性／C model 選定／D 手順の品質／E 日本語スタイル／F 規約整合／G 既存スキルとの一貫性／H 付属ファイル（references / examples / sample）。
 
 ## 手順
 
 ### Step 1: ルールファイル読み込み
 
-`Glob: skills/*/SKILL.md` で全スキルを取得し、対象スキルの SKILL.md と `../../rules/skill-authoring.md`（存在する場合）を Read して判定基準に加える。
+`../../rules/skill-authoring.md` が存在する場合は Read で読み込み、判定基準に追加する。
+
+```
+Glob: skills/*/SKILL.md  ← 全スキル一覧を取得
+Read: 対象スキルの SKILL.md
+Read: ../../rules/skill-authoring.md（存在する場合）
+```
 
 ### Step 2: 既存スキルのパターン収集
 
-代表的な既存スキル（`create-commit`, `implement-review`, `create-pr`）の frontmatter を Grep（`^name:|^model:|^description:`）で抽出し、命名・model 選定・description スタイルの基準を把握する。
+代表的な既存スキル（`create-commit`, `implement-review`, `create-pr`）の frontmatter を Grep で抽出し、
+命名・model 選定・description スタイルの基準を把握する。
+
+```
+Grep: pattern="^name:|^model:|^description:" filePattern="skills/*/SKILL.md"
+```
 
 ### Step 3: 対象スキルのチェック実行
 
@@ -52,7 +64,11 @@ Step 3 の前に `docs/agents/skill-reviewer/checklist.md` を Read する。観
 
 ### Step 4: レポート生成
 
-`docs/agents/skill-reviewer/report-format.md` を Read し、その書式（総合判定 → 観点 A〜H の表 → 修正提案）で出力する。
+以下フォーマットで出力する。
+
+## レポートフォーマット
+
+Step 4 でこの節を実行する際は、先に `docs/agents/skill-reviewer/report-format.md` を **必ず Read** し、その書式（総合判定 → 観点 A〜H の表 → 修正提案）で出力する。
 
 ## 判定基準
 

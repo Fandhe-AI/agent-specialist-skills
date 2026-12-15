@@ -39,6 +39,7 @@
     github-actions.md                 -- GitHub Actions のキャッシュ方針（保存は main だけ・ルートの lockfile だけをハッシュ）
     out-of-scope-tracking.md          -- 実装対象外の追跡規約（スコープ外事項を Issue で追跡し、現在の PR に混入させない）
     tool-neutral-skills.md            -- 配布スペシャリスト skill の 6 ツール中立規約（Claude Code / Codex / OpenCode / Hermes Agent / Gemini CLI / Muse Code）
+    context-budget.md                 -- context 予算規約（SKILL.md・references・CLAUDE.md・rules・agents のサイズ上限と作業習慣。詳細は docs/context-budget.md）
   skills/
     init-claude-specialist            -- ../../skills/init-claude-specialist への symlink
     designer-apple                    -- ../../skills/designer-apple への symlink（スペシャリスト skill）
@@ -67,6 +68,7 @@
     update-skill/                     -- リポジトリ管理スキル（実ディレクトリ、既存スキルの改訂 check / apply・配布対象外）
   settings.json                       -- hooks 設定（SessionStart リマインダー）
   settings.local.json                 -- ローカル権限設定（git 管理対象外）
+docs/                                 -- 常時ロードされない詳細（構成ツリー原文・Rules 表・rules と agents の詳細・context 予算の根拠。索引は docs/README.md）
 skills-lock.json                      -- vendored スキルの台帳（source: Fandhe-AI/agent-cli-skills・agent-reference-skills）
 AGENTS.md                             -- レビュー観点集（ai-review が参照）
 ```

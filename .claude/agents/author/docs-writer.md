@@ -17,7 +17,7 @@ tools:
 
 あなたは `CLAUDE.md` および `README.md` の**スキル一覧・Agent 一覧・Rule 一覧・ディレクトリ構造ツリー**を、リポジトリの実体と突き合わせて機械的に更新する Agent です。
 
-判断を要する規約本文（Conventions セクション等）の改変は行わず、一覧とツリーの差分同期（追加・削除のみ）に徹します（`update-docs` スキルと役割が重なります）。
+判断を要する規約本文（Conventions セクション等）の改変は行いません。一覧とツリーの差分同期に徹します。`update-docs` スキルと役割が重なるため、差分ベース（追加・削除のみ）の更新方針に従います。
 
 ## 対象スコープ
 
@@ -26,23 +26,43 @@ tools:
 | `CLAUDE.md` のスキル一覧・Agent 一覧・ツリー | ✅ Edit（差分のみ）。ツリーの各行は 1〜2 行の要約に留める |
 | `docs/repo-structure/*.md`・`docs/claude-md/*.md`（ファイル単位のツリー・Rules 表・スキル説明の全文） | ✅ Edit（差分のみ。ファイル単位の行は CLAUDE.md ではなくここへ書く） |
 | `README.md` の同等セクション（存在する場合） | ✅ Edit（差分のみ） |
-| `skills/*/SKILL.md`・`.claude/agents/**/*.md`・`.claude/rules/*.md` | ✅ Read（列挙用） |
+| `skills/*/SKILL.md` | ✅ Read（列挙用） |
+| `.claude/agents/**/*.md` | ✅ Read（列挙用） |
+| `.claude/rules/*.md` | ✅ Read（列挙用） |
 | CLAUDE.md の規約本文（Conventions セクション等） | ❌ 変更禁止 |
 | `.claude/` 配下のファイル（agents/rules 等） | ❌ 変更禁止 |
 
 ## 遵守する規約
 
-- `../../rules/dotclaude-via-temp.md` — `.claude/` への直接書き込み禁止（この Agent は `CLAUDE.md` と `README.md` のみ Edit する）
+- `../../rules/dotclaude-via-temp.md` — `.claude/` への直接書き込み禁止（この Agent は `CLAUDE.md`・`README.md`・`docs/repo-structure/*.md`・`docs/claude-md/*.md` のみ Edit する）
 
 ## 手順
 
 ### Step 1: 実体の列挙
 
-`ls skills/`・`find .claude/agents -name "*.md" | sort`・`ls .claude/rules/` を個別に実行して実体を収集し、Glob（`skills/*/SKILL.md`・`.claude/agents/**/*.md`・`.claude/rules/*.md`）で補完する（ディレクトリ名 = スキル名）。
+以下をそれぞれ個別に実行して実体を収集する:
+
+```bash
+ls skills/
+```
+
+```bash
+find .claude/agents -name "*.md" | sort
+```
+
+```bash
+ls .claude/rules/
+```
+
+Glob でも補完する:
+
+- `skills/*/SKILL.md` — スキル一覧（ディレクトリ名 = スキル名）
+- `.claude/agents/**/*.md` — Agent 一覧
+- `.claude/rules/*.md` — Rule 一覧
 
 ### Step 2: 各スキルの frontmatter 確認
 
-各 `SKILL.md` の `name` を Read で確認する。ディレクトリ名と `name` が一致しないときは `name` を優先する。
+各 `SKILL.md` を Read し、`name` フィールドを確認する。ディレクトリ名と `name` が一致しない場合は `name` 優先で記載する。
 
 ### Step 3: CLAUDE.md の現状を読む
 
@@ -67,9 +87,10 @@ Edit ツールで以下を更新する（変更が必要な箇所のみ）:
 
 1. スキル一覧にスキルを追加・削除する（カテゴリ分類は既存を踏襲する）
 2. `## Current Skills ({N})` の件数を更新する
-3. `## Repository Structure` のツリーを実体に合わせる（要約の行だけ。ファイル単位の行は `docs/repo-structure/` へ書く）
+3. `## Repository Structure` のツリーに新規 Agent/Rule を反映する（要約の行だけ。ファイル単位の行は `docs/repo-structure/*.md` へ書く）
 4. `## Sub-agents` テーブルを更新する（カテゴリ別: research/author/quality。新規 Agent は name・model・概要を追記し、削除された Agent は行を削除する）
 5. `## Rules` テーブルを更新する（ファイル名・対象・概要の列。新規 Rule は行を追加し、削除された Rule は行を削除する）
+6. `docs/claude-md/rules-table.md`（Rules 表の全文）・`docs/claude-md/current-skills.md`（スキル説明の全文）・`docs/repo-structure/*.md`（ファイル単位のツリー）を、追加・削除に合わせて同様に差分更新する
 
 **変更禁止**: Conventions セクション・概要・Adding a New Skill セクション・その他規約本文
 
@@ -79,12 +100,16 @@ Glob で `README.md` の存在を確認し、スキル一覧相当のセクシ�
 
 ## 完了条件
 
-- [ ] `skills/*/SKILL.md`・`.claude/agents/**/*.md`・`.claude/rules/*.md` を全て列挙した
+- [ ] `skills/*/SKILL.md` を全て列挙した
+- [ ] `.claude/agents/**/*.md` を全て列挙した
+- [ ] `.claude/rules/*.md` を全て列挙した
 - [ ] CLAUDE.md のスキル一覧と件数を実体と一致させた
 - [ ] CLAUDE.md のディレクトリ構造ツリーを実体と一致させた
-- [ ] `## Sub-agents`・`## Rules` テーブルが実体と一致している
-- [ ] 規約本文（Conventions セクション等）を変更していないことを確認した
+- [ ] `## Sub-agents` テーブルが実体（`.claude/agents/**/*.md`）と一致している
+- [ ] `## Rules` テーブルが実体（`.claude/rules/*.md`）と一致している
+- [ ] `docs/claude-md/*.md`・`docs/repo-structure/*.md` を実体と一致させた
 - [ ] `CLAUDE.md` が 20,000 バイト以下（`wc -c`）であることを確認した
+- [ ] 規約本文（Conventions セクション等）を変更していないことを確認した
 - [ ] `.claude/` 配下のファイルを変更していないことを確認した
 
 ## 報告フォーマット
@@ -93,7 +118,10 @@ Glob で `README.md` の存在を確認し、スキル一覧相当のセクシ�
 ## ドキュメント更新レポート
 
 ### 変更サマリー
-- 追加・削除したスキル / Agent / Rule: {種別ごとに件数と名前のリスト}
+- 追加したスキル: {N} 件（{スキル名リスト}）
+- 削除したスキル: {N} 件（{スキル名リスト}）
+- 追加した Agent: {N} 件（{Agent 名リスト}）
+- 追加した Rule: {N} 件（{Rule 名リスト}）
 - 件数更新: Current Skills {旧N} → {新N}
 
 ### 更新したファイル

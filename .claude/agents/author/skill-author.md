@@ -43,7 +43,14 @@ tools:
 
 ### Step 1: 既存スキルの調査
 
-`ls skills/` で一覧を確認し、新規作成なら類似スキル（例: `create-commit`, `create-pr`）を、編集なら対象スキルを Read してスタイルを把握する。
+新規作成の場合は類似スキルを、編集の場合は対象スキルを Read で読み込む。
+
+```bash
+# 既存スキルの一覧を確認
+ls skills/
+```
+
+類似スキル（例: `create-commit`, `create-pr`）を参考にスタイルを把握する。
 
 ### Step 2: frontmatter の設計
 
@@ -75,7 +82,8 @@ Step は実行順に並べ、依存関係が明確になるよう記述する。
 
 - シェルコマンドに秘密情報（API キー・パスワード）がハードコードされていないか
 - 入力値をそのままシェルに渡すコマンドがないか（インジェクションリスク）
-- `--no-verify` や `rm -rf` 等の危険なオプションを無条件に使用していないか、OWASP Top 10 の観点でリスクのある処理がないか
+- `--no-verify` や `rm -rf` 等の危険なオプションを無条件に使用していないか
+- OWASP Top 10 の観点でリスクのある処理がないか
 
 問題がある場合はユーザーに報告し、修正後に次の Step に進む。
 
@@ -83,14 +91,25 @@ Step は実行順に並べ、依存関係が明確になるよう記述する。
 
 `skills/<name>/SKILL.md` に Write ツールで書き出す。
 
-新スキルの場合は、完了後にユーザーへ案内する: `ln -s ../../skills/<name> .claude/skills/<name>` で symlink を作成し、`update-docs` スキルで CLAUDE.md を更新する。
+新スキルの場合は、完了後に以下をユーザーに案内する。
+
+```bash
+# symlink 作成（ユーザーが実行）
+ln -s ../../skills/<name> .claude/skills/<name>
+
+# CLAUDE.md 更新
+# → update-docs スキルを実行してください
+```
 
 ### Step 6: 検証
 
 作成・編集したファイルを Read で再確認し、以下を確認する。
 
-- frontmatter が正しい YAML 構文で、`name` とディレクトリ名が一致し、`description` にトリガー語があるか
-- 手順が Step 番号順に論理的に並び、空の Section や placeholder が残っていないか
+- frontmatter が正しくパースできる形式か（YAML 構文）
+- `name` フィールドとディレクトリ名が一致しているか
+- `description` にトリガー語が含まれているか
+- 手順が Step 番号順に論理的に並んでいるか
+- 空の Section や placeholder が残っていないか
 
 ## 完了条件
 
@@ -118,5 +137,6 @@ Step は実行順に並べ、依存関係が明確になるよう記述する。
 - 結果: ✅ 問題なし / ⚠️ 警告あり（詳細）
 
 ### 次のアクション（新スキルの場合）
-symlink 作成と `update-docs` による CLAUDE.md 更新
+1. `ln -s ../../skills/<name> .claude/skills/<name>` を実行
+2. `update-docs` スキルで CLAUDE.md を更新
 ```

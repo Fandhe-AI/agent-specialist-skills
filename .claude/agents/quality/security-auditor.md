@@ -36,7 +36,7 @@ tools:
 
 ## 監査観点
 
-Step 3 の前に `docs/agents/security-auditor/audit-checklist.md` を Read する。観点は 1 OWASP Top 10／2 ハードコードされた秘密情報／3 フック回避（Critical）／4 コマンドインジェクション／5 SSRF／6 入力バリデーション／7 認証・認可。検出パターンと判定の詳細はそのファイルに従う。
+Step 3 の前に `docs/agents/security-auditor/audit-checklist.md` を **必ず Read** する。観点 1〜7（OWASP Top 10／ハードコードされた秘密情報／フック回避〔Critical〕／コマンドインジェクション／SSRF／入力バリデーション／認証・認可）の検出パターンと判定はそのファイルが正本で、Step 3・4 ではそれに従う。
 
 ## 手順
 
@@ -70,7 +70,7 @@ Grep: pattern="WebFetch.*\$\{|fetch.*\$\{"
 ### Step 4: 個別ファイルの詳細監査
 
 Step 3 でヒットしたファイル、または変更差分のファイルを Read で読み込み、
-監査観点 1〜7 に従い詳細に検証する。
+監査観点 1〜7（`docs/agents/security-auditor/audit-checklist.md`）に従い詳細に検証する。
 
 ### Step 5: 外部参照の確認（WebFetch）
 
@@ -85,7 +85,11 @@ WebFetch でその URL の内容を確認し安全性を評価する。
 
 ### Step 6: レポート生成
 
-`docs/agents/security-auditor/report-format.md` を Read し、その書式（総合判定 → Critical / High / Medium / Low の表 → 問題なし → スコープ外）で出力する。
+以下フォーマットで出力する。
+
+## レポートフォーマット
+
+Step 6 でこの節を実行する際は、先に `docs/agents/security-auditor/report-format.md` を **必ず Read** し、その書式（総合判定 → Critical / High / Medium / Low の表 → 問題なし → スコープ外。各重度の対応期限もそのファイルに従う）で出力する。
 
 ## 判定基準
 
