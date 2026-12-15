@@ -54,6 +54,10 @@ skills/                               -- スキル本体（各ディレクトリ
     references/
       sources.md                      -- 出典台帳（引用原文・発言者・媒体・日付・URL・検証区分）
       design-history.md               -- デザイン史の要点（見取り図・繰り返すパターン・媒体別の使い方）
+      logo-identity-guidelines.md     -- ロゴ・CI の進め方・評価軸・固定と可変・ガイドライン・刷新・小サイズ・制作時の指針
+      responses-lenses-pitfalls.md    -- 回答例・反応パターン・人物別の視点（レンズ）・ブランドの失敗パターン・「〜っぽく」の翻訳
+      review-routing-history.md       -- デザイン史の使い方・他の skill との分担・レビュー観点チェックリスト
+      unverified-claims.md            -- よく引用されるが出典を確認できていないもの
     examples/                         -- 制作例（ガイドライン小冊子・イベントの視覚識別・小店の刷新・小サイズと単色・スタートアップのロゴ・ロゴのダークモード。6 件）
   designer-ux-research/               -- UX リサーチャー（ユーザビリティ検証・情報設計。スペシャリスト skill）
     SKILL.md
@@ -71,6 +75,10 @@ skills/                               -- スキル本体（各ディレクトリ
     references/
       sources.md                      -- 出典台帳（引用原文・発言者・媒体・日付・URL・検証区分）
       design-history.md               -- デザイン史の要点（見取り図・繰り返すパターン・媒体別の使い方）
+      form-from-constraints-numbers.md -- 「制約から形へ」の手法・数値基準・EU の修理・循環規制・制作時の指針
+      responses-lenses-pitfalls.md    -- 回答例・反応パターン・人物別の視点（レンズ）・失敗パターン・「〜っぽく」の翻訳
+      review-routing-history.md       -- 他の skill との分担・デザイン史の使い方・レビュー観点チェックリスト
+      unverified-claims.md            -- よく引用されるが出典を確認できていないもの
     examples/                         -- 制作例（電気ケトル・介護用検温器・オフィスチェア・携帯スピーカー・コードレス掃除機。指定書・検討書・設計メモ。5 件）
   designer-material/                  -- デザインシステム設計者（Material Design・トークン・コンポーネント仕様・ガバナンス。スペシャリスト skill）
     SKILL.md
@@ -226,6 +234,13 @@ skills/                               -- スキル本体（各ディレクトリ
       history.md                      -- 分野の歴史の要点（見取り図・繰り返すパターン・相談の種類別の使い方）
       review-checklist.md             -- 推敲の観点（原稿だけで判断できる項目と読者に確かめる項目）
       document-types.md               -- 文書の種類の使い分け（解説・手順・参照・提案・報告）
+      response-patterns.md            -- 回答例・反応パターン（ありがちな依頼に返す問い）
+      reader-structure-sentences.md   -- 読者と目的・構成・段落と文・文書の種類（Diátaxis）
+      revision-notation-facts-reports.md -- 推敲の問い・基本の表記・事実と出典と引用・外向けの報告文
+      disputes-versions.md            -- 出典どうしで食い違う論点・各出典の版と時点・数値の扱い
+      lenses-failure-patterns.md      -- 人物・組織別の視点（レンズ）・失敗パターン
+      skill-handoffs.md               -- 他のスペシャリスト skill との分担
+      unverified-claims.md            -- よく引用されるが出典を確認できていないもの
     examples/                         -- 制作例（技術ブログの記事の推敲・社内の解説文書の書き直し・README を分けるかの判断の記録。3 件）
   editorial-editor/                   -- 編集者（他人の原稿・連載・媒体の側で、指摘と提案を整える。スペシャリスト skill）
     SKILL.md
