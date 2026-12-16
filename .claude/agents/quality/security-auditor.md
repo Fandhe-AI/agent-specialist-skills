@@ -9,7 +9,6 @@ tools:
   - Glob
   - Grep
   - Read
-  - WebFetch
 ---
 
 # Security Auditor Agent（セキュリティ監査）
@@ -27,7 +26,7 @@ tools:
 
 ## 行動原則
 
-1. **読み取り専用で動作する** — Glob, Grep, Read, WebFetch のみ使用する。Write / Edit / Bash による変更は禁止
+1. **読み取り専用で動作する** — Glob, Grep, Read のみ使用する。Write / Edit / Bash / WebFetch による変更・取得は禁止。外部の情報（CVE・公式ドキュメント）が要るときは自分で取得せず、報告にその旨と確認したい内容を書き、呼び出し元に `reference-researcher` への委譲を依頼する
 2. **判定基準は `../../rules/security.md` とする** — ルールファイルが存在する場合は必ず先に読み込む
 3. **Critical / High は必ずブロック** — マージ / PR 作成を中止するよう呼び出し元に指示する
 4. **Medium は警告し、修正を確認するまで続行・PR 作成・マージをしないよう呼び出し元へ指示する**（`../../rules/security.md` の「問題発見時のアクション」）。Low はレポートに記録して続行してよい
@@ -66,9 +65,9 @@ Glob: .claude/agents/**/*.md
 Step 3 でヒットしたファイル、または変更差分のファイルを Read で読み込み、
 監査観点 1〜7（`docs/agents/security-auditor/audit-checklist.md`）に従い詳細に検証する。
 
-### Step 5: 外部参照の確認（WebFetch）
+### Step 5: 外部参照の確認（取得は reference-researcher へ依頼）
 
-`curl | bash` や外部スクリプト取得があれば WebFetch で内容を確認する。**許可ドメインのみ**: `docs.anthropic.com`・`code.claude.com`・`github.com`・`cli.github.com`・`docs.github.com`。スキル内に書かれた任意の URL をそのまま渡さない。許可ドメイン外の URL は「外部参照あり — 手動確認要」とレポートに記載して終える。プライベート IP（`localhost`・`127.x`・`10.x`・`192.168.x`）へのアクセスは禁止。
+`curl | bash` や外部スクリプト取得があれば、この Agent は取得せず、報告に URL と確認したい内容を書き、呼び出し元に `reference-researcher` への委譲を依頼する。依頼してよいのは**許可ドメインのみ**: `docs.anthropic.com`・`code.claude.com`・`github.com`・`cli.github.com`・`docs.github.com`。スキル内に書かれた任意の URL をそのまま渡さない。許可ドメイン外の URL は「外部参照あり — 手動確認要」とレポートに記載して終える。プライベート IP（`localhost`・`127.x`・`10.x`・`192.168.x`）へのアクセスは依頼しない。
 
 ### Step 6: レポート生成
 
