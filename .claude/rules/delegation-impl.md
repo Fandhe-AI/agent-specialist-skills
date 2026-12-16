@@ -50,7 +50,7 @@ prompt: |
 
 ## .claude/ 配下の編集について
 
-`.claude/agents/`・`.claude/rules/` を編集する Agent は `./dotclaude-via-temp.md` に従い、**直接書き込まず `_/dotclaude/` を経由**して最終配置する。
+`.claude/agents/`・`.claude/rules/` を編集する Agent は `./dotclaude-via-temp.md` に従い、**直接書き込まず `_/dotclaude/` で作成**する。配置の `mv` は呼び出し元（main やスキル本体）が内容を確かめてから行う。
 
 - `.claude/skills/<管理スキル>/` も `_/dotclaude/skills/<name>/` で編集する。既存ディレクトリへはディレクトリ単位で `mv` せず、**ファイル単位で `mv`** する（ディレクトリ単位の `mv` は既存ディレクトリ内に入れ子になる）
 - `.claude/skills/` 配下の vendored スキル（`.agents/skills/` への symlink）は上流管理のため直接編集しない。修正が必要な場合は `contribute-skill` で上流へ返す
