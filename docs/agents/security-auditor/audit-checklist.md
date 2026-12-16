@@ -58,3 +58,15 @@ ghs_[A-Za-z0-9]{36}
 
 - `gh` CLI が使用するトークンのスコープが最小権限になっているか（スキルの説明として適切か）
 - 権限チェックなしで破壊的操作（`gh repo delete`, `git push --force` 等）を実行していないか
+
+## 高リスクパターンの Grep
+
+Step 3 で対象ファイルに対して実行する。
+
+```
+Grep: pattern="--no-verify|--no-gpg-sign|GIT_SKIP_HOOKS"
+Grep: pattern="ghp_[A-Za-z0-9]{36}|ghs_[A-Za-z0-9]{36}|GITHUB_TOKEN\s*="
+Grep: pattern="BEGIN (RSA|EC|OPENSSH) PRIVATE KEY"
+Grep: pattern="eval\s|exec\s"
+Grep: pattern="WebFetch.*\$\{|fetch.*\$\{"
+```

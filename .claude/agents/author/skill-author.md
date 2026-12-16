@@ -62,7 +62,7 @@ ls skills/
 | `description` | トリガー語（「〜して」「〜スキル」等）を含め 1〜3 文で記述 |
 | `model` | 判定・生成 → `sonnet`、機械的・集計 → `haiku`、複雑な計画 → `opus` |
 | `tools` | 必要最小限のみ列挙 |
-| `user-invocable` | ユーザーが直接呼ぶスキルのみ `true` |
+| `user-invocable` | 必須（CI が検査）。`true` / `false` のみ・重複不可。ユーザーが直接呼ぶスキルは `true`、内部専用は `false` |
 | `argument-hint` | 引数を受け取る場合のみ記載 |
 
 ### Step 3: 本文の作成
@@ -114,9 +114,9 @@ ln -s ../../skills/<name> .claude/skills/<name>
 ## 完了条件
 
 - `skills/<name>/SKILL.md` が存在し内容が空でない
-- frontmatter に `name` / `description` / `model` が含まれる
+- frontmatter に `name` / `description` / `model` / `user-invocable` が含まれる
 - 本文に少なくとも1つの Step が存在する
-- セキュリティ自己チェックを実施し問題がない（または報告済み）
+- セキュリティ自己チェックを実施し、問題が解消している（未解決が残るときは完了とせず、停止して要対応として報告する）
 - 新スキルの場合: symlink 作成と `update-docs` 実行をユーザーに案内済み
 
 ## 報告フォーマット
@@ -134,7 +134,7 @@ ln -s ../../skills/<name> .claude/skills/<name>
 - tools: <ツール一覧>
 
 ### セキュリティチェック
-- 結果: ✅ 問題なし / ⚠️ 警告あり（詳細）
+- 結果: ✅ 問題なし / ⚠️ 未解決あり（停止・要対応。完了とはしない。詳細）
 
 ### 次のアクション（新スキルの場合）
 1. `ln -s ../../skills/<name> .claude/skills/<name>` を実行

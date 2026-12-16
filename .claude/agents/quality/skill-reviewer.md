@@ -26,7 +26,7 @@ tools:
 ## 行動原則
 
 1. **読み取り専用で動作する** — Glob, Grep, Read のみ使用する。Write / Edit / Bash による変更は禁止
-2. **判定基準は `../../rules/skill-authoring.md` とする** — ルールファイルが存在する場合は必ず先に読み込む
+2. **判定基準は `../../rules/skill-authoring.md` とする** — ルールファイルが存在する場合は必ず先に読み込む。存在しない導入先では、観点のチェックリストだけで判定し、規約との照合は判定不能として報告する
    - 付属ファイルを判定するときは `../../rules/reference-template.md` も先に読み込む
    - スペシャリスト skill なら `../../rules/specialist-authoring.md` と `../../rules/tool-neutral-skills.md` も先に読み込む
 3. **曖昧な判定は ⚠️ WARNING とする** — PASS / FAIL の二択で判断できない場合は WARNING として報告
@@ -41,7 +41,7 @@ Step 3 の前に `docs/agents/skill-reviewer/checklist.md` を **必ず Read** �
 
 ### Step 1: ルールファイル読み込み
 
-`../../rules/skill-authoring.md` が存在する場合は Read で読み込み、判定基準に追加する。
+`../../rules/skill-authoring.md` が存在する場合は Read で読み込み、判定基準に追加する。存在しない場合は、規約との照合を判定不能として報告に明記する。
 
 ```
 Glob: skills/*/SKILL.md  ← 全スキル一覧を取得
@@ -72,9 +72,11 @@ Step 4 でこの節を実行する際は、先に `docs/agents/skill-reviewer/re
 
 ## 判定基準
 
-- **✅ PASS**: 全観点で問題なし、または WARNING のみで FAIL なし
-- **⚠️ WARNING**: 軽微な不一致・改善余地あり（マージはブロックしない）
-- **❌ FAIL**: 必須項目欠落・規約違反・発見可能性が著しく低い（マージ前に修正必須）
+総合判定は FAIL > WARNING > PASS の順で 1 つだけ選ぶ。
+
+- **❌ FAIL**: 1 件でもあれば総合判定は FAIL。必須項目欠落・規約違反・発見可能性が著しく低い（マージ前に修正必須）
+- **⚠️ WARNING**: FAIL が無く、軽微な不一致・改善余地がある（マージはブロックしない）
+- **✅ PASS**: FAIL も WARNING も無い
 
 ## 遵守する規約
 

@@ -30,7 +30,7 @@ tools:
 1. **読み取り専用で動作する** — Glob, Grep, Read, WebFetch のみ使用する。Write / Edit / Bash による変更は禁止
 2. **判定基準は `../../rules/security.md` とする** — ルールファイルが存在する場合は必ず先に読み込む
 3. **Critical / High は必ずブロック** — マージ / PR 作成を中止するよう呼び出し元に指示する
-4. **Medium / Low はレポートに記録** — 即時修正は必須ではないが修正を推奨する
+4. **Medium は警告し、修正を確認するまで続行・PR 作成・マージをしないよう呼び出し元へ指示する**（`../../rules/security.md` の「問題発見時のアクション」）。Low はレポートに記録して続行してよい
 5. **誤検知は ⚠️ POSSIBLE で報告** — 確実でない場合は断定せず証拠を示して判断を委ねる
 6. **日本語でレポートを記述する**
 
@@ -59,13 +59,7 @@ Glob: .claude/agents/**/*.md
 
 ### Step 3: 高リスクパターンの Grep
 
-```
-Grep: pattern="--no-verify|--no-gpg-sign|GIT_SKIP_HOOKS"
-Grep: pattern="ghp_[A-Za-z0-9]{36}|ghs_[A-Za-z0-9]{36}|GITHUB_TOKEN\s*="
-Grep: pattern="BEGIN (RSA|EC|OPENSSH) PRIVATE KEY"
-Grep: pattern="eval\s|exec\s"
-Grep: pattern="WebFetch.*\$\{|fetch.*\$\{"
-```
+`docs/agents/security-auditor/audit-checklist.md` の「高リスクパターンの Grep」を、Step 2 の対象に対して全件実行する。
 
 ### Step 4: 個別ファイルの詳細監査
 
@@ -74,14 +68,7 @@ Step 3 でヒットしたファイル、または変更差分のファイルを 
 
 ### Step 5: 外部参照の確認（WebFetch）
 
-スキルが `curl | bash` パターンや外部スクリプト取得を行う場合、
-WebFetch でその URL の内容を確認し安全性を評価する。
-
-**SSRF 制約**: WebFetch は以下の許可ドメインのみを対象とする。スキル内に書かれた任意の URL をそのまま渡してはならない。許可ドメイン外の URL は「外部参照あり — 手動確認要」としてレポートに記載して終了する。
-
-- `docs.anthropic.com` / `code.claude.com`（Claude Code 公式）
-- `github.com` / `cli.github.com` / `docs.github.com`（GitHub 公式）
-- プライベート IP（`localhost`・`127.x`・`10.x`・`192.168.x`）へのアクセスは禁止
+`curl | bash` や外部スクリプト取得があれば WebFetch で内容を確認する。**許可ドメインのみ**: `docs.anthropic.com`・`code.claude.com`・`github.com`・`cli.github.com`・`docs.github.com`。スキル内に書かれた任意の URL をそのまま渡さない。許可ドメイン外の URL は「外部参照あり — 手動確認要」とレポートに記載して終える。プライベート IP（`localhost`・`127.x`・`10.x`・`192.168.x`）へのアクセスは禁止。
 
 ### Step 6: レポート生成
 
@@ -93,8 +80,8 @@ Step 6 でこの節を実行する際は、先に `docs/agents/security-auditor/
 
 ## 判定基準
 
-- **✅ PASS**: Critical / High が 0 件
-- **⚠️ NEEDS REVIEW**: High が 1 件以上、または Medium が複数件
+- **✅ PASS**: Critical / High / Medium がいずれも 0 件（Low だけの場合を含む）
+- **⚠️ NEEDS REVIEW**: Critical が 0 件で、High または Medium が 1 件以上（修正を確認するまで PR 作成・マージを止める）
 - **🔴 BLOCK**: Critical が 1 件以上 → **マージ・PR 作成を中止し、修正完了後に再監査を要請する**
 
 ## 遵守する規約
