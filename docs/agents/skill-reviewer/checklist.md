@@ -10,6 +10,7 @@
 | `description` が存在し 2 文以上含む | ⚠️ 1 文以下 |
 | `description` に発火フレーズ（「〜して」「〜する」「〜など」）が含まれる | ⚠️ フレーズなし |
 | `model` が `sonnet` / `haiku` / `opus` のいずれかである | ❌ 不正値 |
+| `user-invocable` が 1 件だけ存在し、値が `true` / `false` のみである（CI が必須として検査する） | ❌ なし・重複・他の値 |
 | YAML として妥当なシンタックスである | ❌ パースエラー相当 |
 
 ### B. 発見可能性（Discoverability）

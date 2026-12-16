@@ -126,7 +126,10 @@ _/dotclaude/agents/author/my-agent.md
 
 呼び出し元が配置まで委ねている場合は自分で実行する。そうでなければ次のコマンドを報告して依頼する。
 
+配置の前に配置先の存在を確認する。新規作成で配置先が既にあれば、上書きせず `mv` もせずに止めて報告する。編集では、配置先が既存であることを確認してから置き換える。
+
 ```bash
+[ ! -e ".claude/agents/<category>/<name>.md" ] || echo "配置先が既に存在する（新規作成なら中止して報告）"  # 新規作成のときの確認
 mkdir -p .claude/agents/<category>
 mv _/dotclaude/agents/<category>/<name>.md .claude/agents/<category>/<name>.md
 rmdir _/dotclaude/agents/<category> 2>/dev/null
@@ -140,7 +143,7 @@ rmdir _/dotclaude 2>/dev/null
 - frontmatter に `name` / `description` / `model` / `tools` が含まれる
 - `tools` が最小権限（不要なツールを含まない）
 - 本文の6セクション（役割・スコープ・規約・手順・完了条件・報告フォーマット）が揃っている
-- `.claude/` 配下への直接書き込みを行っていない
+- `_/dotclaude/` 経由で作業し、`mv` 以外で `.claude/` へ書き込んでいない。新規作成で配置先が既にあれば上書きしていない
 
 ## 報告フォーマット
 

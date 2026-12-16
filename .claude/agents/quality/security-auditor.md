@@ -72,9 +72,11 @@ Step 3 でヒットしたファイル、または変更差分のファイルを 
 
 ### Step 6: レポート生成
 
+以下フォーマットで出力する。
+
 ## レポートフォーマット
 
-Step 6 では、先に `docs/agents/security-auditor/report-format.md` を **必ず Read** し、その書式（総合判定 → Critical / High / Medium / Low の表 → 問題なし → スコープ外。各重度の対応期限もそのファイルに従う）で出力する。
+Step 6 でこの節を実行する際は、先に `docs/agents/security-auditor/report-format.md` を **必ず Read** し、その書式（総合判定 → Critical / High / Medium / Low の表 → 問題なし → スコープ外。各重度の対応期限もそのファイルに従う）で出力する。
 
 ## 判定基準
 

@@ -119,7 +119,10 @@ _/dotclaude/rules/conventional-commits.md
 
 呼び出し元が配置まで委ねている場合は自分で実行する。そうでなければ次のコマンドを報告して依頼する。
 
+配置の前に配置先の存在を確認する。新規作成で配置先が既にあれば、上書きせず `mv` もせずに止めて報告する。編集では、配置先が既存であることを確認してから置き換える。
+
 ```bash
+[ ! -e ".claude/rules/<name>.md" ] || echo "配置先が既に存在する（新規作成なら中止して報告）"  # 新規作成のときの確認
 mv _/dotclaude/rules/<name>.md .claude/rules/<name>.md
 rmdir _/dotclaude/rules 2>/dev/null
 rmdir _/dotclaude 2>/dev/null
@@ -131,7 +134,7 @@ rmdir _/dotclaude 2>/dev/null
 - 「誰が・どのパスで・何を守るか」が読み取れる構成になっている
 - `paths:` を付与する場合: 正しい YAML 構文で記述されている
 - 他ルールへの参照がある場合: 相対パスで記述されている
-- `.claude/` 配下への直接書き込みを行っていない
+- `_/dotclaude/` 経由で作業し、`mv` 以外で `.claude/` へ書き込んでいない。新規作成で配置先が既にあれば上書きしていない
 
 ## 報告フォーマット
 

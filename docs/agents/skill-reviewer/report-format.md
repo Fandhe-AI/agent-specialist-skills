@@ -16,6 +16,7 @@
 | name（kebab-case） | ✅ / ❌ | {引用または問題} |
 | description（発火フレーズ含む） | ✅ / ⚠️ | {該当フレーズ or 不足の説明} |
 | model（妥当性） | ✅ / ⚠️ / ❌ | {理由} |
+| user-invocable（必須・true / false のみ・重複不可） | ✅ / ❌ | {引用または問題} |
 | YAML 構文 | ✅ / ❌ | |
 
 ### B. 発見可能性
