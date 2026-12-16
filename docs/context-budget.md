@@ -42,9 +42,7 @@ references の分割 PR（#489〜#492）のマージ後の値。30 KB 超の ref
 規範は `.claude/rules/context-budget.md` の「作業習慣」に書いてある。ここは補足だけを置く。
 
 - 必要な箇所は 1 回で読み切り、要点を計画に写す。
-- 大きい出力（`gh`・`git log`・テストログなど）は一時ファイルに受けて読む。完了ゲートは `.claude/rules/verification.md` に従う。
-- 移設先を作るときは主題ごとにファイルを分ける（巨大な移設先は元と同じ問題を再生産する）。SKILL.md は索引（目的・探索手順・タスク→参照の表・使い分け）に徹し、詳細は `references/` に置く。出典台帳の形は `.claude/rules/reference-template.md`。
-- `applies_to:` は読み込みを絞らない。効くのは `paths:` だけ。
+- 大きい出力の検証は完了ゲート（`.claude/rules/verification.md`）に従う。
 
 ## 測り方
 
