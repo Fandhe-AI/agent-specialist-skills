@@ -23,7 +23,7 @@ tools: [Bash, Read, Write]     # 使用するツールを明示する場合（�
 
 ### user-invocable（必須）
 
-`user-invocable` は必須キーで、値は `true` / `false` のみ。`.github/scripts/check-skill-structure.sh` が `skills/*/SKILL.md` で検査し、キーが無い・重複している・他の値のときは CI が失敗する（省略して既定値に任せることはできない）。ユーザーが直接呼び出すスキルは `true`、他スキルから内部的に参照されるだけの内部専用スキルは `false` を書く。
+`user-invocable` は必須キーで、値は `true` / `false` のみ。`.github/scripts/check-skill-structure.sh` が `skills/*/SKILL.md` で検査し、キーが無い・重複している・他の値のときは CI が失敗する（省略して既定値に任せることはできない）。この検査は既存で、`check-skill-structure.sh` の 56〜60 行目（存在）と 70〜88 行目（値・重複）にある。本 PR は検査を変えていない。`skills/*/SKILL.md` は 21 本すべてに付いている。ユーザーが直接呼び出すスキルは `true`、他スキルから内部的に参照されるだけの内部専用スキルは `false` を書く。
 
 ### tools フィールドの扱い
 

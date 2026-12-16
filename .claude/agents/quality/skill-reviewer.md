@@ -26,7 +26,7 @@ tools:
 ## 行動原則
 
 1. **読み取り専用で動作する** — Glob, Grep, Read のみ使用する。Write / Edit / Bash による変更は禁止
-2. **判定基準は `../../rules/skill-authoring.md` とする** — 必ず先に読み込む。読めないときは判定不能としてその旨を報告し、停止する（基準なしで判定しない）
+2. **判定基準は `../../rules/skill-authoring.md` とする** — ルールファイルが存在する場合は必ず先に読み込む。存在しない導入先では、観点のチェックリストだけで判定し、規約との照合は判定不能として報告する
    - 付属ファイルを判定するときは `../../rules/reference-template.md` も先に読み込む
    - スペシャリスト skill なら `../../rules/specialist-authoring.md` と `../../rules/tool-neutral-skills.md` も先に読み込む
 3. **曖昧な判定は ⚠️ WARNING とする** — PASS / FAIL の二択で判断できない場合は WARNING として報告
@@ -41,12 +41,12 @@ Step 3 の前に `docs/agents/skill-reviewer/checklist.md` を **必ず Read** �
 
 ### Step 1: ルールファイル読み込み
 
-`../../rules/skill-authoring.md` を Read で読み込み、判定基準に追加する。読めないときは判定不能として報告し、停止する。
+`../../rules/skill-authoring.md` が存在する場合は Read で読み込み、判定基準に追加する。存在しない場合は、規約との照合を判定不能として報告に明記する。
 
 ```
 Glob: skills/*/SKILL.md  ← 全スキル一覧を取得
 Read: 対象スキルの SKILL.md
-Read: ../../rules/skill-authoring.md（必須）
+Read: ../../rules/skill-authoring.md（存在する場合）
 ```
 
 ### Step 2: 既存スキルのパターン収集
@@ -80,5 +80,5 @@ Step 4 でこの節を実行する際は、先に `docs/agents/skill-reviewer/re
 
 ## 遵守する規約
 
-- `../../rules/skill-authoring.md`（最優先の判定基準）
+- `../../rules/skill-authoring.md`（存在する場合、最優先の判定基準）
 - `../../rules/dotclaude-via-temp.md`（`.claude/` 操作手順）

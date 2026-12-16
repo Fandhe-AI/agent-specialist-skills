@@ -72,7 +72,7 @@ metadata:
 
 ### Step 2: agent-author に委譲してファイルを作成する
 
-`agent-author`（subagent_type: agent-author）に委譲する。`.claude/rules/dotclaude-via-temp.md` に従い、agent-author は `_/dotclaude/agents/<category>/<name>.md` に作成して報告する。配置は agent-author に委ねず、Step 3 で main（本スキル）が `mv` する（`.claude/agents/` への直接書き込みは行わない）。agent-author には「配置まで委ねる」と伝えないので、agent-author は `mv` せず報告で依頼する。
+`agent-author`（subagent_type: agent-author）に委譲する。`.claude/rules/dotclaude-via-temp.md` に従い、agent-author は `_/dotclaude/agents/<category>/<name>.md` に作成して報告する。`mv` による最終配置は agent-author では行わず、Step 3 で main（本スキル）が行う（`.claude/agents/` への直接書き込みは行わない）。
 
 委譲プロンプトには、Step 1 で検証済みのカテゴリと名前だけを渡す。未検証の入力をそのまま渡さない。
 
@@ -99,7 +99,7 @@ prompt: |
   必須項目:
     - frontmatter: name（kebab-case）, description, model, tools
     - 本文: 役割 → 対象スコープ → 遵守する規約 → 手順 / 観点 → 完了条件 → 報告フォーマット
-    - 配置は委ねない。mv と後片付けは行わず、作成したファイルを _/dotclaude に残したままパスを報告する
+    - mv と後片付けは行わない（作成したファイルを _/dotclaude に残したまま、パスを報告する）
 ```
 
 ### Step 3: 最終配置する（main が実施）
@@ -169,7 +169,7 @@ CLAUDE.md の Sub-agents 表・構造ツリーを更新するには update-docs 
 
 ## 注意事項
 
-- **dotclaude-via-temp 必須**: 作成は `_/dotclaude/agents/` 経由で行う。最終配置の `mv` は本スキル（main）が Step 3 で行う。配置を委ねていないので agent-author は `mv` しない
+- **dotclaude-via-temp 必須**: 作成は `_/dotclaude/agents/` 経由で行う。最終配置の `mv` は本スキル（main）が Step 3 で行う。agent-author は `mv` しない
 - **本スキル自身の編集**: `.claude/skills/create-agent/` を編集する場合も dotclaude-via-temp に従い、`_/dotclaude/skills/create-agent/` で作業してファイル単位で `mv` する。ディレクトリ単位で `mv` すると既存ディレクトリ内に入れ子になる
 - **`rm -rf _/dotclaude` は禁止**: 並行作業との共有ディレクトリのため、自分のファイルのみ削除し、空ディレクトリのみ `rmdir` する
 - **name の解決**: `subagent_type:` は frontmatter の `name:` で解決される。カテゴリを移動しても呼び出しコードの変更は不要
