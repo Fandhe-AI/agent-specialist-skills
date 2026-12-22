@@ -28,7 +28,7 @@ skills/                               -- 配布するスキル本体（各ディ
                                       -- スペシャリスト skill（一覧は下の Current Skills）。各 SKILL.md は概要と参照索引
     references/                       -- 主題別の参照。sources.md は索引（S 番号の範囲→ファイル）、台帳の本文は sources/<主題>.md。design-history.md は要点で、大きい時代別は design-history-eras.md（さらに大きければ同名ディレクトリ）
     examples/                         -- 制作例。本体は H2 の並びを保ち、大きい例だけコード断片・点検・仕様を同階層の別ファイルへ分ける（書式は .claude/rules/reference-template.md）
-.agents/skills/                       -- vendored した開発用 CLI・参照スキル（27 件。skills-lock.json が台帳）
+.agents/skills/                       -- vendored した開発用 CLI・参照スキル（29 件。skills-lock.json が台帳）
 .claude/
   agents/{research,author,quality}/   -- サブエージェント 11 本（一覧は下の Sub-agents）
   rules/                              -- 規約（一覧は下の Rules）。paths: 無しのものだけが常時ロードされる
@@ -111,6 +111,7 @@ downstream リポジトリの CLAUDE.md に記載される）。
 | `out-of-scope-tracking.md` | implement-issue / implement-issue-tree / implement-review / implement-review-pr / create-pr、実装・修正・レビューを行う全 Agent | 実装対象外の追跡規約（スコープ外事項を Issue で追跡し、現在の PR に混入させない） |
 | `tool-neutral-skills.md` | `skills/` のスペシャリスト skill（`init-claude-specialist` は適用外） | 6 ツール中立の書き方（ツール固有名・置換変数・固有表記を本文に書かない） |
 | `context-budget.md` | 全作業 | context 予算（SKILL.md・references・CLAUDE.md・rules・agents のサイズ上限。根拠は `docs/context-budget.md`） |
+| `worktree.md` | worktree を作成・削除・棚卸しする作業 | worktree を作成・削除・棚卸しする前に必ず読む（`paths:` 付き。置き場は `_/worktrees/`、操作は `manage-worktrees`） |
 
 ## Current Skills (21)
 
@@ -164,6 +165,8 @@ downstream リポジトリの CLAUDE.md に記載される）。
 
 コミット・セキュリティレビュー・日本語出力の規約は `.claude/rules/` の `conventional-commits.md` / `security.md` / `japanese-style.md` を参照（`--no-verify` 禁止）。
 
+- 開発原則: 設計・実装・レビュー・デバッグで判断に迷ったら、`dev-principles` の索引から場面に合う原則を選び、`references/<群>.md` の該当節だけを読む（本書と rules の規約が優先）
+
 ### .claude/ ディレクトリ操作
 
 `.claude/` 配下のファイル作成・編集は `_/dotclaude/` で一時作業し、完了後に `mv` で移動する。`rm -rf _/dotclaude` は禁止（共有ディレクトリのため `rmdir` で空ディレクトリのみ削除）。
@@ -182,14 +185,10 @@ SessionStart のリマインダーは `.claude/settings.json` を参照。
 
 スペシャリスト skill は frontmatter（`name`・`description`）に加え `specialist: true` を必須で持つ（`.claude/rules/specialist-authoring.md` 参照）。
 
-## Adding a New Skill
+## Adding a New Skill / Agent
 
-1. `create-skill` スキルを呼び出す（scaffold・symlink・品質チェックまで自動化し、update-docs を案内）。
-   または手動で行う場合:
-   1. `skills/<name>/SKILL.md` を作成（frontmatter + 手順）
-   2. `.claude/skills/<name>` にシンボリックリンクを作成:
-      `ln -s ../../skills/<name> .claude/skills/<name>`
-   3. `update-docs` スキルで CLAUDE.md のスキル一覧・構成を更新
+手順は `docs/claude-md/adding.md`（スキルは `create-skill`、Agent は `create-agent`）。
+
 
 ## Adding a New Specialist Skill
 
@@ -212,11 +211,3 @@ SessionStart のリマインダーは `.claude/settings.json` を参照。
 1. `/update-skill <name> check` で差分レポートを出す（既定の mode。ファイルは変更しない）
 2. `/update-skill <name> apply` で承認済みの改訂を適用する（改訂内容を続けて渡すこともできる）
 3. downstream への反映: 本文のみの改訂は、downstream で `npx skills add Fandhe-AI/agent-specialist-skills` を再実行すれば反映される。スキルのディレクトリ名（= `name`）・`specialist`・`specialist-model`・`specialist-effort`・`description` を変えた場合は、再導入に加えて `init-claude-specialist` を再実行する（生成済み agent の model・effort・description が古いままになるため）。生成済み agent の frontmatter に `skills` が無い（この変更より前に生成した）場合も `init-claude-specialist` を再実行して agent を再生成する（古い agent には Skill ツールを呼ぶ手順が残っているため）。ディレクトリ名の変更や `specialist: true` の削除では downstream の旧 agent・委譲 rule の行が残るため、手動で削除する
-
-## Adding a New Agent
-
-1. `create-agent` スキルを呼び出す（dotclaude-via-temp 準拠で scaffold）。
-   または手動で行う場合:
-   1. `_/dotclaude/agents/<category>/<name>.md` に frontmatter + 手順を作成
-   2. `mv` で `.claude/agents/<category>/<name>.md` に移動
-   3. `update-docs` スキルで CLAUDE.md の Sub-agents 一覧を更新

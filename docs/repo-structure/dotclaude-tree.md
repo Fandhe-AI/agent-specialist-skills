@@ -4,7 +4,7 @@
 
 ```
 .agents/
-  skills/                             -- npx skills add で vendored した開発用 CLI・参照スキル（27 件。anthropic-claude-code, commitlint, github-docs, … ）
+  skills/                             -- npx skills add で vendored した開発用 CLI・参照スキル（29 件。anthropic-claude-code, commitlint, github-docs, … ）
 .claude/
   agents/
     research/
@@ -40,6 +40,7 @@
     out-of-scope-tracking.md          -- 実装対象外の追跡規約（スコープ外事項を Issue で追跡し、現在の PR に混入させない）
     tool-neutral-skills.md            -- 配布スペシャリスト skill の 6 ツール中立規約（Claude Code / Codex / OpenCode / Hermes Agent / Gemini CLI / Muse Code）
     context-budget.md                 -- context 予算規約（SKILL.md・references・CLAUDE.md・rules・agents のサイズ上限と作業習慣。詳細は docs/context-budget.md）
+    worktree.md                       -- worktree 運用規約。worktree を作成・削除・棚卸しする前に必ず読む（`paths:` 付き。置き場は `_/worktrees/`、操作は `manage-worktrees`）
   skills/
     init-claude-specialist            -- ../../skills/init-claude-specialist への symlink
     designer-apple                    -- ../../skills/designer-apple への symlink（スペシャリスト skill）
@@ -62,7 +63,7 @@
     editorial-editor                  -- ../../skills/editorial-editor への symlink（スペシャリスト skill）
     editorial-proofreader             -- ../../skills/editorial-proofreader への symlink（スペシャリスト skill）
     product-manager                   -- ../../skills/product-manager への symlink（スペシャリスト skill）
-    anthropic-claude-code…            -- ../../.agents/skills/<name> への symlink（vendored スキル 27 件）
+    anthropic-claude-code…            -- ../../.agents/skills/<name> への symlink（vendored スキル 29 件）
     create-agent/                     -- リポジトリ管理スキル（実ディレクトリ、sample/ に Agent 雛形・配布対象外）
     create-skill/                     -- リポジトリ管理スキル（実ディレクトリ、sample/ に SKILL 雛形・配布対象外）
     update-skill/                     -- リポジトリ管理スキル（実ディレクトリ、既存スキルの改訂 check / apply・配布対象外）
