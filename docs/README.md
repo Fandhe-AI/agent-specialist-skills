@@ -7,6 +7,7 @@
 | ファイル | 内容 |
 |---------|------|
 | [repo-structure/design-skills.md](./repo-structure/design-skills.md) | Repository Structure のツリー原文（`skills/` 前半: `init-claude-specialist` と `designer-*`） |
+| [claude-md/adding.md](./claude-md/adding.md) | CLAUDE.md から移したスキル・Agent の追加手順 |
 | [repo-structure/engineer-editorial-pm-skills.md](./repo-structure/engineer-editorial-pm-skills.md) | 同（`skills/` 後半: `engineer-*`・`editorial-*`・`product-manager`） |
 | [repo-structure/dotclaude-tree.md](./repo-structure/dotclaude-tree.md) | 同（`.agents`・`.claude`・ルートのファイル） |
 | [claude-md/rules-table.md](./claude-md/rules-table.md) | Rules 表の原文（対象と概要の全文） |
