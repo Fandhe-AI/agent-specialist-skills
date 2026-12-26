@@ -134,7 +134,7 @@ tools の過剰が疑わしい場合は `security-auditor`（読み取り専用�
 - `name` が kebab-case でファイル名と一致するか
 - `model` が `haiku` / `sonnet` / `opus` のいずれかか
 - `tools` が YAML リスト形式（`- Read` の複数行。`.claude/rules/agent-authoring.md` の frontmatter 例どおり）で記述されているか
-- YAML として妥当か。`#` を含む値がクォートされているか
+- YAML として妥当か。`#` を含む 1 行形式の値がクォートされているか
 - `.claude/agents/<category>/` に正しく配置されているか
 
 判断系の観点は linter に渡さず、main が目視で確認する。
