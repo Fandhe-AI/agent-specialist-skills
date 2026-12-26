@@ -22,6 +22,12 @@
 | [rules/security/command-injection-examples.md](./rules/security/command-injection-examples.md) | コマンドインジェクションの悪い例・良い例 |
 | [rules/security/ssrf-denylist.md](./rules/security/ssrf-denylist.md) | SSRF の禁止アドレス一覧 |
 
+## rules から移したもの（`.claude/rules/verification.md` の詳細）
+
+| ファイル | 内容 |
+|---------|------|
+| [rules/verification/completion-examples.md](./rules/verification/completion-examples.md) | 完了宣言の例と関連ルール |
+
 ## agents から移したもの（各 agent の本文が読む場面を指す）
 
 | ファイル | 内容 |
