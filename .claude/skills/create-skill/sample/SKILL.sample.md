@@ -9,7 +9,7 @@
 name: my-new-skill
 
 # description: 「〜して」「〜作って」等の発火トリガー語を含め、関連スキルへの導線も書く。
-# 重要: 値に # を含む場合は必ずダブルクォートで囲む（YAML コメント扱いを防ぐ）。
+# 重要: 1 行形式の値に # を含む場合は必ずダブルクォートで囲む（YAML コメント扱いを防ぐ。> の中は不要）。
 #   NG 例: description: セットアップ # init-claude-specialist 参照
 #   OK 例: description: "セットアップ。詳細は init-claude-specialist 参照"
 description: "このスキルが何をするかの一文説明。「〜して」「〜作って」「〜確認して」などのトリガー語を含める。"

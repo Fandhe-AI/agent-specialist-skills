@@ -33,7 +33,7 @@ references の分割 PR（#489〜#492）のマージ後の値。30 KB 超の ref
 | 探索手順・タスク→参照の表・使い分け | SKILL.md |
 | 原典・出典から蒸留したページ | `references/<主題>.md`（出典台帳は `sources.md` が索引・`sources/<主題>.md` が本文） |
 | CLAUDE.md の構成ツリー・表の原文 | `docs/repo-structure/`・`docs/claude-md/` |
-| rules の詳細 | `docs/rules/<rule 名>/`（現在は `security/`） |
+| rules の詳細 | `docs/rules/<rule 名>/`（現在は `security/`・`verification/`） |
 | agents の長い書式・観点表 | `docs/agents/<agent 名>/`（`report-format.md`・`checklist.md` など。agent 本文に「いつ読むか」を書く） |
 | 経緯・Issue/PR 番号つきの理由 | コミット・PR 本文 |
 

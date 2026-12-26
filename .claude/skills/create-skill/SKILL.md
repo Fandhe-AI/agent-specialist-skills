@@ -127,7 +127,7 @@ prompt: |
     - frontmatter: name, description, model, user-invocable。`specialist` キーは書かない（手順型が持つと downstream の init-claude-specialist が sub-agent を誤生成する）
     - 本文: 使い方 → フロー（Step N）→ 検証 → 注意事項
   共通:
-    - description に # を含む場合はクォートで囲む
+    - 1 行形式の description に # を含む場合はクォートで囲む（`>` の中は不要）
     - 同梱スクリプトを置く場合はディレクトリ名を scripts/（複数形）とする
 ```
 
@@ -175,7 +175,7 @@ prompt: |
     - スペシャリスト: model は不要。specialist-model（haiku / sonnet / opus）・specialist-effort（.claude/rules/specialist-authoring.md に記載の値）があればその値が有効か
     - スペシャリストの場合 specialist: true が存在するか
     - 手順型の場合 specialist キーが存在しないこと
-    - description 内の # がクォートで囲まれているか
+    - 1 行形式の description 内の # がクォートで囲まれているか（`>` の中は不要）
     - symlink のリンク先が ../../skills/<skill-name> か
   適用ルール: .claude/rules/skill-authoring.md, .claude/rules/specialist-authoring.md
 ```
@@ -220,7 +220,7 @@ skills/<skill-name>/SKILL.md を作成した。
 - **手順型の `specialist` キー禁止**: 手順型 skill に `specialist: true` を書かない。差し戻し対象とする
 - **ディレクトリ名と name の一致**: frontmatter の `name:` はディレクトリ名と完全一致させる
 - **名前空間の共有**: `.claude/skills/` は vendored スキルの symlink と共有のため、`.agents/skills/` の名前とも衝突させない
-- **`#` を含む description**: YAML コメント扱いを防ぐためクォートで囲む（`.claude/rules/description-style.md`）
+- **`#` を含む 1 行形式の description**: YAML コメント扱いを防ぐためクォートで囲む（`>` の中は不要）（`.claude/rules/description-style.md`）
 - **スペシャリストの誠実性**: 誠実性の原則 3 項目（推測の明示・個別の非公開データ・契約条件に基づく断定はできない旨・時点情報を鵜呑みにしない旨）を注意事項に必ず含める。省略したスキルは差し戻す
 - **model/effort の安易な引き上げ禁止**: `opus` や `medium` 以上は複雑な判断支援が本質の skill に限る
 - **update-docs の実行**: スキル追加後は必ず `/update-docs` で CLAUDE.md を最新化する

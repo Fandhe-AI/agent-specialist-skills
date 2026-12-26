@@ -144,7 +144,7 @@ prompt: |
     - 対象がスペシャリスト skill の場合のみ、注意事項の誠実性の原則 3 項目と `specialist: true` を削らない
     - 対象が手順型（`specialist` キーなし）の場合は `specialist` キーを追加しない
     - 出典の無い主張は「推測」と明示し、時点情報は時点情報として書く
-    - description は発火語・導線を保ち、`#` を含めない（含める場合はクォート）
+    - description は発火語・導線を保ち、`#` を含めない（含める場合は `>` で書くかクォート）
     - 日本語・常体
   適用ルール: .claude/rules/specialist-authoring.md, .claude/rules/skill-authoring.md,
     .claude/rules/description-style.md, .claude/rules/japanese-style.md, .claude/rules/security.md
