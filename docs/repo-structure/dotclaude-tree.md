@@ -4,7 +4,7 @@
 
 ```
 .agents/
-  skills/                             -- npx skills add で vendored した開発用 CLI・参照スキル（29 件。anthropic-claude-code, commitlint, github-docs, … ）
+  skills/                             -- npx skills add で vendored した開発用 CLI・参照スキル（30 件。anthropic-claude-code, commitlint, github-docs, … ）
 .claude/
   agents/
     research/
@@ -63,7 +63,7 @@
     editorial-editor                  -- ../../skills/editorial-editor への symlink（スペシャリスト skill）
     editorial-proofreader             -- ../../skills/editorial-proofreader への symlink（スペシャリスト skill）
     product-manager                   -- ../../skills/product-manager への symlink（スペシャリスト skill）
-    anthropic-claude-code…            -- ../../.agents/skills/<name> への symlink（vendored スキル 29 件）
+    anthropic-claude-code…            -- ../../.agents/skills/<name> への symlink（vendored スキル 30 件）
     create-agent/                     -- リポジトリ管理スキル（実ディレクトリ、sample/ に Agent 雛形・配布対象外）
     create-skill/                     -- リポジトリ管理スキル（実ディレクトリ、sample/ に SKILL 雛形・配布対象外）
     update-skill/                     -- リポジトリ管理スキル（実ディレクトリ、既存スキルの改訂 check / apply・配布対象外）
