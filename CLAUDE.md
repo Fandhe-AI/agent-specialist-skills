@@ -28,7 +28,7 @@ skills/                               -- 配布するスキル本体（各ディ
                                       -- スペシャリスト skill（一覧は下の Current Skills）。各 SKILL.md は概要と参照索引
     references/                       -- 主題別の参照。sources.md は索引（S 番号の範囲→ファイル）、台帳の本文は sources/<主題>.md。design-history.md は要点で、大きい時代別は design-history-eras.md（さらに大きければ同名ディレクトリ）
     examples/                         -- 制作例。本体は H2 の並びを保ち、大きい例だけコード断片・点検・仕様を同階層の別ファイルへ分ける（書式は .claude/rules/reference-template.md）
-.agents/skills/                       -- vendored した開発用 CLI・参照スキル（29 件。skills-lock.json が台帳）
+.agents/skills/                       -- vendored した開発用 CLI・参照スキル（30 件。skills-lock.json が台帳）
 .claude/
   agents/{research,author,quality}/   -- サブエージェント 11 本（一覧は下の Sub-agents）
   rules/                              -- 規約（一覧は下の Rules）。paths: 無しのものだけが常時ロードされる
@@ -166,6 +166,7 @@ downstream リポジトリの CLAUDE.md に記載される）。
 コミット・セキュリティレビュー・日本語出力の規約は `.claude/rules/` の `conventional-commits.md` / `security.md` / `japanese-style.md` を参照（`--no-verify` 禁止）。
 
 - 開発原則: 設計・実装・レビュー・デバッグで判断に迷ったら、`dev-principles` の索引から場面に合う原則を選び、`references/<群>.md` の該当節だけを読む（本書と rules の規約が優先）
+- 確認の前: ユーザーに質問・確認する前に `decide-before-ask` の手順で判定し、判断記録と判断軸で決まるものは決めて報告する（計画承認・安全上の確認・手順や規約が定める確認は省かない）
 
 ### .claude/ ディレクトリ操作
 
